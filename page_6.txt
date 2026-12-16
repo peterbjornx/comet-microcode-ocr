@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-N0V-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page    6
+;                            Table of Contents                                                                                      
+                                                                                                                                    
+; 21363         Misc. and Queue                 : BISPSW, BICPSW                                                                    
+; 21413         Misc. and Queue                 : INSQUE INSTRUCTION                                                                
+; 21484         Misc. and Queue                 : REMQUE                                                                            
+; 21560         Misc. and Queue                 : INSQHI                                                                            
+; 21626         Misc. and Queue                 : INSQTI                                                                            
+; 21735         Misc. and Queue                 : REMQHI                                                                            
+; 21825         Misc. and Queue                 : REMQTI                                                                            
+; 21921         Misc. and Queue                 : QU.SET.LOCK                                                                       
+; 22030         Misc. and Queue                 : QU.UNLOCK                                                                         
+; 22104         Misc. and Queue                 : Ird Rom Definition                                                                
+; 22216         Misc. and Queue                 : Dsize Rom Definition                                                              
+; 22253 CHAR.MIC                                                                                                                    
+; 22254 REVISION 23.0                                                                                                               
+; 22258         Revision History                                                                                                    
+; 22274         Character String                : Operand fetch and Initialization                                                  
+; 22732         Character String                : General Routines                                                                  
+; 22806         Character String                : MOVC3                                                                             
+; 23216         Character String                : MOVC5                                                                             
+; 23360         Character String                : MOVTC and MOVTUC                                                                  
+; 23575         Character String                : CMPC3 and CMPC5                                                                   
+; 23664         Character String                :       CMPC3                                                                       
+; 23705         Character String                :               Main loop                                                           
+; 23769         Character String                :               LONGWORDs                                                           
+; 23867         Character String                :               BYTEs                                                               
+; 23910         Character String                :       CMPC5                                                                       
+; 23948         Character String                :               Source 1 - FILL                                                     
+; 24053         Character String                :               Source 2 - FILL                                                     
+; 24141         Character String                : SCANC and SPANC                                                                   
+; 24266         Character String                : LOCC                                                                              
+; 24348         Character String                : SKPC                                                                              
+; 24378         Character String                : MATCHC                                                                            
+; 24577         Character String                : MOV FPD Pack routine                                                              
+; 24723         Character String                : MOV FPD Unpack routine                                                            
+; 24885         Character String                : CMPC FPD Pack routine                                                             
+; 25003         Character String                : CMPC FPD Unpack routine                                                           
+; 25129         Character String                : SCANC and SPANC FPD Pack routine                                                  
+; 25184         Character String                : SCANC and SPANC FPD Unpack routine                                                
+; 25216         Character String                : LOCC and SKPC FPD Pack routine                                                    
+; 25264         Character String                : LOCC and SKPC FPD Unpack routine                                                  
+; 25327         Character String                : MATCHC FPD Unpack routine                                                         
+; 25384         Character String                : FPD Subroutines                                                                   
+; 25407         Character String                : Ird Rom Definition                                                                
+; 25486         Character String                : Dsize Rom Definition                                                              
+; 25513 DECMAL.MIC                                                                                                                  
+; 25514 REVISION 29.0                                                                                                               
+; 25519         Revision History                                                                                                    
+; 25552         Decimal String                  : M0VP                                                                              
+; 25693         Decimal String                  :       Setting CC                                                                  
+; 25729         Decimal String                  : CMPP3                                                                             
+; 26033         Decimal String                  : CMPP4                                                                             
+; 26155         Decimal String                  :       Unequal lengths                                                             
+; 26374         Decimal String                  : SUBP6 and ADDP6                                                                   
+; 26517         Decimal String                  : ADDP4 and SUBP4                                                                   
+; 26747         Decimal String                  :       Addition                                                                    
+; 26795         Decimal String                  :       Subtraction                                                                 
+                                                                                                                                    
+                                                                                                                                    

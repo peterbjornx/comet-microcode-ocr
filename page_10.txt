@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page   10
+;                            Table of Contents                                                                                      
+                                                                                                                                    
+; 41194         Compatibility Mode              : ASR(B)                                                                            
+; 41234         Compatibility Mode              : ASL(B)                                                                            
+; 41283         Compatibility Mode              : ASH                                                                               
+; 41386         Compatibility Mode              : ASHC                                                                              
+; 41467         Compatibility Mode              : ADC                                                                               
+; 41506         Compatibility Mode              : SBC                                                                               
+; 41545         Compatibility Mode              : SXT                                                                               
+; 41574         Compatibility Mode              : ROL(B)                                                                            
+; 41629         Compatibility Mode              : ROR(B)                                                                            
+; 41729         Compatibility Mode              : SWAB                                                                              
+; 41788         Compatibility Mode              : MOV(B)                                                                            
+; 41838         Compatibility Mode              : ADD                                                                               
+; 41870         Compatibility Mode              : SUB                                                                               
+; 41902         Compatibility Mode              : CMP(B)                                                                            
+; 41933         Compatibility Mode              : MUL                                                                               
+; 42062         Compatibility Mode              : DIV                                                                               
+; 42177         Compatibility Mode              : XOR                                                                               
+; 42227         Compatibility Mode              : BIS(B)                                                                            
+; 42260         Compatibility Mode              : BIT(B)                                                                            
+; 42293         Compatibility Mode              : BIC(B)                                                                            
+; 42325         Compatibility Mode              : BR, BXXX                                                                          
+; 42358         Compatibility Mode              : JSR                                                                               
+; 42416         Compatibility Mode              : RTS, JMP                                                                          
+; 42466         Compatibility Mode              : SOB, CLx, SEx                                                                     
+; 42517         Compatibility Mode              : MFPI, MFPD                                                                        
+; 42585         Compatibility Mode              : MTPI, MTPD                                                                        
+; 42632         Compatibility Mode              : RTI, RTT                                                                          
+; 42722         Comp Mode Operand Specifier     : CM.OS.RED                                                                         
+; 42867         Comp Mode Operand Specifier     : CM.OS.MOD                                                                         
+; 43008         Comp mode Operand Specifier     : CM.OS.WRT                                                                         
+; 43160         Comp Mode Operand Specifier     : CM.OSR INDIRFCT COMMON ROUTINE                                                    
+; 43265         Compatibility Mode              : Ird Rom Definition                                                                
+; 44053         Compatibility Mode              : Dsize Rom Definition                                                              
+; 44313 OSR.MIC                                                                                                                     
+; 44314 Revision 31.0                                                                                                               
+; 44318         Revision History                                                                                                    
+; 44335         Native Mode Operand Specifier   : OS.REL                                                                            
+; 44457         Native Mode Operand Specifier   : OS.BOA                                                                            
+; 44552         Native Mode Operand Specifier   : OS.BOA-WRT1                                                                       
+; 44642         Native Mode Operand Specifier   : OS.BOA-WRT2                                                                       
+; 44731         Native Mode Operand Specifier   : OS.BOA-QUAD                                                                       
+; 44806         Native Mode Operand Specifier   : OS.MOD                                                                            
+; 44916         Native Mode Operand Specifier   : OS.ADD                                                                            
+; 45041         Native Mode Operand Specifier   : OS.VADD                                                                           
+; 45150         Native Mode Operand Specificr   : OS.WRT1                                                                           
+; 45253         Native Mode Operand Specifier   : OS.WRT2                                                                           
+; 45339         Native Mode Operand Specifier   : OS.FRED                                                                           
+; 45426         Native Mode Operand Specifier   : OS.QRED                                                                           
+; 45571         Native Mode Operand Specifier   : OS.DRED                                                                           
+; 45684         Native Mode Operand Specifier   : OS.DMOD                                                                           
+; 45803         Native Mode Operand Specifier   : OS.SOB                                                                            
+; 45882         Native Mode Operand Specifier   : OS.FIDRED                                                                         
+; 45992         Native Mode Operand Specifier   : OS.FIDMOD                                                                         
+; 46086 UVERFY.MIC                                                                                                                  
+; 46087 REVISION 10.0                                                                                                               
+                                                                                                                                    
+                                                                                                                                    

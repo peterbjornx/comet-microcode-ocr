@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   84
+;     DEFIN.MIC              Machine Definition         : MUX, NEXT, PAR1, PAR2, PARF1A, PARF1B, PARF2                              
+                                                                                                                                    
+;3012   .TOC "  Machine Definition              : MUX, NEXT, PAR1, PAR2, PARF1A, PARF1B, PARF2"                                     
+;3013                                                                                                                               
+;3014   MUX/=<57:54>                            ;ALP A AND B MUX INPUT CONTROL                                                      
+;3015           M.R1=0                          ;A <- MBUS              B <- RBUS                                                   
+;3016           M.R2=1                          ;A <- MBUS              B <- RBUS                                                   
+;3017           M.Q1=2                          ;A <- MBUS              B <- Q REGISTER                                             
+;3018           M.Q2=3                          ;A <- MBUS              B <- Q REGISTER                                             
+;3019           M.S=4                           ;A <- MBUS              B <- SHIFTER                                                
+;3020           XM.R=5, .VALIDITY=<V070>        ;A <- EXTENDED MBUS     B <- RBUS                                                   
+;3021           XM.Q=6, .VALIDITY=<V070>        ;A <- EXTENDED MBUS     B <- Q REGISTER                                             
+;3022           XM.S=7, .VALIDITY=<V070>        ;A <- EXTENDED MBUS     B <- SHIFTER                                                
+;3023           D.R1=8                          ;A <- D REGISTER        B <- RBUS                                                   
+;3024           D.R2=9                          ;A <- D REGISTER        B <- RBUS                                                   
+;3025           D.Q1=0A                         ;A <- D REGISTER        B <- Q REGISTER                                             
+;3026           D.Q2=0B                         ;A <- D REGISTER        B <- Q REGISTER                                             
+;3027           D.S=0C                          ;A <- D REGISTER        B <- SHIFTER                                                
+;3028           Z.S=0D                          ;A <- 0                 B <- SHIFTER                                                
+;3029           R.Q=0E                          ;A <- RBUS              B <- Q REGISTER                                             
+;3030           R.S=0F                          ;A <- RBUS              B <- SHIFTER                                                
+;3031   .CREF                                   ;END OF CREF ONLY WHEN FULL ASSEMBLY THE FOLLOWING WILL ALWAYS CREF                 
+;3032                                                                                                                               
+;3033   NEXT/=<13:0>,.NEXTADDRESS                                                                                                   
+;3034   PATCH/=<80:80>,.DEFAULT=0                                                                                                   
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

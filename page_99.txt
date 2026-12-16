@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   99
+;     DEFIN.MIC              Validity Checks                    : IRD Rom Checks                                                    
+                                                                                                                                    
+;3633   .TOC    "       Validity Checks                 : IRD Rom Checks"                                                           
+;3634           .SET/V060=<VFPD/>                                                                                                   
+;3635           .SET/V061=<VIRD1/>                                                                                                  
+;3636           .SET/V062=<.OR[   <.EQL[<0FOP/>,<0FOP/LOD>]>   ,   <.EQL[<CNT0.FPA.MEM/>,<CNT0.FPA.REG/>]>   ]>                     
+;3637           .SET/V063=<.OR[   <.EQL[<0OP/> ,<0OP/LOD>]>    ,   <.EQL[<CNT0.MEM/>    ,<CNT0.REG/>]>       ]>                     
+;3638           .SET/V064=<.OR[   <.EQL[<1FOP/>,<1FOP/LOD>]>   ,   <.EQL[<CNT1.FPA.MEM/>,<CNT1.FPA.REG/>]>   ]>                     
+;3639           .SET/V065=<.OR[   <.EQL[<1OP/> ,<1OP/LOD>]>    ,   <.EQL[<CNT1.MEM/>    ,<CNT1.REG/>]>       ]>                     
+;3640           .SET/V066=<VCNT0/>                                                                                                  
+;3641           .SET/V067=<VCNT1/>                                                                                                  
+;3642           .SET/V068=<VMEM/>                                                                                                   
+;3643           .SET/V069=<VREG/>                                                                                                   
+;3644                                                                                                                               
+;3645   .TOC    "       Validity Checks                 : DSIZE Checks"                                                             
+;3646           .SET/V070=<VSIZE/>                                                                                                  
+;3647           .SET/V071=<.OR[ <VSIZE/> , <.NEQ[<BUT/>,<BUT/CCBR>,<BUT/CCBR1.CCBR0.IR0>,<BUT/CCBR0.SRKSTAO>,<BUT/CCBR1.INT-TS>]>]> 
+;3648           .SET/V072=<.OR[ <VSIZE/> , <.NEQ[<BUT/>,<BUT/SRKSTA>,<BUT/CCBR0.SRKSTAO>]>]>                                        
+;3649                                                                                                                               
+;3650   .TOC    "       Validity Checks                 : Multiple WBUS Drive Checks"   ;SEE CHARTS TO DECIPHER                     
+;3651           .SET/V080=<.CASE[<WBUS.DRIVE>]OF[1,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0]>                                                  
+;3652           .SET/WBUS.DRIVE=<.SUM[<ALU.GROUP>,<WCTRL.GROUP>,<OTHERS>]>                                                          
+;3653                                                                                                                               
+;3654   .TOC    "       Validity Checks                 :       ALU Group"                                                          
+;3655           .SET/ALU.GROUP=<.OR[  <.EQL[<LIT/>,<LIT/LONLIT>]>  ,  <WMUX>]>                                                      
+;3656           .SET/WMUX =<.CASE[<MUX/>]OF[1,1,1,1,1,1,1,1,1,<MUX.09>,1,1,1,<MUX.0D>,1,1]>                                         
+;3657           .SET/MUX.09=<.CASE[<ALU/>]OF[1,1,1,1,1,1,1,1,0,0,<DQ.0>,<DQ.1>,0,0,<DQ.0>,<DQ.1>]>                                  
+;3658           .SET/MUX.OD=<.CASE[<ALU/>]OF[1,1,1,1,1,1,1,1,1,0,00000,00000,1,0,00001,00001]>                                      
+;3659           .SET/DQ.0=  <.CASE[<DQ1/>]OF[0,1,1,1]>                                                                              
+;3660           .SET/DQ.1=  <.CASE[<DQ1/>]OF[1,0,1,1]>                                                                              
+;3661                                                                                                                               
+;3662   .TOC    "       Validity Checks                 :       WCTRL Group"                                                        
+;3663           .SET/WCTRL.GROUP =<.CASE[<WCTRL/>]OF[0,0,0,3,3,0,0,<WCTRL.07>,0,0,0,0,3,3,3,3,  0,3,0,0,0,0,0,0,0,0,3,3,3,3,3,3,    
+;3664                                                0,0,0,0,0,0,0,         0,0,0,0,0,0,0,0,0,  0,0,3,0,0,0,0,0,0,0,3,0,0,0,0,3]>   
+;3665           .SET/WCTRL.07    =<.SELECT[  <.EQL[<CCMISC/>,<CCMISC/WB_ATCR.CCBR_SIGND>]>  ,  3]>                                  
+;3666                                                                                                                               
+;3667   .TOC    "       Validity Checks                 :       Others"                                                             
+;3668           .SET/OTHERS=<.OR[  <.CASE[<FPA/>]OF[0,0,0,0,5,5]>  ,                                                                
+;3669                              <.CASE[<MSRC/>]OF[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0, 0,0,0,0,0,0,5,0,0,0,0,0,5,0,5,0]>  ]>         
+;3670                                                                                                                               
+;3671   .CREF                   ;END OF CREF ONLY WHEN FULL ASSEMBLY THE FOLLOWING WILL ALWAYS CREF                                 
+                                         ;3672  .BIN                                                                                
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

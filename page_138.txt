@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  138
+;      INIT.MIC              Power Up                   : Power Up                                                                  
+                                                                                                                                    
+                                         ;5486  BO.COLD START FLAG:                                                                 
+                                         ;5487          ;-------------------------------;                                           
+U 081F, 0980,0D37,0036,0267,0082,5       ;5488          TRAR_ZLIT16[0C0]                ; ADDRESS TU58 CSR                          
+                                         ;5489                                                                                      
+                                         ;5490          ;-------------------------------;                                           
+                                         ;5491          M[TEMP6] TU58REGS,              ; GET CURRENT CONTENTS OF CSR               
+U 0825, 0086,6O36,4430,03E7,0172,8       ;5492          FLAG0?                          ; TEST FOR SET OR CLEAR COLD BIT            
+                                         ;5493                                                                                      
+                                         ;5494  1728:   ;0******FORCE ADDRESS***********; CLEAR COLD START BIT                      
+                                         ;5495          TU58REGS_M[TEMP6].AND.OLIT16[17F],;                                         
+U 1728, 0980,6F12,00BB,FAE7,0000,3       ;5496          RETURN [3]                      ;                                           
+                                         ;5497                                                                                      
+                                         ;5498  1729:   ;1******FORCE ADDRESS***********;                                           
+                                         ;5499          WB_M[TEMP6].AND.ZLIT16[80],     ; TEST COLD START BIT                       
+U 1729, 0180,6D12,0A34,0047,0085,0       ;5500          WX EQ.0?                        ;                                           
+                                         ;5501                                                                                      
+                                         ;5502  =0      ;0------------------------------;                                           
+                                         ;5503          M[FPDOFFSET]_ZLIT0[15],         ; SET HALT CODE                             
+U 0850, 0D86,CC37,0030,A847,0000,1       ;5504          NEXT/CN.CONS0LE                 ; AND GO TO CONSOLE                         
+                                         ;5505                                                                                      
+                                         ;5506          ;1------------------------------; SET COLD START BIT                        
+                                         ;5507          TU58REGS_M[TEMP6].OR.ZLIT16[80],;                                           
+U 0851, 0180,6D12,40B4,02E7,0000,3       ;5508          RETURN [3]                      ;                                           
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

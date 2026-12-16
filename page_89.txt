@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   89
+;     DEFIN.MIC              Machine Definition         : RSRC, SPW                                                                 
+                                                                                                                                    
+;3216   .TOC "  Machine Definition              : RSRC, SPW"                                                                        
+;3217                                                                                                                               
+;3218   RSRC/=<39:34>,.DEFAULT=0;R SCRATCH_PAD ADD CTRL RTMP=0-15,GPR=16-31,IPR=32-47                                               
+;3219                           ;DEFAULT TO RTMP7 FOR LIT/(LITRL,LONLIT)                                                            
+;3220                                                                                                                               
+;3221           TEMP0=00        ;RTMP - DUAL PORT TEMP 0                                                                            
+;3222           TEMP1=01        ;RTMP - DUAL PORT TEMP 1                                                                            
+;3223           TEMP2=02        ;RTMP - DUAL PORT TEMP 2                                                                            
+;3224           TEMP3=03        ;RTMP - DUAL PORT TEMP 3                                                                            
+;3225           TEMP4=04        ;RTMP - DUAL PORT TEMP 4                                                                            
+;3226           TEMP5=05        ;RTMP - DUAL PORT TEMP 5                                                                            
+;3227           TEMP6=06        ;RTMP - DUAL PORT TEMP 6                                                                            
+;3228           TEMP7=07        ;RTMP - DUAL PORT TEMP 7                                                                            
+;3229           TEMP8=08        ;RTMP - R S-PAD TEMP 8                                                                              
+;3230           TEMP9=09        ;RTMP - R S-PAD TEMP 9                                                                              
+;3231           TEMP10=0A       ;RTMP - R S-PAD TEMP 10                                                                             
+;3232           TEMP11=0B       ;RTMP - R S-PAD TEMP 11                                                                             
+;3233           TEMP12=0C       ;RTMP - R S-PAD TEMP 12                                                                             
+;3234           TEMP13=0D       ;RTMP - R S-PAD TEMP 13                                                                             
+;3235           MM.TEMP5=0E     ;MEMORY MANAGEMENT TEMP 5                                                                           
+;3236           MM.TEMP1=0F     ;MEMORY MANAGEMENT TEMP 1                                                                           
+;3237                                                                                                                               
+;3238           R0=10           ;GPR  - GENERAL PURPOSE REGISTER 0                                                                  
+;3239           R1=11           ;GPR  - GENERAL PURPOSE REGISTER 1                                                                  
+;3240           R2=12           ;GPR  - GENERAL PURPOSE REGISTER 2                                                                  
+;3241           R3=13           ;GPR  - GENERAL PURPOSE REGISTER 3                                                                  
+;3242           R4=14           ;GPR  - GENERAL PURPOSE REGISTER 4                                                                  
+;3243           R5=15           ;GPR  - GENERAL PURPOSE REGISTER 5                                                                  
+;3244           R6=16           ;GPR  - GENERAL PURPOSE REGISTER 6                                                                  
+;3245           R7=17           ;GPR  - GENERAL PURPOSE REGISTER 7                                                                  
+;3246           R8=18           ;GPR  - GENERAL PURPOSE REGISTER 8                                                                  
+;3247           R9=19           ;GPR  - GENERAL PURPOSE REGISTER 9                                                                  
+;3248           R10=1A          ;GPR  - GENERAL PURPOSE REGISTER 10                                                                 
+;3249           R11=1B          ;GPR  - GENERAL PURPOSE REGISTER 11                                                                 
+;3250           R12=1C          ;GPR  - GENERAL PURPOSE REGISTER 12                                                                 
+;3251           R13=1D          ;GPR  - GENERAL PURPOSE REGISTER 13                                                                 
+;3252           SP=1E           ;GPR  - STACK POINTER                                                                               
+;3253           RTMPGPR=1F      ;GPR  - MICRO CODE TEMPORARY                                                                        
+;3254                                                                                                                               
+;3255           KSP=20          ;IPR  - KERNEL STACT POINTER                                                                        
+;3256           ESP=21          ;IPR  - EXECUTIVE STACK POINTFR                                                                     
+;3257           SSP=22          ;IPR  - SUPERVISOR STACK POINTER                                                                    
+;3258           USP=23          ;IPR  - USER STACK POINTER                                                                          
+;3259           ISP=24          ;IPR  - INTERRUPT STACK POINTER                                                                     
+;3260           PCBB=25         ;IPR  - PROCESS CONTROL BLOCK BASE                                                                  
+;3261           MM.TEMP2=26     ;MEMORY MANAGEMENT TEMP 2                                                                           
+;3262           MM.TEMP3=27     ;MEMORY MANAGEMENT TEMP 3                                                                           
+;3263           P0BR=28         ;IPR  - P0 BASE REGISTER                                                                            
+;3264           P0LR=29         ;IPR  - P0 LENGTH REGISTER                                                                          
+;3265           P1BR=2A         ;IPR  - P1 BASE REGISTER                                                                            
+;3266           P1LR=2B         ;IPR  - P1 LENGTH REGISTER                                                                          
+;3267           SBR=2C          ;IPR  - SYSTEM BASE REGISTER                                                                        
+;3268           SlR=2D          ;IPR  - SYSTEM LENGTH REGISTER                                                                      
+;3269           SPNICR.SPICR=2E ;IPR  - N XT INTERVAL REGISTER                                                                      
+;3270           MM.TEMP4=2F     ;MEMORY MANAGEMENT TEMP 4                                                                           
+                                                                                                                                    
+                                                                                                                                    

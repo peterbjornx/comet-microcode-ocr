@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page   81
+;     DEFIN.MIC              Machine Definition         : CLKX, DQ1, DQ2, DQ3, DTYPE, FPA                                           
+                                                                                                                                    
+;2878   .TOC "  Machine Definition              : CLKX, DQ1, DQ2, DQ3, DTYPE, FPA"                                                  
+;2879                                                                                                                               
+;2880   CLKX/=<15:15>,.DEFAULT=0        ;CLOCK EXTEND CONTROL                                                                       
+;2881           NOP=0                                           ;NORMAL CLOCK                                                       
+;2882           XTND=1                                          ;STRETCH CYCLE                                                      
+;2883                                                                                                                               
+;2884   DQ1/=<49:48>,.DEFAULT=0         ;D&Q REG CONT FOR MUX/(M.R1, M.Q1, M.S, XM.R, XM.Q, XM.S, D.R1, D.Q1, D.S, Z.S, R.Q, R.S)   
+;2885           NOP=0                                           ;NOP                                                                
+;2886           Q_WX=1                                          ;Q <- WMUX                                                          
+;2887           D_WX=2                                          ;D <- WMUX                                                          
+;2888           Q_D_WX=3                                        ;Q <- WMUX      D <- WMUX                                           
+;2889                                                                                                                               
+;2890   DQ2/=<49:48>                    ;D&Q REG CONT FOR MUX/(M.R2, M.Q2, D.Q2)                                                    
+;2891           SQL=0                                           ;SHF Q LEFT                                                         
+;2892           SQR=1                                           ;SHF Q RIGHT                                                        
+;2893           SQL.D_WX=2                                      ;SHF Q LEFT     D <- WMUX                                           
+;2894           SQR.D_WX=3                                      ;SHF Q RIGHT    D <- WMUX                                           
+;2895                                                                                                                               
+;2896   DQ3/=<49:48>                    ;D&Q REG CONT FOR MUX/D.R2                                                                  
+;2897           SQL.D_WX=0                                      ;SHF Q LEFT     D <- WMUX                                           
+;2898           SQR.D_WX=1                                      ;SHF Q RIGHT    D <- WMUX                                           
+;2899                                                                                                                               
+;2900   DTYPE/=<41:40>,.DEFAULT=3                                                                                                   
+;2901           BYTE=0                                          ;DATA SIZE IS BYTE                                                  
+;2902           WORD=1                                          ;DATA SIZE IS WORD                                                  
+;2903           LONG=2                                          ;DATA SIZE IS LONG WORD                                             
+;2904           IDEP=3                                          ;DATA SIZE IS INSTRUCTION DEPENDANT                                 
+;2905                                                                                                                               
+;2906   FPA/=<19:16>,.DEFAULT=0         ;FLOATING POINT ACCELERATOR CONTROL                                                         
+;2907           NOP=0                                           ;                                                                   
+;2908                                                                                                                               
+;2909           FPA_DATA.MBUS=1                                 ;FPA <- MBUS (Use when not 2nd half of dble OS2 REG dest) *See note*
+;2910           FPA_DATA.WBUS=6                                 ;FPA <- WBUS (Use when     2nd half of dble OS2 REG dest) *See note*
+;2911           FPA_MBUS.LITNXT=2                               ;FPA <- MBUS, NEXT XFER WILL BE SHORT LITERAL                       
+;2912           FPA_MBUS.FPA_WBUS=3                             ;FPA <- BOTH MBUS & WBUS                                            
+;2913           WBUS_FPA=4,             .VALIDITY=<V080>        ;WBUS <- FPA DATA                                                   
+;2914           WBUS_FPA.CC=5,          .VALIDITY=<V080>        ;WBUS<3:0> <- CC'S FROM FPA                                         
+;2915                                                                                                                               
+;2916   ; Note : The presence of either micro-order(6 or 1) instructs the FPA to accept data. The FPA does not distinguish          
+;2917   ;        between the two  icro-orders and automaticly accepts data from the correct buss. The different micro-orders        
+;2918   ;        exist to enable the CLOKX post processor to determine from which buss the FPA is recieving data.                   
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

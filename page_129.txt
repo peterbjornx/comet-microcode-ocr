@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  129
+;     MACRO.MIC              Branching Macros                                                                                       
+                                                                                                                                    
+;5090   .TOC "  Branching Macros"                                                                                                   
+;5091                                                                                                                               
+;5092   (M[TEMP3]-SL)BYTE RANGE CHECK?  "BUT/SRKSTA,MSRC/@1,MUX/M.S,ALU/A-B-CI,ROT/SL"                                              
+;5093   (PL+SL).GT.32?                  "BUT/SRKSTA,ROTSRK/VIELD.000"                                                               
+;5094                                                                                                                               
+;5095   ABSVAL M[]<7-0>?                "BUT/SRKSTA,ROT/MINUS1,MSRC/@1,MUX/M.S,ALU/AND"                                             
+;5096   ACLO FPLOCK?                    "BUT/FPS3"                                                                                  
+;5097   ADD1(FLAG0)?                    "BUT/FLAG0"                                                                                 
+;5098   ADD2(FLAG1) ADD1(FLAG0)?        "BUT/FLAG1TO0"                                                                              
+;5099   ALKC?                           "BUT/WBUS31TO30,ALPCTL/WB_ALUF"                                                             
+;5100   ALLOW INT?                      "BUT/CCBR1.INT-TS"                                                                          
+;5101   ALUS?                           "BUT/CCBR,CC/NOP.CCBR_ALUS"                                                                 
+;5102   ALUS_UNSGN OLDALUS?             "BUT/CCBR,CCMISC/ALUS_UNSGN.CCBR_ALUS"                                                      
+;5103   ASCII SIGN(M[])?                "BUT/SRKSTA,MSRC/@1,RSRC/ZERO,ALU/OR,MUX/M.R1,ROTSRK/ASCIISIGN.073"                         
+;5104                                                                                                                               
+;5105   BCD CHECK?                      "BUT/BCDCHK"                                                                                
+;5106   BCD CHECK M[]?                  "BUT/BCDCHK,MSRC/@1,ALU/A+B+CI.BCD,MUX/R.S,RSRC/ZERO,ROT/CVTNP"                             
+;5107   BCD SIGN M[]?                   "BUT/SRKSTA,ROT/BCDSWP,MSRC/@1"                                                             
+;5108   BCD SIGN.ZERO?                  "BUT/CCBR,CC/NOP.CCBR_ALUS"                                                                 
+;5109   BCD SIGN.ZERO(DEF)?             "BUT/CCBR"                                                                                  
+;5110                                                                                                                               
+;5111   BINARY LOAD?                    "BUT/CCBR,CC/NOP.CCBR_ALUS"                                                                 
+;5112   BOOT(FLAG MMNOINT)?             "BUT/MM.NOINT"                                                                              
+;5113   BRA ON ADD?                     "BUT/BRA.ON.ADD"                                                                            
+;5114                                                                                                                               
+;5115   CCOP1 SIGND?                    "BUT/CCBR,CC/CCOP1.CCBR_SIGND"                                                              
+;5116   CCOP2 SIGND CMP .NOT.IR0?       "BUT/CCBR1.CCBR0.IR0,CC/CCOP2.CCBR_SIGND"                                                   
+;5117   CC ZLIT0[] ALUS?                "BUT/CCBR,CCPSL/CC_WB.CCBR_ALUS,LIT/LITRL,LITRL/@1,ROT/ZLIT0,ALPCTL/WX_S"                   
+;5118   CHECK INTERRUPTS?               "BUT/CCBR1.INT-TS,VSIZE/1,DTYPE/LONG"                                                       
+;5119   CMP SIGNS?                      "BUT/CCBR,CCMISC/NOP.CCBR_CSIGNS"                                                           
+;5120   COUNT OR INT TIMER?             "BUT/CCBR1.INT-TS"                                                                          
+;5121                                                                                                                               
+;5122   DIVIDEND SIGN?                  "MSRC/TEMP1,BUT/FRO.FLTZ"                                                                   
+;5123   DBZ STEPC?                      "BUT/DBZ.SC"                                                                                
+;5124   DSIZE?                          "BUT/DSIZE"                                                                                 
+;5125                                                                                                                               
+;5126   EMODH(FLAG4)?                   "BUT/MM.NOINT"                                                                              
+;5127   EXPONENT RANGE?                 "BUT/SRKSTA"                                                                                
+;5128                                                                                                                               
+;5129   FLAG0?                          "BUT/FLAG0"                                                                                 
+;5130   FLAG1 (FLAG2.XOR.FLAG3)?        "BUT/F1.XOR23"                                                                              
+;5131   FLAG1?                          "BUT/FLAG1"                                                                                 
+;5132   FLAG2?                          "BUT/FLAG2"                                                                                 
+;5133   FLAG3?                          "BUT/FLAG3"                                                                                 
+;5134   FLAG4?                          "BUT/MM.NOINT"                                                                              
+;5135   FLAG<1-O>?                      "BUT/FLAG1TO0"                                                                              
+;5136   FLAG<2-O>?                      "BUT/FLAG2TO0"                                                                              
+;5137   FPA PRESENT?                    "BUT/NO.FPA"                                                                                
+;5138   FPA(FLAG0)?                     "BUT/FLAG0"                                                                                 
+;5139   FPD?                            "BUT/FPD"                                                                                   
+;5140   FPS1?                           "BUT/FPST"                                                                                  
+;5141   FPS2?                           "BUT/FPS2"                                                                                  
+;5142   FPS3?                           "BUT/FPS3"                                                                                  
+;5143   FRO.FLTZ?                       "BUT/FRO.FLTZ"                                                                              
+;5144                                                                                                                               
+                                                                                                                                    
+                                                                                                                                    

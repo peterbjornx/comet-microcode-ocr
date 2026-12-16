@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   83
+;     DEFIN.MIC              Machine Definition         : MSRC                                                                      
+                                                                                                                                    
+;2969   .TOC "  Machine Definition              : MSRC"                                                                             
+;2970                                                                                                                               
+;2971   MSRC/=<68:64>,.DEFAULT=0;M SCRATCH PAD ADD, M BUS, RBS, AND RNUM CONTROL                                                    
+;2972                                                                                                                               
+;2973           TEMP0=00                                ;MBUS <- DUAL PORT TEMP 0                                                   
+;2974           TEMP1=01                                ;MBUS <- DUAL PORT TEMP 1                                                   
+;2975           TEMP2=02                                ;MBUS <- DUAL PORT TEMP 2                                                   
+;2976           TEMP3=03                                ;MBUS <- DUAL PORT TEMP 3                                                   
+;2977           TEMP4=04                                ;MBUS <- DUAL PORT TEMP 4                                                   
+;2978           TEMP5=05                                ;MBUS <- DUAL PORT TEMP 5                                                   
+;2979           TEMP6=06                                ;MBUS <- DUAL PORT TEMP 6                                                   
+;2980           TEMP7=07                                ;MBUS <- DUAL PORT TEMP 7                                                   
+;2981           TEMP8=08                                ;MBUS <- M S-PAD TEMP 8                                                     
+;2982           TEMP9=09                                ;MBUS <- M S-PAD TEMP 9                                                     
+;2983           TEMP10=0A                               ;MBUS <- M S-PAD TEMP 10                                                    
+;2984           ERRCOD=0B                               ;ERROR CODE FOR MEMORY FAULTS & ARITHMETIC TRAPS                            
+;2985           FPDOFFSET=0C                            ;MBUS <- FPD PACK ROUTINE OFFSET                                            
+;2986           MM.TEMP0=0D                             ;MBUS <- MEMORY MANAG. TEMP 0                                               
+;2987           SCBB=0E                                 ;SYSTEM CONTROL BLOCK BASE                                                  
+;2988           SISR=0F                                 ;SOFTWARE INT SUMMARY REGISTER                                              
+;2989                                                                                                                               
+;2990           TEMP.R=10                               ;MBUS <- M S-PAD INDX BY RNUM                                               
+;2991           TEMP.R+1=11                             ;MBUS <- M S-PAD INDX BY RNUM+1                                             
+;2992                                                                                                                               
+;2993                                                   ;RNUM CONTROL                           DEFAULT MTMP                        
+;2994           RNUM_WBUS=1D                            ;RNUM <- WBUS<3:0>                      MTMP0                               
+;2995           WBUS_RNUM=16,   .VALIDITY=<V080>        ;WBUS<3:0> <- RNUM                      MTMPO                               
+;2996                                                                                                                               
+;2997                                                   ;RBS CONTROL                            DEFAULT MTMP                        
+;2998           PSHADD=15,      .VALIDITY=<V070>        ;PUSH |REG ADDRESS|DSIZE|+| & INC RBSP  MTMPO                               
+;2999           PSHSUB=14,      .VALIDITY=<V070>        ;PUSH |REG ADDRESS|DSIZE|-| & INC RBSP  MTMP0                               
+;3000           READRBS=1C,     .VALIDITY=<V080>        ;READ RBS           & INC RBSP          MTMP0                               
+;3001           WB_RBSP=1E,     .VALIDITY=<V080>        ;WBUS<3:0> <- 0'RBS POINTER             MTMP0                               
+;3002                                                                                                                               
+;3003                                                   ;MEMORY INTERFACE CONTROL               DEFAULT MTMP                        
+;3004           MDR=12                                  ;MBUS <- MEMORY DATA REGISTER           MTMP0  W ONLY                       
+;3005           VA=1B                                   ;MBUS <- VIRTUAL ADDRESS REGISTER       MTMP0  W ONLY                       
+;3006           PC=1A                                   ;MBUS <- PROGRAM COUNTER                MTMP0  W ONLY                       
+;3007           XB.PC_PC+I=17,  .VALIDITY=<V070>        ;MBUS <- EXECUTION BUF . PC <- PC+ISIZE MTMP0  W ONLY                       
+;3008           PCBACK=19                               ;MBUS <- PC_BACK                        MTMP0  W ONLY                       
+;3009           MA=18                                   ;MBUS <- MEMORY ADDRESS REGISTER        MTMP0  W ONLY                       
+;3010           TB=1F                                   ;MBUS <- TRAN BUF DATA                  MTMP0  W ONLY                       
+;3011           WDR=13,         .VALIDITY=<V038>        ;MBUS <- WRITE DATA REGISTER            MTMP0  W ONLY                       
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

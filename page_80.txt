@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   80
+;     DEFIN.MIC              Machine Definition         : CC, CCMISC, CCPSL                                                         
+                                                                                                                                    
+;2842   .TOC "  Machine Definition              : CC, CCMISC, CCPSL"                                                                
+;2843                                                                                                                               
+;2844                                                                                                                               
+;2845   CC/=<32:31>,.DEFAULT=0                                          ;CC CONTROL               CCBR CONTROL                      
+;2846           NOP.CCBR SIGND=0,               .VALIDITY=<V071>        ;NOP                      SIGNED COMPARE                    
+;2847           NOP.CCBR_ALUS=3                                         ;NOP                      ALU STATE LATCHES                 
+;2848           CCOP1.CCBR_SIGND=1,             .VALIDITY=<V070>        ;CC OP 1                  SIGNED COMPARE                    
+;2849           CCOP2.CCBR_SIGND=2,             .VALIDITY=<V070>        ;CC OP 2                  SIGNED COMPARE                    
+;2850                                                                                                                               
+;2851                                                                                                                               
+;2852                                                                                                                               
+;2853                                                                                                                               
+;2854                                                                                                                               
+;2855   CCMISC/=<32:25>                                                 ;MISC                      CCBR CONTROL                     
+;2856           NOP.CCBR_BRATST=0C7                                     ;NOP                      BRANCH CONDITION TRUE             
+;2857           NOP.CCBR_CSIGNS=46,             .VALIDITY=<V071>        ;NOP                      COMPARE SIGNS                     
+;2858           WB_ATCR.CCBR_SIGND=7,           .VALIDITY=<V71.80>      ;WBUS<3:0> <- ATCR        SIGNED COMPARE                    
+;2859           ALUS_DSDZ.CCBR_ALUS=6                                   ;AlUS <- DEC SIGN DEC 0   OLD ALUS                          
+;2860           ALUS_SIGND.CCBR_ALUS=0C6,       .VALIDITY=<V070>        ;ALUS <- SIGNED COMPARE   OLD ALUS                          
+;2861           ALUS_UNSGN.CCBR_ALUS=86,        .VALIDITY=<V070>        ;ALUS <- UNSIGNED COMPARE OLD ALUS                          
+;2862           SETV.CCBR_SIGND=47,             .VALIDITY=<V071>        ;PSL<V> <- 1              SIGNED COMPARE                    
+;2863                                                                                                                               
+;2864                                                                                                                               
+;2865                                                                                                                               
+;2866                                                                                                                               
+;2867                                                                                                                               
+;2868   CCPSL/=<30:25>                                                   ;PSL(W)                   CCBR CONTROL                     
+;2869           WB_PSL.CCBR_SIGND=4,            .VALIDITY=<V00.71.80>    ;READ PSL                 SIGNED COMPARE                   
+;2870           CC_WB.CCBR_ALUS=5                                        ;CC <- WBUS<3:0>          ALU STATE LATCHES                
+;2871           PSL_WB.CCBR_ALUS=0,             .VALIDITY=<V001>         ;WRITE PSL                ALU STATE LATCHES                
+;2872           PSW_WB.CCBR_ALUS=1                                       ;WRITE PSW                ALU STATE LATCHES                
+;2873           MDR_OSR.CCBR_BRATST=2F,         .VALIDITY=<V02.33.41>    ;MDR <- ZEXT OSR          BRANCH CONDITION TRUE            
+;2874                                                                                                                               
+;2875   ; NOTE : DEFAULT FOR CC & CCMISC DURING LONG OR SHORT LITERAL IS 'CC/NOP.CCBR_SIGND'.                                       
+;2876   ;                                                                                                                           
+;2877   ; NOTE : FOR DESCRIPTION OF BUT/CCBR SEL TABLES AND CHARTS.                                                                 
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

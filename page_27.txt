@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page   27
+;    CHARTS.MIC              CHARTS.MIC                                                                                             
+                                                                                                                                    
+                                              ;545      .TOC "CHARTS.MIC"                                                           
+                                              ;546      .TOC "REVISION 20.0"                                                        
+                                              ;547      ;     Jeff Peng, J.Heom, G.Koeckhoven, C. E. MCDOWELL,  P. R. GUILBAULT     
+                                              ;548                                                                                  
+;549    .NOBIN                                                                                                                      
+;550    .TOC    "       Revision History"                                                                                           
+;551    ; 20    Add V025 and V24.25.70 validity-checks to show the hardware conflict                                                
+;552    ;        between MSRC/ and BUS/ fields                                                                                      
+;553    ; 19    Fill in data for IPR 3F                                                                                             
+;554    ; 18    Change some documentation and add a few charts                                                                      
+;555    ; 17    Correct some documentation                                                                                          
+;556    ; 16    Add machine check logout and memory control and status registers.                                                   
+;557    ; 15    Initial release.                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

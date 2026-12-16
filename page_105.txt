@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  105
+;     MACRO.MIC              Bus Function Macros                                                                                    
+                                                                                                                                    
+;3839   WRITE.LONG_D                    "BUS/WRITE.LNG,WCTRL/WDR_WB.UR,RSRC/ZERO,MUX/D.R1,ALU/OR"                                   
+;3840   WRITE.LONG_M[].ANDNOT.Q         "BUS/WRITE.LNG,WCTRL/WDR_WB.UR,MSRC/@1,MUX/M.Q1,ALU/ANDNOT"                                 
+;3841   WRITE.LONG_M[].OR.Q             "BUS/WRITE.LNG,WCTRL/WDR_WB.UR,MSRC/@1,MUX/M.Q1,ALU/OR"                                     
+;3842   WRITE.LONG.NOTRAP               "BUS/WRITE.NT.LNG"                                                                          
+;3843   WRITE.NOTRAP                    "BUS/WRITE.NT"                                                                              
+;3844   WRITE.PHY                       "BUS/WRITE.PHY"                                                                             
+;3845   WRITE.PHY M[]                   "BUS/WRITE.PHY,WCTRL/WDR_WB,MSRC/@1,ALU/OR,MUX/M.S,ROT/ZERO"                                
+;3846   WRITE.PHY R[]                   "BUS/WRITE.PHY,WCTRL/WDR_WB,RSRC/@1,ALU/OR,MUX/R.S,ROT/ZERO"                                
+;3847   WRITE.SECOND                    "BUS/WRITE.SEC"                                                                             
+;3848   WRITE.SECOND.UL                 "BUS/WRITE.UL.SEC"                                                                          
+;3849   WRITE.UL_M[]                    "BUS/WRITE.UL,WCTRL/WDR_WB,MSRC/@1,ALU/OR,MUX/M.S,ROT/ZERO"                                 
+;3850   WRITE.UL_M[]+Q                  "BUS/WRITE.UL,WCTRL/WDR_WB,MSRC/@1,MUX/M.Q1,ALU/A+B+CI"                                     
+;3851   WRITF.UL_M[].ANDNOT.Q           "BUS/WRITE.UL,WCTRL/WDR_WB.UR,MSRC/@1,MUX/M.Q1,ALU/ANDNOT"                                  
+;3852   WRITF.UL_M[].OR.Q               "BUS/WRITE.UL,WCTRL/WDR_WB.UR,MSRC/@1,MUX/M.Q1,ALU/OR"                                      
+;3853   WRITE.UL_M[].OR.ZLIT0[]         "BUS/WRITE.UL,WCTRL/WDR_WB,MSRC/@1,ALU/OR,MUX/M.S,ROT/ZLIT0,LIT/LITRL,LITRL/@2"             
+;3854   WRITE.UL_ML].ANDNOT.ZLIT0[]     "BUS/WRITE.UL,WCTRL/WDR_WB,MSRC/@1,ALU/ANDNOT,MUX/M.S,ROT/ZLIT0,LIT/LITRL,LITRL/@2"         
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

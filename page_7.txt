@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page    7
+;                            Table of Contents                                                                                      
+                                                                                                                                    
+; 26828         Decimal String                  :               Correction                                                          
+; 26854         Decimal String                  :       CC setting                                                                  
+; 26901         Decimal String                  : MULP                                                                              
+; 27002         Decimal String                  :       Initialization after ADDP4/SUBP4                                            
+; 27057         Decimal String                  :       Multiply loops                                                              
+; 27277         Decimal String                  :       End of loops, Destination write                                             
+; 27380         Decimal String                  :       Multiplication routine                                                      
+; 27471         Decimal String                  :       Source#2-to-binary routine                                                  
+; 27541         Decimal String                  : DIVP                                                                              
+; 27659         Decimal String                  :       Initizlization                                                              
+; 28135         Decimal String                  :       Storing Dividend on Stack                                                   
+; 28190         Decimal String                  :       Zeroing high dest. bytes                                                    
+; 28350         Decimal String                  :       StateSave                                                                   
+; 28420         Decimal String                  :       Main Loops                                                                  
+; 28704         Decimal String                  :       Shift in next [DV] digit                                                    
+; 28756         Decimal String                  :       Setting CC                                                                  
+; 28867         Decimal String                  :       DIVP Pack routine                                                           
+; 28984         Decimal String                  :       DIVP Unpack routine                                                         
+; 29286         Decimal String                  :       DIVP common unpack routine                                                  
+; 29429         Decimal String                  : CVTLP                                                                             
+; 29781         Decimal String                  : CVTPL                                                                             
+; 30015         Decimal String                  :       FPD unpack                                                                  
+; 30055         Decimal String                  : CVTPT                                                                             
+; 30143         Decimal String                  : CVTTP                                                                             
+; 30297         Decimal String                  : CVTPS                                                                             
+; 30402         Decimal String                  : CVTSP                                                                             
+; 30537         Decimal String                  : DS.CVTNP                                                                          
+; 30791         Decimal String                  : DS.CVTPN                                                                          
+; 31075         Decimal String                  : DS.CVTXX.SETUP                                                                    
+; 31140         Decimal String                  : DS.CVTXX.PACK                                                                     
+; 31183         Decimal String                  : DS.CVTXX.UNPACK                                                                   
+; 31263         Decimal String                  : DS.CVTXX.SETCC                                                                    
+; 31314         Decimal String                  : Misc Subroutines                                                                  
+; 31350         Decimal String                  : ASHP                                                                              
+; 31404         Decimal String                  :       Initialization                                                              
+; 31499         Decimal Strirg                  :       Source READ and sign decode                                                 
+; 31540         Decimal String                  :       Beginning & Loop of ASHP shift                                              
+; 31663         Decimal String                  :       Adding Round, writing dest.                                                 
+; 31729         Decimal String                  :       Setting CC                                                                  
+; 31789         Decimal String                  : DS.DS.PCK routines                                                                
+; 31949         Decimal String                  : DS.DS.UNP                                                                         
+; 32178         Decimal String                  : DS.DIV10.DIVP                                                                     
+; 32215         Decimal String                  : DS.DIV10                                                                          
+; 32252         Decimal String                  : DS.MUL10                                                                          
+; 32289         Decimal String                  : DS.READ                                                                           
+; 32749         Decimal String                  : DS.WRITE                                                                          
+; 33097         Decimal String                  : Small Routines                                                                    
+; 33246         Decimal String                  : Native Mode IRD Specs                                                             
+; 33359         Decimal String                  : DSIZE ROM specs                                                                   
+; 33405 EDIT.MIC                                                                                                                    
+; 33406 REVISION 13.0                                                                                                               
+; 33411         Revision History                                                                                                    
+; 33420         Edit Packed to Character string : INITIALIZE                                                                        
+; 33581         Fdit Packed to Character string : PATTERN OPERATOR DECODE                                                           
+; 33679         Fdit Packed to Character string : PATTERNS 00 - 04                                                                  
+                                                                                                                                    
+                                                                                                                                    

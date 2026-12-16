@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page   70
+;    REGION.MIC              Control Store Region Expressions                                                                       
+                                                                                                                                    
+;2397   ;Procedure Call                                                                                                             
+;2398           .SET/PCALL.R1L=0C00                                                                                                 
+;2399           .SET/PCALL.R1H=0C96                                                                                                 
+;2400           .SET/PCALL.R2L=0C00                                                                                                 
+;2401           .SET/PCALL.R2H=0C96                                                                                                 
+;2402           .SET/PCALL.R3L=0CO0                                                                                                 
+;2403           .SET/PCALL.R3H=0C96                                                                                                 
+;2404                                                                                                                               
+;2405   ;Miscellaneous and Queue                                                                                                    
+;2406           .SET/MISQUE.R1L=0C97                                                                                                
+;2407           .SET/MISQUE.R1H=0D30                                                                                                
+;2408           .SET/MISQUE.R2L=0C97                                                                                                
+;2409           .SET/MISQUE.R2H=0D30                                                                                                
+;2410           .SET/MISQUE.R3L=0C97                                                                                                
+;2411           .SET/MISQUE.R3H=0D30                                                                                                
+;2412                                                                                                                               
+;2413   ;Character String                                                                                                           
+;2414           .SET/CHAR.R1L=0A38                                                                                                  
+;2415           .SET/CHAR.R1H=0BEB                                                                                                  
+;2416           .SET/CHAR.R2L=0A38                                                                                                  
+;2417           .SET/CHAR.R2H=0BEB                                                                                                  
+;2418           .SET/CHAR.R3L=0A38                                                                                                  
+;2419           .SET/CHAR.R3H=0BEB                                                                                                  
+;2420                                                                                                                               
+;2421   ;Decimal String                                                                                                             
+;2422           .SFT/DECMAl.R1L=1000                                                                                                
+;2423           .SET/DECMAL.R1H=13F2                                                                                                
+;2424           .SET/DECMAL.R2L=1000                                                                                                
+;2425           .SET/DECMAL.R2H=13F2                                                                                                
+;2426           .SET/DECMAL.R3L=0D31                                                                                                
+;2427           .SET/DECMAL.R3H=0D9C                                                                                                
+;2428                                                                                                                               
+;2429   ;Edit                                                                                                                       
+;2430           .SFT/FDIT.R1L=14E0                                                                                                  
+;2431           .SET/EDIT.R1H=17E1                                                                                                  
+;2432           .SET/EDIT.R2L=14EO                                                                                                  
+;2433           .SET/EDIT.R2H=17E1                                                                                                  
+;2434           .SET/EDIT.R3L=14E0                                                                                                  
+;2435           .SET/EDIT.R3H=17E1                                                                                                  
+;2436                                                                                                                               
+;2437   ;MTPR, MFPR, CHMX                                                                                                           
+;2438           .SET/MPRCHM.R1L=0D9D                                                                                                
+;2439           .SET/MPRCHM.R1H=OECB                                                                                                
+;2440           .SET/MPRCHM.R2L=0D9D                                                                                                
+;2441           .SET/MPRCHM.R2H=0ECB                                                                                                
+;2442           .SET/MPRCHM.R3L=OD9D                                                                                                
+;2443           .SET/MPRCHM.R3H=OECB                                                                                                
+;2444                                                                                                                               
+;2445   ;PROBE, LDPCTX, SVPCTX                                                                                                      
+;2446           .SET/PRLDSV.R1L=14E0                                                                                                
+;2447           .SET/PRLDSV.R1H=17E1                                                                                                
+;2448           .SET/PRLDSV.R2l=14E0                                                                                                
+;2449           .SET/PRLDSV.R2H=17F1                                                                                                
+;2450           .SFT/PRLDSV.R3L=14E0                                                                                                
+;2451           .SET/PRLDSV.R3H=17E1                                                                                                
+                                                                                                                                    
+                                                                                                                                    

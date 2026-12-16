@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  106
+;     MACRO.MIC              Register Transfer Macros                                                                               
+                                                                                                                                    
+;3855   .TOC "  Register Transfer Macros"                                                                                           
+;3856                                                                                                                               
+;3857   ALUS_BCD SIGN.ZERO              "CCMISC/ALUS_DSDZ.CCBR_ALUS"                                                                
+;3858   ALUS BCD SIGN.ZERO(M[])         "CCMISC/ALUS_DSDZ.CCBR_ALUS,MSRC/@1,RSRC/ZERO,ALU/OR,MUX/M.R1"                              
+;3859   AlUS SIGND                      "CCMISC/ALUS_SIGND.CCBR_ALUS"                                                               
+;3860   ALUS_UNSGN                      "CCMISC/ALUS_UNSGN.CCBR_ALUS"                                                               
+;3861   ASTLVL_M[].RL.24                "WCTRL/ASTLVL_WB,ALPCTL/WX_S,MSRC/@1,ROT/RR.MM.SIZ,VSIZE/1,DTYPE/BYTE"                      
+;3862   ASTLVL_R[]_M[]                  "WCTRL/ASTLVL_WB,SPW/RLONG RSRC/@1,ALU/OR,MUX/M.S,ROT/ZERO,MSRC/@2"                         
+;3863   ASTLVL_[]                       "WCTRL/ASTLVL_WB,LITRL/@1,LIT/LITRL,ROT/ZLIT24,ALPCTL/WX_S"                                 
+;3864         _                                                                                                                     
+;3865   BUS GRANT M[]_IPL               "BUS/GRANT,WCTRL/GRANT,SPW/MLONG,MSRC/@1"                                                   
+;3866                                                                                                                               
+;3867   CC_FPA                          "CCPSL/CC_WB.CCBR_ALUS,FPA/WBUS_FPA.CC"                                                     
+;3868   CC_M[]                          "CCPSL/CC_WB.CCBR_ALUS,ALU/OR,MUX/M.S,MSRC/@1,ROT/ZERO"                                     
+;3869   CC_M[].NOTAND.R[]               "CCPSL/CC_WB.CCBR_ALUS,MSRC/@1,RSRC/@2,MUX/M.R1,ALU/NOTAND"                                 
+;3870   CC_M[].OR.R[]                   "CCPSL/CC_WB.CCBR_ALUS,MSRC/@1,RSRC/@2,MUX/M.R1,ALU/OR"                                     
+;3871   CC_M[].OR.ZLIT0[]               "CCPSL/CC_WB.CCBR_ALUS,MSRC/@1,ROT/ZLIT0,LIT/LITRL,LITRL/@2,MUX/M.S,ALU/OR"                 
+;3872   CC_M[].XUR.ZLIT0[]              "CCPSL/CC_WB.CCBR_ALUS,MSRC/@1,ROT/ZLIT0,LIT/LITRL,LITRL/@2,MUX/M.S,ALU/XOR"                
+;3873   CC_M[]_MB.AND.ZLIT0[]           "CCPSL/CC_WB.CCBR_ALUS,MSRC/@1,SPW/MLONG,ALU/AND,MUX/M.S,ROT/ZLITO,LIT/LITRL,LITRL/@2""     
+;3874   CC_M[]_MB.ANDNOT.CONX(1)        "CCPSL/CC_WB.CCBR_ALUS,ALU/ANDNOT,MUX/M.S,SPW/MLONG,MSRC/@1,ROT/CONX.SIZ,VSIZE/1,DTYPE/BYTE"
+;3875   CC_M[]_MB.ANDNOT.CONX(4)        "CCPSL/CC_WB.CCBR_ALUS,ALU/ANDNOT,MUX/M.S,SPW/MLONG,MSRC/@1,ROT/CONX.SIZ,VSIZE/1,DTYPE/LONG"
+;3876   CC_M[]_MB.OR.CONX(1)            "CCPSL/CC_WB.CCBR_ALUS,ALU/OR,MUX/M.S,SPW/MLONG,MSRC/@1,ROT/CONX.SIZ,VSIZE/1,DTYPE/BYTE"    
+;3877   CC_M[]_ZLIT0[]                  "CCPSL/CC_WB.CCBR_ALUS,SPW/MLONG,MSRC/@1,ALPCTL/WX S,ROT/ZLIT0,LIT/LITRL,LITRL/@2"          
+;3878   CC_R[]                          "CCPSL/CC_WB.CCBR_ALUS,ALU/OR,MUX/R.S,RSRC/@1,ROT/ZERO"                                     
+;3879   CC_ZLIT0[]                      "CCPSL/CC_WB.CCBR_ALUS,ALPCTL/WX_S,ROT/ZLIT0,LIT/LITRL,LITRL/@1"                            
+;3880   CC_[]                           "CCPSL/CC_WB.CCBR_ALUS,ALPCTL/WX_S,ROT/ZLIT0,LIT/LITRL,LITRL/@1"                            
+;3881                                                                                                                               
+;3882   CONREGS_D_M[]_R[]               "WCTRL/CONWRITE,MSRC/@1,SPW/MLONG,ALU/OR,MUX/R.S,ROT/ZERO,RSRC/@2,DQ1/D_WX"                 
+;3883   CONREGS_M[]                     "WCTRL/CONWRITE,WB_M[@1]"                                                                   
+;3884   CONREGS_M[].OR.ZLIT16[]         'WCTRL/CONWRITE,ALU/OR,MUX/M.S,MSRC/@1,ROT/ZLIT16,LIT/LITRL,LITRL/@2"                       
+;3885   CONREGS_M[].RR.16               "WCTRL/CONWRITE,ROT/RR.MM.SIZ,VSIZE/1,DTYPE/WORD,MSRC/@1,ALPCTL/WX_S"                       
+;3886   CONREGS_M[]_R[]                 "WCTRL/CONWRITE,MSRC/@1,SPW/MLONG,RSRC/@2,MUX/R.S,ALU/OR,ROT/ZERO"                          
+;3887   CONREGS_R[]                     "WCTRL/CONWRITE,RSRC/@1,MUX/R.S,ALU/OR,ROT/ZERO"                                            
+;3888   CONREGS_ZLIT16[]                "WCTRL/CONWRITE,ALPCTL/WX_S,ROT/ZLIT16,LIT/LITRL,LITRL/@1"                                  
+;3889                                                                                                                               
+;3890   CRAR_ZLIT16[]                   "WCTRL/LOADCRAR,LITRL/@1,LIT/LITRL ROT/ZLIT16,ALPCTL/WX_S"                                  
+;3891                                                                                                                               
+;3892   D(OD)_ZLIT0[]                   "DQ1/D_WX,ROT/ZLIT0,LIT/LITRL,LITRL/@1,ALUOD/OR.OD,MUX/Z.S"                                 
+;3893   D_(M[] R[]).RR.9                "DQ1/D_WX,ALPCTL/WX_D_S,MSRC/@1,RSRC/@2,ROT/RR.MR.9"                                        
+;3894   D_(M[] R[]).RR.P                "ALPCTL/WX_D_S,MSRC/@1,RSRC/@2,ROT/RR.MR.P"                                                 
+;3895   D_(M[]+CONX(2)).SR.1            "DQ1/D_WX,ALU/A+B+CI.SR,MUX/M.S,MSRC/@1,ROT/CONX.SIZ,VSIZE/1,DTYPE/WORD"                    
+;3896   D_(M[].RR.P).AND.R[]            "DQ1/D_WX,MSRC/@1,RSRC/@2,ROT/RR.MM.P,ALU/AND,MUX/R.S"                                      
+;3897   D_(R[] M[]).RL.P                "ALPCTL/WX_D_S,MSRC/@2,RSRC/@1,ROT/RL.RM.P"                                                 
+;3898   D_(R[]+CONX(2)).SR.1            "DQ1/D_WX,ALU/A+B+CI.SR,MUX/R.S,RSRC/@1,ROT/CONX.SIZ,VSIZE/1,DTYPE/WORD"                    
+;3899   D_-1                            "ALPCTL/WX_D_S,ROT/MINUS1"                                                                  
+;3900   D_CONX.SIZ                      "ALPCTL/WX_D_S,ROT/CONX.SIZ"                                                                
+;3901   D_D+OLIT24[]                    "DQ1/D_WX,MUX/D.S,ALU/A+B+CI,ROT/OLIT24,LIT/LITRL,LITRL/@1"                                 
+;3902   D_D+R[]                         "DQ1/D_WX,RSRC/@1,MUX/D.R1,ALU/A+B+CI"                                                      
+;3903   D_D+R[]+AlKC                    "DQ1/D_WX,RSRC/@1,MUX/D.R1,ALU/A+B+CI,ALUCI/ALKC"                                           
+;3904   D_D+ZLIT0[]                     "DQ1/D_WX,MUX/D.S,ALU/A+B+CI,ROT/ZLIT0,LIT/LITRL,LITRL/@1"                                  
+;3905   D_D-1                           "DQ1/D_WX,ALU/A+B+CI,MUX/D.S,ROT/MINUS1"                                                    
+;3906   D_D-CONX(2)                     "DQ1/D_WX,ALU/A-B-CI,MUX/D.S,ROT/CONX.SIZ,VSIZE/1,DTYPE/WORD"                               
+;3907   D_D-CONX(4)                     "DQ1/D_WX,ALU/A-B-CI,MUX/D.S,ROT/CONX.SIZ,VSIZE/1,DTYPE/LONG"                               
+;3908   D_D-R[]                         "DQ1/D_WX,RSRC/@1,MUX/D.R1,ALU/A-B-CI"                                                      
+;3909   D_D-ZLIT0[]                     "DQ1/D_WX,LIT/LITRL,LITRL/@1,ROT/ZLIT0,MUX/D.S,AlU/A-B-CI"                                  
+                                                                                                                                    
+                                                                                                                                    

@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICR02  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  146
+;      INIT.MIC              Initialize Microcode for the Console and Power up                                                      
+                                                                                                                                    
+                                         ;5832  .TOC "  Initialize Microcode for the Console and Power up"                          
+                                         ;5833                                                                                      
+                                         ;5834  ;******************************************************************************     
+                                         ;5835  ;       INIT.MIC        INITIALIZATION IS CALLED BY THE CONSOLE AND AT POWER UP.    
+                                         ;5836  ;               RES0URCES               LONLIT                                      
+                                         ;5837  ;                                       FLAG2 CLEAR IF POWER UP                     
+                                         ;5838  ;                                             SET IF CONSOLE                        
+                                         ;5839  ;                                       FLAG0 WHETHER OR NOT POWER UP               
+                                         ;5840  ;                                       CRAR                                        
+                                         ;5841  ;                                       DREG                                        
+                                         ;5842  ;                                       VA                                          
+                                         ;5843  ;               OUTPUT                  PSL             41F0000                     
+                                         ;5844  ;                                       IPL             1F                          
+                                         ;5845  ;                                       CCBB            -1 (AT POWER UP ONLY)       
+                                         ;5846  ;                                       ASTLVL          4                           
+                                         ;5847  ;                                       SISR            0                           
+                                         ;5848  ;                                       FPDOFFSET       3                           
+                                         ;5849  ;                                   ** RCSR             0                           
+                                         ;5850  ;                                   ** XCSR<6>          0                           
+                                         ;5851  ;                                   ** MME              0 (SET WHEN PRINIT)         
+                                         ;5852  ;                                       PME             0                           
+                                         ;5853  ;                                       CACHE           INVALIDATED                 
+                                         ;5854  ;                                       TB              INVALIDATED                 
+                                         ;5855  ;                                   ** ICCS             0                           
+                                         ;5856  ;                                       PC              0                           
+                                         ;5857  ;                                       XB              FLUSHED WHEN PC_0           
+                                         ;5858  ;                                       SOFTIPR         0                           
+                                         ;5859  ;                                       PROCESS INIT IS ALSO DONE                   
+                                         ;5860  ;               SUBROUTINES             IN.CLR.CACHE.ROUT       CLEARS THE CACHE    
+                                         ;5861  ;                                       MP.MTPR.TBIA20  CLEARS THE TB               
+                                         ;5862  ;                                                                                   
+                                         ;5863  ;                                                                                   
+                                         ;5864  ;** I ASSUME RXCS IN THE SRM IS THE SAME AS RCSR IN DEFIN.                          
+                                         ;5865  ;    AND     TXCS IN THE SRM IS THE SAME AS XCSR IN DEFIN.                          
+                                         ;5866  ;    AND     MAPEN IN THE SRM IS THE SAME AS MME IN DEFIN.                          
+                                         ;5867  ;    AND     ICCS IN THE SRM IS THE SAME AS TCSR IN DEFIN.                          
+                                         ;5868  ;                                                                                   
+                                         ;5869  ;       A PROCESS INIT BUS FUNCTION IS DONE.                                        
+                                         ;5870  ;       EVERYTHING ELSE MENTIONED IN THE SRM SECTION 9.7                            
+                                         ;5871  ;       IS EITHER INITIALIZED BY THE  ARDWARE OR UNPREDICTABLE.                     
+                                         ;5872  ;****************************************************************************       
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

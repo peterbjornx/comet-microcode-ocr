@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   76
+;     DEFIN.MIC              Machine Definition         : ALU, ALUCI, ALUOD, ALUSHF, ALUXM                                          
+                                                                                                                                    
+;2652   .TOC "  Machine Definition              : ALU, ALUCI, ALUOD, ALUSHF, ALUXM"                                                 
+;2653                                                                                                                               
+;2654   ALU/=<53:50>            ;ALU FUNCTION CONTROL FOR MUX/(M.R1, M.R2, M.Q1, M,Q2                                               
+;2655                           ;M.S, XM.R, XM.Q, ZM.S, D.R1, D.Q1, D.Q2, D.S, R.Q, R.S)                                            
+;2656           A-B-CI=0        ;SUB WITH CARRY INPUT                                                                               
+;2657           A-B-CI.BCD=1    ;BCD SUB WITH CARRY INPUT                                                                           
+;2658           A-B-CI.SR=2     ;(SUB WITH CARRY INPUT) SHIFTED RIGHT                                                               
+;2659           A-B-CI.SL=3     ;(SUB WITH CARRY INPUT) SHIFTED LEFT                                                                
+;2660           B-A-CI=0C       ;SUB WITH CARRY INPUT                                                                               
+;2661                                                                                                                               
+;2662           A+B+CI=4        ;ADD WITH CARRY INPUT                                                                               
+;2663           A+B+CI.BCD=5    ;BCD ADD WITH CARRY INPUT                                                                           
+;2664           A+B+CI.SR=6     ;(ADD WITH CARRY INPUT) SHIFTED RIGHT                                                               
+;2665           A+B+CI.SL=7     ;(ADD WITH CARRY INPUT) SHIFTED LEFT                                                                
+;2666                                                                                                                               
+;2667           AND=8           ;A.AND.B                                                                                            
+;2668           OR=9            ;A.OR.B                                                                                             
+;2669           AND.SR=0A       ;(A.AND.B) SHIFTED RIGHT                                                                            
+;2670           AND.SL=0B       ;(A.AND.B) SHIFTED LEFT                                                                             
+;2671           XOR=0D          ;A.XOR.B                                                                                            
+;2672           ANDNOT=0E       ;A.AND.(.NOT.B)                                                                                     
+;2673           NOTAND=0F       ;(.NOT.A).AND.B                                                                                     
+;2674                                                                                                                               
+;2675   ALUCI/=<59:58>          ;ALU CARRY INPUT CONTROL WHEN MUX DOES NOT SELECT S ROT AND P OR S LATCH IS NOT MODIFIED            
+;2676           ZERO=0          ;CI <- 0                                                                                            
+;2677           ALKC=1          ;CI <- ALK<C>                                                                                       
+;2678           ONE=2           ;CI <- 1                                                                                            
+;2679           PSLC=3          ;CI <- PSL<C>                                                                                       
+;2680                                                                                                                               
+;2681   ALUOD/=<53:50>          ;ALU FUNCTION CONTROL FOR MUX/(D.R2, Z.S)                                                           
+;2682           AND.OD=8        ;A.AND.B                OUTPUT DISABLE                                                              
+;2683           OR.OD=9         ;A.OR.B                 OUTPUT DISABLE                                                              
+;2684           AND.SR.OD=0A    ;(A.AND.B) SHFTD RIGHT  OUTPUT DISABLE                                                              
+;2685           AND.SL.OD=0B    ;(A.AND.B) SHFTD LEFT   OUTPUT DISABLE                                                              
+;2686           B-A-CI.OD=0C    ;SUB WITH CARRY         OUTPUT DISABLE                                                              
+;2687           XOR.OD=0D       ;A.XOR.B                OUTPUT DISABLE                                                              
+;2688           ANDNOT.OD=0E    ;A.AND.(.NOT.B)         OUTPUT DISABLE                                                              
+;2689           NOTAND.OD=0F    ;(.NOT.A).AND.B         OUTPUT DISABLE                                                              
+;2690                                                                                                                               
+;2691   ALUSHF/=<62:60>         ;ALP SHIFT-IN CONTROL_WHEN MUX DOES NOT SELECT S ROT AND P OR S LATCH IS NOT MODIFIED               
+;2692                           ;ALU      Q                                                                                         
+;2693           ;HARD DFFAULT   ; 0       0                                                                                         
+;2694           ZERO=0          ; 0       0                                                                                         
+;2695           ONE=1           ; 1       1                                                                                         
+;2696           SHF=2           ;(SHIFT ALU'Q)  (SEF TABLE 1)                                                                       
+;2697           ROT=3           ;(ROT   ALU'Q)  (SEE TABLE 1)                                                                       
+;2698           ALUO.Q1=4       ; 0       1                                                                                         
+;2699           ALU1.Q0=5       ; 1       0                                                                                         
+;2700           WBUS30=6        ;WBUS<30> WBUS 30>                                                                                  
+;2701           PSLC=7          ;PSL<C>   PSL<C>                                                                                    
+;2702                                                                                                                               
+;2703   ALUXM/=<63:63>          ;MBUS SIGN/ZERO FXT_CONTOL                                                                          
+;2704           ZERO=0          ;ZERO EXTEND MBUS                                                                                   
+;2705           SIGN=1          ;SIGN EXTEND MBUS                                                                                   
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   16
+;    REV750.MIC              REVISION 98                                                                                            
+                                                                                                                                    
+;166    ;       EDIT -          Fix EDITPC to get proper result in R0, R1                                                           
+;167    ;       CHAR -          Fix_MATCHC bug if obi length > src length                                                           
+;168    ;       INTLOG -        Swap a micro-address in ADWC routine to fix a bug in EDIV                                           
+;169    ;                       Fix EDIV problem such that largest negative number is acceptable.                                   
+;170                                                                                                                                
+;171    ; 53    CONSOL -        Fix D P<CR> to not deposit a zero in the PSL.                                                       
+;172    ;       PRLDSV -        Fix SVPCTX to save the SP in KSP (as well as the PCB) when executed on the kerral stack.            
+;173    ;       FLOAT -         Fix EMODD to not generate a dirty zero on cases with extreme overflow.                              
+;174    ;       INIT -          Fix invalidating of the TB to not miss the first two locations.                                     
+;175    ;       OSR -           Fix OS.BOA.QUAD indexed immediate to return the proper address.                                     
+;176    ;       DECMAL -        Fix CVTTP to clear the high nibble of a zero length_destination when a page fault occurs trying     
+;177    ;                       to write the destination.                                                                           
+;178    ;                       Fix CVTLP to properly set/clear Z if overflow occurs.                                               
+;179    ;                       Fix CVTPT and_CVTPS to properly set CC's for destination length = 0.                                
+;180    ;                       Fix CVTTP and CVTSP to take a reserved operand fault for all_illegal bytes that overflow.           
+;181    ;                       Fix CVTPS and CVTPT to set Z if the srclen > dstlen and dst en is_even.                             
+;182    ;       EDITPC -        Fix REPLACE_SIGN to work if a page fault occurs trying to do the fix up.                            
+;183    ;       IANDE -         Fix machine check code to disable cache on cache parity errors.                                     
+;184    ;       MACRO -         New macros for G and H.                                                                             
+;185    ; 52    PCALL -         Fix CALLx to pass the right faulting address on an ACV to memory management.                        
+;186    ;       MM -            Add a label for the fix in PCALL to jump to.                                                        
+;187    ;       MISQUE -        Fix REMQxI reg dest to properly disable header .ne. addr check                                      
+;188    ;       MPRCHM -        Add a BUS/PRB.RD.PTE.K to micro word 0DFA to cure a deadlock problem that                           
+;189    ;                       occurs when running 3 massbuses at the same time                                                    
+;190    ; 51 ****************** Rev 51 was skipped to save a ROM in an ECO.                                                         
+;191    ; 50    MISQUE -        Fix interlocked queues to page fault properly.                                                      
+;192    ; 49    DECMAL -        Fix converts to save/restore the flags when taking an interrupt with FPD set.                       
+;193    ;                       Fix DIVP infinite loop on illegal data bug.                                                         
+;194    ;       IANDE -         Fix FD opcode decode.                                                                               
+;195    ;                       Remove Q_0 from FX.IE.FD.RET.                                                                       
+;196    ;                       Fix WRT BUS ERR double error halt.  Change halt code to 5.                                          
+;197    ;                       Clear FPA traps to avoid erroneous trap.                                                            
+;198    ;                       Set stack flag on halts to tell console to look at front panel.                                     
+;199    ;                       Load PC with SCBB+offset on halt due to vector<1:0>=3.                                              
+;200    ;                       Fix disabling of cache on cache machine checks.                                                     
+;201    ;                       Fix console interrupts to properly clear transmitter interrupts.                                    
+;202    ;                       Fix handling of FPA detected faults.                                                                
+;203    ;                       Fix raising of IPL to 1F on KSNV.                                                                   
+;204                                                                                                                                
+;205    ; 49    FLOAT -         Fix POLYD accuracy and dirty zero bugs.                                                             
+;206    ;                       Put in rom section of G and_H floating.                                                             
+;207    ;                       Change CRC to clear PSL<C>.                                                                         
+;208    ;                       Change ACBF and ACBD for compatability wiht G and H floating.                                       
+;209    ;                       Fix condition codes for CMPD with the FPA.                                                          
+;210    ;                       Fix size on FPA converts.                                                                           
+;211    ;       GHFLT -         Add G and H floating.                                                                               
+;212    ;       INIT -          Turn off the cache when doing memory test for booting.                                              
+;213    ;                       Initialize the UNIBUS in the INIT code.                                                             
+;214    ;                       Clear TU58 control and status registers in INIT.                                                    
+;215    ;                       Avoid machine hang clearing TB and CACHE.                                                           
+;216                                                                                                                                
+;217    ; 49    CONSOL -        Attempt restart for halt codes other than 6.                                                        
+;218    ;                       Fix clearing of halt pending on restart.                                                            
+;219    ;       INTLOG -        Fix FPA interface bugs.                                                                             
+;220    ;       PCALL -         Fix CALL and RET to do exact probe if approcimate probe gets TNV.                                   
+                                                                                                                                    
+                                                                                                                                    

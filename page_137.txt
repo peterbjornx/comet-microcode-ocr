@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  137
+;      INIT.MIC              Power Up                   : Power Up                                                                  
+                                                                                                                                    
+                                         ;5453  =00     ;00-----------------------------; D                                         
+                                         ;5454          PC_M[PC]+ZLIT4[30],             ; POINT PC TO RIGHT ROM                     
+U 0814, 0981,ADD1,0031,8487,0081,7       ;5455          NEXT/BO.CHECK ROM               ;                                           
+                                         ;5456                                                                                      
+                                         ;5457          ;01-----------------------------; C                                         
+                                         ;5458          PC_M[PC]+ZLIT4[20],             ; POINT PC TO RIGHT ROM                     
+U O815, 0D81,ADD1,0031,0487,0081,7       ;5459          NE T/BO.CHECK ROM               ;                                           
+                                         ;5460                                                                                      
+                                         ;5461          ;1O-----------------------------; B                                         
+                                         ;5462          PC_M[PC]+ZLIT4[10],             ; POINT PC TO RIGHT ROM                     
+U 0816, 0D81,ADD1,0030,8487,0081,7       ;5463          NEXT/BO.CHECK ROM               ;                                           
+                                         ;5464                                                                                      
+                                         ;5465  BO.CHECK ROM:                                                                       
+                                         ;5466          ;11-----------------------------; A                                         
+                                         ;5467          WB_SEXT(XB).XOR.MINUS1 PC_PC+2, ; CHECK FOR NON-EXISTENT ROM                
+U 0817, 0081,7E5F,4A50,2047,0083,0       ;5468          WX.NE.0?                        ;                                           
+                                         ;5469                                                                                      
+                                         ;5470  =00     ;00-----------------------------;                                           
+                                         ;5471          M[FPDOFFSET]_ZLITO[14],         ; PASS 'NO ROM' ERROR CODE                  
+U 0830, 0986,CC37,0030,A047,0000,1       ;5472          NEXT/CN.CONSOLE                 ;                                           
+                                         ;5473                                                                                      
+                                         ;5474  BO.IRD1:                                                                            
+                                         ;5475          ;01-----------------------------;                                           
+                                         ;5476          M[FPDOFFSET]_ZLIT0[0],          ; DON'T CONFUSE CHARLIE WITH FPDOFFSET      
+U 0831, 0586,CC37,0030,0047,0481,A       ;5477          PUSH,NEXT/BO.IRD1_SUB           ; DO SUB CALL FOR RTUT RETURN               
+                                         ;5478                                                                                      
+                                         ;5479          ;10-----------------------------;                                           
+U 0832, 0C80,0036,4O30,0047,0072,2       ;5480          NEXT/CO.NOP                     ; WASTE A CYCLE AND THEN IRD1               
+                                         ;5481  =                                                                                   
+                                         ;5482  BO.IRD1_SUB:                                                                        
+                                         ;5483          ;-------------------------------;                                           
+                                         ;5484          RETURN AND INHIBIT DESTINATIONS,; TELL THE HARDWARE ABOUT POWER UP          
+U 081A, 0C80,0036,40F0,0047,0000,1       ;5485          NEXT/1                          ; FORCE A RETURN +1                         
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

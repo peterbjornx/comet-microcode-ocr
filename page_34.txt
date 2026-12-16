@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   34
+;    CHARTS.MIC              Macro Level Charts         : System Control Block                                                      
+                                                                                                                                    
+;803    .TOC "  Macro Level Charts              : System Control Block"                                                             
+;804                                                                                                                                
+;805    ;   Vector              Description             IPL             I/E                                                         
+;806                                                                                                                                
+;807    ;   SCBB+0              Not Used                -               -                                                           
+;808    ;   SCBB+4              Machine Check           1F              E                                                           
+;809    ;   SCBB+8              Kernel Stack Invalid    1F              E                                                           
+;810    ;   SCBB+C              Power Fail              1E              I                                                           
+;811    ;   SCBB+10             Reserved 0pcode         -               E                                                           
+;812    ;   SCBB+14             Customer Opcode XFC     -               E                                                           
+;813    ;   SCBB+18             Reserved Operand        -               E                                                           
+;814    ;   SCBB+1C             Reserved Address Mode   -               E                                                           
+;815    ;   SCBB+20             Access Violation        -               E                                                           
+;816    ;   SCBB+24             Translation Invalid     -               E                                                           
+;817    ;   SCBB+28             Trace Trap              -               E                                                           
+;818    ;   SCBB+2C             Breakpoint Opcode       -               E                                                           
+;819    ;   SCBB+30             Compatability Mode      -               E                                                           
+;820    ;   SCBB+34             Arithmetic Trap         -               E                                                           
+;821    ;   SCBB+40             CHMK                    -               E                                                           
+;822    ;   SCBB+44             CHME                    -               E                                                           
+;823    ;   SCBB+48             CHMS                    -               E                                                           
+;824    ;   SCBB+4C             CHMU                    -               E                                                           
+;825    ;   SCBB+54             Corrected Read Data     1A              I                                                           
+;826    ;   SCBB+60             Write Bus Error         1D              I                                                           
+;827    ;   SCBB+84             Snft Interrupt          1               I                                                           
+;828    ;   SCBB+88             Soft Interrupt          2               I                                                           
+;829    ;   SCBB+8C             Soft Interrupt          3               I                                                           
+;830    ;   SCBB+90             Soft Interrupt          4               I                                                           
+;831    ;   SCBB+94             Soft Interrupt          5               I                                                           
+;832    ;   SCBB+98             Soft Interrupt          6               I                                                           
+;833    ;   SCBB+9C             Soft Interrupt          7               I                                                           
+;834    ;   SCBB+A0             Soft Interrupt          8               I                                                           
+;835    ;   SCBB+A4             Soft Interrupt          9               I                                                           
+;836    ;   SCBB+A8             Soft Interrupt          A               I                                                           
+;837    ;   SCBB+AC             Soft Interrupt          B               I                                                           
+;838    ;   SCBB+AD             Soft Interrupt          C               I                                                           
+;839    ;   SCBB+B4             Soft Interrupt          D               I                                                           
+;840    ;   SCBB+B8             Soft Interrupt          E               I                                                           
+;841    ;   SCBB+BC             Soft Interrupt          F               I                                                           
+;842    ;   SCBB+C0             Interval Timer          18              I                                                           
+;843    ;   SCBB+F0             TU-58   Receive         14              I                                                           
+;844    ;   SCBB+F4             TU-58 Transmit          14              I                                                           
+;845    ;   SCBB+F8             Console Receive         14              I                                                           
+;846    ;   SCBB+FC             Con ole Transmit        14              I                                                           
+;847    ;   SCBB+110-1C8        MASSBUS                 14-17           I                                                           
+;848    ;   SCBB+200            Unibus                  14-17           I                                                           
+;849    ;                                                                                                                           
+;850    ;   MACRO VECTOR BITS<1:0> = 0 ; Process Interrupt on Kernel Stack unless PSL <IS> = 1                                      
+;851    ;   MACRO VECTOR BITS<1:0> = 1 ; Process Interrupt or Exception on Interrupt Stack                                          
+;852    ;   MACRO VECTOR BITS<1:0> = 2 ; Trap to WCS location 2001 for service if WCS is present .                                  
+;853    ;   MACRO VECTOR BITS<1:0> = 3 ; Halt Processor                                                                             
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

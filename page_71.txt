@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   71
+;    REGION.MIC              Control Store Region Expressions                                                                       
+                                                                                                                                    
+;2452                                                                                                                               
+;2453   ;Interrupts and Exceptions                                                                                                  
+;2454           .SET/IANDE.R1L=0ECC                                                                                                 
+;2455           .SET/IANDE.R1H=0FFF                                                                                                 
+;2456           .SET/IANDE.R2L=0ECC                                                                                                 
+;2457           .SET/IANDE.R2H=0FFF                                                                                                 
+;2458           .SET/IANDE.R3L=0ECC                                                                                                 
+;2459           .SET/IANDE.R3H=0FFF                                                                                                 
+;2460                                                                                                                               
+;2461   ;Memory Management                                                                                                          
+;2462           .SET/MM.R1L=14F0                                                                                                    
+;2463           .SET/MM.R1H=17E1                                                                                                    
+;2464           .SET/MM.R2L=14E0                                                                                                    
+;2465           .SET/MM.R2H=17E1                                                                                                    
+;2466           .SET/MM.R3L=14E0                                                                                                    
+;2467           .SET/MM.R3H=17E1                                                                                                    
+;2468                                                                                                                               
+;2469   ;Compatibility Mode                                                                                                         
+;2470           .SET/CMODE.R1L=1400                                                                                                 
+;2471           .SET/CMODE.R1H=14DF                                                                                                 
+;2472           .SET/CMODE.R2L=1400                                                                                                 
+;2473           .SET/CMODE.R2H=14DF                                                                                                 
+;2474           .SET/CMODE.R3L=1400                                                                                                 
+;2475           .SET/CMODE.R3H=14DF                                                                                                 
+;2476                                                                                                                               
+;2477   ;Micro Verify                                                                                                               
+;2478           .SET/MV.R1L=14E0                                                                                                    
+;2479           .SET/MV.R1H=17E1                                                                                                    
+;2480           .SET/MV.R2L=14E0                                                                                                    
+;2481           .SET/MV.R2H=17E1                                                                                                    
+;2482           .SET/MV.R3L=14E0                                                                                                    
+;2483           .SET/MV.R3H=17E1                                                                                                    
+;2484                                                                                                                               
+;2485   ;Native Mode Operand Specifier                                                                                              
+;2486           .SET/OSR.R1L=0400                                                                                                   
+;2487           .SET/OSR.R1H=04F8                                                                                                   
+;2488           .SET/OSR.R2L=0400                                                                                                   
+;2489           .SET/OSR.R2H=04F8                                                                                                   
+;2490           .SET/OSR.R3L=0400                                                                                                   
+;2491           .SET/OSR.R3H=04F8                                                                                                   
+;2492                                                                                                                               
+;2493   ;IRD1                                                                                                                       
+;2494           .SET/IRD1.R1L=0000                                                                                                  
+;2495           .SET/IRD1.R1H=03EA                                                                                                  
+;2496                                                                                                                               
+;2497   ;IRDX                                                                                                                       
+;2498           .SET/IRDX.R1L=0000                                                                                                  
+;2499           .SET/IRDX.R1H=03EA                                                                                                  
+;2500           .SET/IRDX.R2L=0000                                                                                                  
+;2501           .SET/IRDX.R2H=O3EA                                                                                                  
+;2502                                                                                                                               
+;2503                                                                                                                               
+;2504                                                                                                                               
+;2505                                                                                                                               
+;2506                                                                                                                               
+                                                                                                                                    
+                                                                                                                                    

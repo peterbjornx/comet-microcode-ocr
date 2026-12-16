@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   17
+;    REV750.MIC              REVISION 98                                                                                            
+                                                                                                                                    
+;221    ;       MISQUE -        Make change for doing restarts on HALT.                                                             
+;222    ;                       Fix interlocked gueues to set MM.NOINT before trying to clear the lock if reserved operand.         
+;223    ;       MPRCHM -        Fix deposit to IORESET from the console to not take interrupts.                                     
+;224    ;                       Change FPA present IPR to use a branch so it will work from the console.                            
+;225    ;                       Avoid machine hang clearing TB and CACHE.                                                           
+;226                                                                                                                                
+;227    ;       OSR -           Fix indexed immediate.                                                                              
+;228    ;                       Change write type immediate operands to properly bump the PC.                                       
+;229    ;       MM -            Fix bug in MM.PRB.WRITE.SIZ when address crosses a page boundary.                                   
+;230    ;                       Fix MM.PB.PROBE to properly restore MDR.                                                            
+;231    ;                       Fix MM.GET.WRITE.PTE to restcre VA for TNV fetching process PTE.                                    
+;232    ;                       Avoid machine hang loading the TB.                                                                  
+;233    ;       CHAR -          Fix FPD bug in MATCHC.                                                                              
+;234    ;       PRLDSV -        Avoid machine hang clearing the TB.                                                                 
+;235                                                                                                                                
+;236    ; 48    Initial release to manufacturing.                                                                                   
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

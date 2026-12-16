@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page   35
+;    CHARTS.MIC              Macro Level Charts              : Massbus and Unibus Vector Generation                                 
+                                                                                                                                    
+;854    .TOC "  Macro Level Charts              : Massbus and Unibus Vector Generation"                                             
+;855                                                                                                                                
+;856    ; MASSBUS VECTORS                                                                                                           
+;857    ;     MDR after CMI WRITE VECTOR from a Massbus Adaptor                                                                     
+;858    ;                                                                                                                           
+;859    ;     +---------------------------------------------------------------+                                                     
+;860    ;     |3 3 2 2 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0|   XX = The encoded priority plug BR. XX = 00 for BR4
+;861    ;     |1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0|                                         = O1 for BR5
+;862    ;     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+                                         = 10 for BR6
+;863    ;                        MBZ                    |0 0 1 X X 0 1 Y Y 0 0|                                         = 11 for BR7
+;864    ;     +-----------------------------------------+-----+-------+-------+   YY = The M8A address jumper selection.            
+;865    ;                                                                                                          YY = 00 for MBA 0
+;866    ;                                                                                                             = 01 for MBA 1
+;867    ;                                                                                                             = 10 for MBA 2
+;868    ; UNIBUS VECTORS                                                                                                            
+;869    ;     MDR after CMI WRITE VECTOR from UBI 0                                                                                 
+;870    ;     +-----------------------------------------+---------------------+                                                     
+;871    ;     |                  MBZ                    |0 1 Z Z Z Z Z Z Z Z Z|   ZZZZZZZZ = The Unibus vector                      
+;872    ;     +-----------------------------------------+-----+---------------+                                                     
+;873    ;                                                                                                                           
+;874    ;     MDR after CMI WRITE VECTOR from UBI 1                                                                                 
+;875    ;     +-----------------------------------------+---------------------+                                                     
+;876    ;     |                  MBZ                    |1 0 Z Z Z Z Z Z Z Z Z|                                                     
+;877    ;     +-----------------------------------------+-----+-------+-------+                                                     
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

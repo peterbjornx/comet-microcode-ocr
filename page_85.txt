@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   85
+;     DEFIN.MIC              Machine Definition         : ROT                                                                       
+                                                                                                                                    
+;3035   .TOC "  Machine Definition              : ROT"                                                                              
+;3036                                                                                                                               
+;3037   .NOCREF                                 ;SET UP FOR CREF ONLY WHEN FULL ASSEMBLY                                            
+;3038   ROT/=<63:58>                            ;SUPER ROTATOR CONTROL                           | SRKSTA<1>      SRKSTA<0>         
+;3039                                           ;------------------------------------------------+----------------------------------
+;3040           XZ.MR=0                         ;EXTRACT & ZERO EXTEND_M'R, POS = PL, SIZE = SL  | SL.EQ.0        (PL<4:0>+SL).GT.32
+;3041           XZ.MM=1                         ;EXTRACT & ZERO EXTEND M'M, POS = PL, SIZE = SL  | SL.EQ.0        (PL<4:0>+SL).GT.32
+;3042           XZ.RR=2                         ;EXTRAC1 & ZERO EXTEND R'R, POS = PL, SIZE = SL  | SL.EQ.0        (PL<4:0>+SL).GT.32
+;3043           XZ.VPN=0D,     .VALIDITY=<V072> ;EXTRACT & ZERO EXTEND M'M, POS = 09, SIZE = 21  | DSIZE<1>       DSIZE<0>          
+;3044           XZ.PTX=0C,     .VALIDITY=<V072> ;EXTRACT & ZERO EXTEND M'M, POS = 07, SIZE = 23  | DSIZE<1>       DSIZE<0>          
+;3045                                           ;                                                |                                  
+;3046           CLR1BM=13                       ;CLR M<07:0>                                     | S<3:0>.NE.0    S<3:0>.NE.(11,13) 
+;3047           CLR2BM=12                       ;CLR M<15:0>                                     | S<3:0>.NE.0    S<3:0>.NE.(11,13) 
+;3048           CLR3BM=14                       ;CLR M<23:0>                                     | ASCII SIGN CHECK (SEE TABLE)     
+;3049                                           ;                                                |                                  
+;3050           RL.RM.P=23                      ;ROT LEFT  R'M, NO. BITS = PLATCH<4:0>  (NOTE 1) | WX<31:16>.NE.0 WX<15:0>.NE.0     
+;3051           RL.RM.PS=20                     ;ROT LEFT  R'M, NO. BITS = (PL+SL)<4:0> (NOTE 1) | SL.EQ.0        UNDEFINED         
+;3052           RL.RM.4=8,     .VALIDITY=<V072> ;ROT LEFT  R'M, NO. BITS = 4                     | DSIZE<1>       DSIZE<0>          
+;3053           RL.MM.P=21                      ;ROT LEFT  M'M, NO. BITS = PLATCH                | SL.EQ.0        PL<5>             
+;3054           RL.MM.PTE=11                    ;ROT LEFT  M'M, NO. BITS = 9                     | S<3:0>.NE.0    S<3:0>.NE.(11,13) 
+;3055           RL.RR.P=22                      ;ROT LEFT  R'R, NO. BITS = PLATCH                | SL.EQ.0        PL<5>             
+;3056                                           ;                                                |                                  
+;3057           RR.MR.P=4                       ;ROT RIGHT M'R, NO. BITS = PLATCH<4:0>           | SL.EQ.0        (PL<4:0>+SL).GT.32
+;3058           RR.MR.PS=24                     ;ROT_RIGHT M'R, NO. BITS = (PL+SL)<4:0>          | SL.EQ.0        (PL<4:0>+SL).GT.32
+;3059           RR.MR.4=9,     .VALIDITY=<V072> ;ROT_RIGHT M'R, NO. BITS = 4                     | DSIZE<1>       DSIZE<0>          
+;3060           RR.MR.S=7                       ;ROT RIGHT M'R, NO. BITS = SLATCH<4:0>           |    0           PL<5>             
+;3061           RR.MR.9=0B,    .VALIDITY=<V072> ;ROT RIGHT M'R, NO. BITS = 9                     | DSIZE<1>       DSIZE<0>          
+;3062           RR.MM.P=5                       ;ROT RIGHT M'M, NO. BITS = PLATCH                | SL.EQ.0        (PL<4:0>+SL).GT,32
+;3063           RR.MM.PS=25                     ;ROT RIGHT M'M, NO. BITS = PLATCH+SLATCH         | SL,EQ.0        (PL<4:0>+SL),GT.32
+;3064           RR.MM.SIZ=0E,  .VALIDITY=<V070> ;ROT RIGHT M'M, NO. BITS = 8,16,24,0             | DSIZE<1>       DSIZE<0>          
+;3065           RR.RR.P=6                       ;ROT RIGHT R'R, NO. BITS = PLATCH                | SL.EQ.0        (PL<4:0>+SL),GT.32
+;3066           RR.RR.PS=26                     ;ROT RIGHT R'R, NO. BITS = PLATCH+SLATCH         | SL.EQ.0        (PL<4:0>+SL).GT.32
+;3067           RR.RR.SIZ=0A,  .VALIDITY=<V070> ;ROT RIGHT R'R, NO. BITS = 8,16,24,0             | DSIZE<1>       DSIZE<0>          
+;3068                                           ;                                                |                                  
+;3069           ASL.R.P=28                      ;ARITH SHF LEFT  R, NO. BITS = PLATCH (NOTE 2)   | PL<4:0>,EQ.0   PL<5>             
+;3070           ASL.R.SIZ=17,  .VALIDITY=<V070> ;ARITH SHF LEFT  R, NO. BITS = 0,1,2,3           | ASCII SIGN CHECK (SFF TABLE)     
+;3071           ASL.R.7=15                      ;ARITH SHF LEFT  R, NO. BITS = 7                 | ASCII SIGN CHECK (SEE TABLE)     
+;3072           ASL.M.P=29                      ;ARITH SHF LEFT  M, NO. BITS = PLATCH (NOTE 2)   | PL<4:0>.EQ.0   PL<5>             
+;3073                                           ;                                                |                                  
+;3074           ASR.M.P=3                       ;ARITH SHF RIGHT M, NO. BITS = PLATCH            |     0          PL<5>             
+;3075           ASR.M.-P=2A                     ;ARITH SHF RIGHT M, NO. BITS = -PLATCH           | PL<4:0>.EQ.0   PL<5>             
+;3076           ASR.M.3=1D                      ;ARITH SHF RIGHT M, NO. BITS = 3                 | ASCII SIGN_CHECK (SEE TABLE)     
+;3077                                           ;                                                |                                  
+;3078           GETNIB=0F,     .VALIDITY=<V072> ;GET LEAST SIGNIFICANT NIBBLE FR0M_MBUS          | DSIZE<1>       DSIZE<0>          
+;3079           BCDSWP=18                       ;BCD SWAP, MBUS                                  | S<3:0>.NE.0    S<3:0>.NE.(11,13) 
+;3080           CVTPN=1B                        ;CONVERT PACKED TO NUMERIC, 4NIB TO 4BYTE, MBUS  | S<3:0>.NE.0    S<3:0>.NE.(11,13) 
+;3081                                           ;RBUS_MUST = 3XX33(HEX)                          |                                  
+;3082           CVTNP=1F                        ;CONVERT_NUMERIC TO PACKED, 8BYTE TO 8NIB, M'P   | ASCII SIGN CHECK (SEE TABLE)     
+;3083                                           ;                                                |                                  
+;3084           PL_MSS=27                       ;FIND MOST SIGNIFICANT_BIT SET MBUS,WBUS         | WX<31:16>.NE.0 WX<15:0>.NE.0     
+;3085           GETEXP=10                       ;EXTRACT & ZERO EXTEND M'M POS = 7, SIZE = 8     | S<3:0>.NE.0    S<3:0>.NE.(11,13) 
+;3086           GETFPF=19                       ;UNPACK FLOATING POINT FRACTI0N, M'R             | S<3:0>.NE.0    S<3:0>.NE.(11,13) 
+;3087           FPLIT=1E                        ;EXPAND FLOATING POINT LITERAL, MBUS             | ASCII SIGN CHECK (SEE TABLE)     
+;3088           FPACK=1A                        ;S ROT<31:16,15,14:7,6:0> <-                     | S<3:0>.NE.0    S<3:0>.NE.(11,13) 
+;3089                                           ; MB<24:9>,0,RB<7:0>,MB<31:25>                   |                                  
+                                                                                                                                    
+                                                                                                                                    

@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page  101
+;     MACRO.MIC              MACRO.MIC                                                                                              
+                                                                                                                                    
+                                         ;3673  .TOC "MACRO.MIC"                                                                    
+                                         ;3674  .TOC "REVISI0N 60.0"                                                                
+                                         ;3675  ;     Jeff Peng, Gerard Koeckhoven, Brian Allison, C. E. MCDOWELL,  P. R. GUILBAULT 
+                                         ;3676                                                                                      
+;3677   .NOBIN                                                                                                                      
+;3678   .TOC "  Revision History"                                                                                                   
+;3679                                                                                                                               
+;3680   ; 60    Add Macro in IANDE.MIC for restore data from M[ERRCOD]                                                              
+;3681   ; 59    Add Macro for OSR.MIC increment_PC                                                                                  
+;3682   ;       Add Macro for setting patch bit                                                                                     
+;3683   ; 58    Add Macro for interval timer                                                                                        
+;3684   ; 57    Add Macros to support CMT053 (GH)                                                                                   
+;3685   ; 56    Add Macro to support CMT052                                                                                         
+;3686   ; 55    ADD MACROS TO SUPPORT CMT049                                                                                        
+;3687   ; 54    Initial release.                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

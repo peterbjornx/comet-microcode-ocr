@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   82
+;     DEFIN.MIC              Machine Definition         : ISTRM, JSR, LIT, LITRL, LONLIT, MISC                                      
+                                                                                                                                    
+;2919   .TOC "  Machine Definition              : ISTRM, JSR, LIT, LITRL, LONLIT, MISC"                                             
+;2920                                                                                                                               
+;2921   ISTRM/=<33:33>,.DEFAULT=0                                                                                                   
+;2922           NOP=0                                   ;ISIZE IS DETERMINED BY HARDWARE                                            
+;2923           ISIZE_DSIZE=1,  .VALIDITY=<V070>        ;ISIZE IS DETERMINED BY DSIZE                                               
+;2924                                                                                                                               
+;2925   JSR/=<14:14>,.DEFAULT=0                         ;SUBROUTINE CONTROL                                                         
+;2926           NOP=0                                   ;NO OPERATION                                                               
+;2927           PUSH=1                                  ;PUSH CURRENT ADDRESS ON MICRO STACK                                        
+;2928                                                                                                                               
+;2929   LIT/=<77:76>,.DEFAULT=0                         ;DEFINE UWORD FIELD INTERPRETATIONS                                         
+;2930           NORMAL=0                                ;FIELDS ARE NORMAL                                                          
+;2931           LITRL=1,        .VALIDITY=<V071>        ;SHORT LITERAL FIELD ENABLED                                                
+;2932           FPAWAIT=2                               ;WAIT FOR FPA TO COMPLETE PROCESSING                                        
+;2933           LONLIT=3                                ;LONG LITERAL FIELD ENABLED                                                 
+;2934                                                                                                                               
+;2935   LITRL/=<39:31>,         .VALIDITY=<V071>        ;SHORT LITERAL                                                              
+;2936                                                                                                                               
+;2937   LONLIT/=<62:31>                                 ;LONG LITERAL                                                               
+;2938                                                                                                                               
+;2939   MISC/=<75:71>,.DEFAULT=1O                       ;DEFINE MISC FUNCTIONS                                                      
+;2940           NOP=10                                                                                                              
+;2941                                                                                                                               
+;2942           CLR.FLAG0=0                             ;CLEAR FLAG 0                                                               
+;2943           ClR.FLAG1=1                             ;CLEAR FLAG 1                                                               
+;2944           CLR.FLAG2=2                             ;CLEAR FLAG 2                                                               
+;2945           CLR.FLAG3=3                             ;CLEAR FLAG 3                                                               
+;2946           CLR.MMNOINT=4                           ;CLEAR FLAG 4                                                               
+;2947           CLR.STACKFlG=5                          ;CLEAR FLAG 5                                                               
+;2948                                                                                                                               
+;2949           SET.FLAGO=8                             ;SET FLAG 0                                                                 
+;2950           SET.FLAG1=9                             ;SET FLAG 1                                                                 
+;2951           SET.FLAG2=0A                            ;SET FLAG 2                                                                 
+;2952           SFT.FLAG3=0B                            ;SET FLAG 3                                                                 
+;2953           SET.MMNOINT=0C                          ;SET FLAG 4                                                                 
+;2954           SET.STACKFLG=0D                         ;SET FLAG 5                                                                 
+;2955                                                                                                                               
+;2956           RSBC=1B                                 ;RETURN AND SUPPRESS BUS CYCLE                                              
+;2957           RNUM_2REG=11                            ;RNUM <- COMP_MODE SECOND REG                                               
+;2958           CLR.TP=12                               ;PSL<TP> <- 0                                                               
+;2959           CLR.FPD=1C                              ;PSL<FPD> <- 0                                                              
+;2960           SET.FPD=1D                              ;PSL<FPD> <- 1                                                              
+;2961           FORCE.TB=1F                             ;FORCE TB PARITY ERROR                                                      
+;2962           FORCE.CACHE=1F                          ;FORCE CACHE PARITY ERROR                                                   
+;2963                                                                                                                               
+;2964           DEC.SC=13                               ;STEP CNT <- STEP CNT - 1                                                   
+;2965           SC_2=14                                 ;STEP CNT <- 2                                                              
+;2966           SC_6=15                                 ;STEP CNT <- 6                                                              
+;2967           SC_14=16                                ;STFP CNT <- 14                                                             
+;2968           SC_30=17                                ;STEP CNT <- 30                                                             
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

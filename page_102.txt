@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  102
+;     MACRO.MIC              Basic Macros                                                                                           
+                                                                                                                                    
+;3688   .TOC "  Basic Macros"                                                                                                       
+;3689                                                                                                                               
+;3690   CCOP1                           "CC/CCOP1.CCBR_SIGND"                                                                       
+;3691   CCOP2                           "CC/CCOP2.CCBR_SIGND"                                                                       
+;3692   CLEAR ADD1(FLAG0)               "MISC/CLR.FLAG0"                                                                            
+;3693   CLEAR ADD2(FLAG1)               "MISC/CLR.FLAG1"                                                                            
+;3694   CLEAR ARITH TRAPS               "CCMISC/WB_ATCR.CCBR_SIGND"                                                                 
+;3695   CLEAR BOOT(FLAG MMNOINT)        "MISC/CLR.MMNOINT"                                                                          
+;3696   CLEAR FLAG0                     "MISC/CLR.FLAG0"                                                                            
+;3697   CLEAR FLAG1                     "MISC/CLR.FLAG1"                                                                            
+;3698   CLEAR FLAG2                     "MISC/CLR.FLAG2"                                                                            
+;3699   CLFAR FLAG3                     "MISC/CLR.FLAG3"                                                                            
+;3700   CLEAR FLAG4                     "MISC/CLR.MMNOINT"                                                                          
+;3701   CLEAR FP TRAPS                  "WCTRL/FPTCR"                                                                               
+;3702   CLEAR FPA(FLAG0)                "MISC/CLR.FLAG0"                                                                            
+;3703   CLEAR FPD                       "MISC/CLR.FPD"                                                                              
+;3704   CLEAR GFLOAT(FLAG4)             "MISC/CLR.MMNOINT"                                                                          
+;3705   CLEAR MM.NOINT                  "MISC/CLR.MMNOINT"                                                                          
+;3706   CLEAR MOPZERO(FLAG1)            "MISC/CLR.FLAG1"                                                                            
+;3707   CLEAR MUL1(FLAG2)               "MISC/CLR.FLAG2"                                                                            
+;3708   CLEAR MUL2(FLAG3)               "MISC/CLR.FLAG3"                                                                            
+;3709   CLEAR OPZERO(FLAG3)             "MISC/CLR.FLAG3"                                                                            
+;3710   CLEAR OVER(FlAG2)               "MISC/CLR.FLAG2"                                                                            
+;3711   CLEAR POP1C(FLAG4)              "MISC/CLR.MMNOINT"                                                                          
+;3712   CLEAR READ(FLAG1)               "MISC/CLR.FLAG1"                                                                            
+;3713   CLEAR REGINT(FLAG1)             "MISC/CLR.FLAG1"                                                                            
+;3714   CLEAR SAMESIGN(FLAG4)           "MISC/CLR.MMNOINT"                                                                          
+;3715   CLEAR STACK FLAG                "MISC/CLR.STACKFLG"                                                                         
+;3716   CLEAR SUB(FLAG1)                "MISC/CLR.FLAG1"                                                                            
+;3717   CLEAR TP                        "MISC/CLR.TP"                                                                               
+;3718   CLEAR WRITE(FLAG1)              "MISC/CLR.FLAG1"                                                                            
+;3719   CLOBBER MTEMP0                  "MSRC/TEMP0,SPW/MLONG"                                                                      
+;3720   CLOBBER MTEMP0 DEF              "SPW/MLONG"                                                                                 
+;3721                                                                                                                               
+;3722   DEC STEPC                       "MISC/DEC.SC"                                                                               
+;3723   DIVDA SOR IN R[]                "ALPCTL/DIVDA,RSRC/@1,ROT/0"                                                                
+;3724   DIVDS SOR IN R[]                "ALPCTL/DIVDS,RSRC/@1,ROT/0"                                                                
+;3725   DIVFAST+ SOR IN R[]             "ALPCTL/DIVFAST+,RSRC/@1,ROT/O"                                                             
+;3726   DIVFAST- SOR IN R[]             "ALPCTL/DIVFAST-,RSRC/@1,ROT/0"                                                             
+;3727                                                                                                                               
+;3728   FLUSH XB                        "WCTRL/PC_WB,WB_M[PC]"                                                                      
+;3729   FPAWAIT                         "LIT/FPAWAIT"                                                                               
+;3730   FORCE 32 BITS OF VA             "BUS/PRB.RD,VSIZE/1"                                                                        
+;3731   FORCE CACHE PARITY              "MISC/FORCE.CACHE,VSIZE/1"                                                                  
+;3732                                                                                                                               
+;3733   IO RESET                        "BUS/IOINIT"                                                                                
+;3734   IRD1                            "BUT/IRD1,NEXT/3F9"     ; 3F9   IE.IRD1.ERROR                                               
+;3735   IRD1TEST                        "BUT/IRD1TST"                                                                               
+;3736   IRDX []                         "BUT/IRDX,NEXT/@1"                                                                          
+;3737   ISIZE[]                         "ISTRM/ISIZE_DSIZE,VSIZE/1,DTYPE/@1"                                                        
+;3738                                                                                                                               
+;3739   MULFAST+ CAND IN R[]            "AlPCTL/MULFAST+,RSRC/@1,ROT/0"                                                             
+;3740   MUlFAST- CAND IN R[]            "ALPCTL/MULFAST-,RSRC/@1,ROT/0"                                                             
+;3741                                                                                                                               
+;3742   NOP                             "ALPLTL/NOP"                                                                                
+                                                                                                                                    
+                                                                                                                                    

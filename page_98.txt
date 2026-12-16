@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page   98
+;     DEFIN.MIC              Validity Checks                    : WCTRL/CCPSL vs BUS Conflict States                                
+                                                                                                                                    
+;3586   .TOC    "       Validity Checks                 : WCTRL/CCPSL vs BUS Conflict States"                                       
+;3587           .SET/V000=<.CASE[<BUS/>]OF[1,0,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]>                        
+;3588           .SET/V001=<.CASE[<BUS/>]OF[0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,1,1,0,0,0,0,1,1,1,1]>                        
+;3589           .SET/V002=<.CASE[<BUS/>]OF[0,0,0,0,0,1,0,1,1,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]>                        
+;3590           .SET/V004=<.CASE[<BUS/>]OF[0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]>                        
+;3591           .SET/V005=<.CASE[<BUS/>]OF[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]>                        
+;3592           .SET/V006=<.CASE[<BUS/>]OF[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]>                        
+;3593           .SET/V007=<.CASE[<BUS/>]OF[0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1]>                        
+;3594           .SET/V008=<.EQL[<WCTRL/>,<WCTRL/REICHK>]>                                                                           
+;3595           .SET/V009=<.EQL[<WCTRL/>,<WCTRL/GRANT>]>                                                                            
+;3596           .SET/V010=<.OR[   <.AND[  <.EQL[<BUS/>,<BUS/PRB.RD.PTE>]>  ,  <.NEQ[<BUT/>,<BUT/UVCTR>]>  ]>,                       
+;3597                             <.CASE[<BUS/>]OF[0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]>   ]>           
+;3598           .SET/V011=<.OR[   <.AND[  <.EQL[<BUS/>,<BUS/PRB.RD>]>  ,  <.NEQ[<BUT/>,<bUT/UVCTR>]>  ]>,                           
+;3599                             <.CASE[<BUS/>]OF[0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]>   ]>           
+;3600                                                                                                                               
+;3601   .TOC    "       Validity Checks                 : BUS vs MSRC Conflict States"                                              
+;3602           .SET/V020=<.CASE[<MSRC/>]OF[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,<INIT>,0,0,0,0,1,1,1,0]>                  
+;3603           .SET/V021=<.CASE[<MSRC/>]OF[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,     0,0,0,0,0,1,1,1,0]>                  
+;3604           .SET/V022=<.CASE[<MSRC/>]OF[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,<INIT>,0,0,0,0,1,1,1,0]>                  
+;3605           .SET/V023=<.CASE[<MSRC/>]OF[1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,0,0,0,0,     0,0,0,0,0,0,0,0,0]>                  
+;3606           .SET/V024=<.OR[  <.NEQ[<BUT/>,<BUT/UVCTR>]>,                                                                        
+;3607                             <.CASE[<MSRC/>]OF[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,1,1,0]>   ]>          
+;3608           .SET/V025=<.CASE[<MSRC/>]OF[1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,     0,1,1,1,1,0,0,0,1]>                  
+;3609                                                                                                                               
+;3610   .TOC    "       Validity Checks                 : WCTRL/CCPSL vs MSRC Conflict States"                                      
+;3611           .SET/V030=<.CASE[<MSRC/>]OF[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1]>                       
+;3612           .SET/V031=<.CASE[<MSRC/>]OF[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0]>                       
+;3613           .SET/V032=<.CASE[<MSRC/>]OF[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1]>                       
+;3614           .SET/V033=<.CASE[<MSRC/>]OF[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0]>                       
+;3615           .SET/V034=<.CASE[<MSRC/>]OF[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0]>                       
+;3616           .SET/V035=<.CASE[<MSRC/>]OF[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,0,0,1,1,1,1,1]>                       
+;3617           .SET/V036=<.CASE[<MSRC/>]OF[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,0,1,1,1,1,1,1,1,0]>                       
+;3618           .SET/V037=<.CASE[<MSRC/>]OF[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0]>                       
+;3619           .SET/V038=<.EQL[<WCTRL/>,<WCTRL/MBUS_WDR>]>                                                                         
+;3620                                                                                                                               
+;3621   .TOC    "       Validity Checks                 : Buts That Take Data From XB"                                              
+;3622           .SET/V040=<.NEQ[<BUT/>,<BUT/IRD1>,<BUT/IRD1TST>,<BUT/LOD.INC.BRA>,<BUT/LOD.BRA>]>                                   
+;3623           .SET/V041=<.NEQ[<BUT/>,<BUT/IRD1>,<BUT/IRD1TST>]>                                                                   
+;3624                                                                                                                               
+;3625   .TOC    "       Validity checks                 : Special ALPCTL Functions For Multiply and Divide"                         
+;3626           .SET/V050=<.EQL[<ROT/>,0]>                                                                                          
+;3627           .SET/V051=<.EQL[<BUS/>,<BUS/NOP>]>                                                                                  
+;3628           .SET/V052=<.NEQ[<WCTRL/>,<WCTRL/TB_WB>,<WCTRL/CLRTB.VA_WB>,<WCTRL/CLRCH.VA_WB>,<WCTRL/MDR_WB>,<WCTRL/MDR_0>,        
+;3629                                    <WCTRL/MDR_IR>,<WCTRL/WDR_WB>,<WCTRL/WDR_WB.UR>,<WCTRL/MBUS_WDR>,<WCTRL/GRANT>,            
+;3630                                    <WCTRL/REICHK>]>                                                                           
+;3631           .SET/V053=<.NEQ[<CCPSL/>,<CCPSL/MDR_OSR.CCBR_BRATST>]>                                                              
+;3632           .SET/V054=<.NEQ[<BUT/>,<BUT/IRDX>,<BUT/IRD1>,<BUT/IRD1TST>,<BUT/LOD.INC.BRA>,<BUT/LOD.BRA>]>                        
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page    2
+;                            Table of Contents                                                                                      
+                                                                                                                                    
+; 2342          Control Store Region Expressions                                                                                    
+; 2524  DEFIN.MIC                                                                                                                   
+; 2525  REVISION 67.0                                                                                                               
+; 2542          Revision History                                                                                                    
+; 2548          Comet Micro Word Chart                                                                                              
+; 2597          Machine Definition              : ALPCTL                                                                            
+; 2652          Machine Definition              : ALU, ALUCI, ALUOD, ALUSHF, ALUXM                                                  
+; 2706          Machine Definition              : BUS                                                                               
+; 2740          Machine Definition              : BUT                                                                               
+; 2842          Machine Definition              : CC, CCMISC, CCPSL                                                                 
+; 2878          Machine Definition              : CLKX, DQ1, DQ2, DQ3, DTYPE, FPA                                                   
+; 2919          Machine Definition              : ISTRM, JSR, LIT, LITRL, LONLIT, MISC                                              
+; 2969          Machine Definition              : MSRC                                                                              
+; 3012          Machine Definition              : MUX, NEXT, PAR1, PAR2, PARF1A, PARF1B, PARF2                                      
+; 3035          Machine Definition              : ROT                                                                               
+; 3140          Machine Definition              : ROTSRK                                                                            
+; 3216          Machine Definition              : RSRC, SPW                                                                         
+; 3293          Machine Definition              : WCTRL                                                                             
+; 3375          Machine Definition              : IRD1 ROM                                                                          
+; 3412          Machine Definition              : IRDX ROM                                                                          
+; 3465          Machine Definition              : COMPATIBILITY ROM                                                                 
+; 3499          Machine Definition              : DSIZE ROM                                                                         
+; 3554          Validity Checks                 : Combinations                                                                      
+; 3586          Validity Checks                 : WCTRL/CCPSL vs BUS Conflict States                                                
+; 3601          Validity Checks                 : BUS vs MSRC Conflict States                                                       
+; 3610          Validity Checks                 : WCTRL/CCPSL vs MSRC Conflict States                                               
+; 3621          Validity Checks                 : Buts That Take Data From XB                                                       
+; 3625          Validity Checks                 : Special ALPCTL Functions For Multiply and Divide                                  
+; 3633          Validity Checks                 : IRD Rom Checks                                                                    
+; 3645          Validity Checks                 : DSIZE Checks                                                                      
+; 3650          Validity Checks                 : Multiple WBUS Drive Checks                                                        
+; 3654          Validity Checks                 :       ALU Group                                                                   
+; 3662          Validity Checks                 :       WCTRL Group                                                                 
+; 3667          Validity Checks                 :       Others                                                                      
+; 3673  MACRO.MIC                                                                                                                   
+; 3674  REVISION 60.0                                                                                                               
+; 3678          Revision History                                                                                                    
+; 3688          Basic Macros                                                                                                        
+; 3784          Bus Function Macros                                                                                                 
+; 3855          Register Transfer Macros                                                                                            
+; 5090          Branching Macros                                                                                                    
+; 5253          Ird and Dsize Rom Macros                                                                                            
+; 5288  INIT.MIC                                                                                                                    
+; 5289  REVISION 25.O                                                                                                               
+; 5293          Revision History                                                                                                    
+; 5309          Power Up                        : Power Up                                                                          
+; 5509          Boot                            : Boot Sub                                                                          
+; 5717          Boot                            : Find RPB Sub                                                                      
+; 5832          Initialize Microcode for the Console and Power up                                                                   
+; 5979          Init                            :       IN.CLR.CACHE.ROUT                                                           
+; 6008  CONSOL.MIC                                                                                                                  
+; 6009  REVISION 33.0                                                                                                               
+; 6014          Revision History                                                                                                    
+; 6028          Console Command Parser          : Console Resource Usage                                                            
+; 6082          Console Command Parser          :  Console Initialization                                                           
+                                                                                                                                    
+                                                                                                                                    

@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  136
+;      INIT.MIC              Power Up                   : Power Up                                                                  
+                                                                                                                                    
+                                         ;5414  0BBD:                                                                               
+                                         ;5415  BO.RESTART:                                                                         
+                                         ;5416          ;*******FORCE ADDRESS***********;                                           
+                                         ;5417          R[SP]_M[TEMP5],                 ; LOAD STARTING SP                          
+U 0BBD, 0484,5592,4037,8047,0483,9       ;5418          PUSH,NEXT/BO.INIT_UBA_MAPS      ; INIT UNIBUS MAPS                          
+                                         ;5419                                                                                      
+                                         ;5420  0BA0:   ;*******FORCE ADDRESS***********;                                           
+                                         ;5421          PC_M[TEMP2],                    ; POINT PC TO RESTART ROUTINE               
+U 0BA0, 0C80,2002,403D,8487,0083,1       ;5422          NEXT/BO.IRD1                    ; GO DO THE IRD1                            
+                                         ;5423                                                                                      
+                                         ;5424  =00                                                                                 
+                                         ;5425  BO.BOOT1:                                                                           
+                                         ;5426          ;00-----------------------------; DO MICRO VERIFY                           
+U 080C, 0C80,0036,4030,0047,0562,C       ;5427          PUSH,NEXT/MV.TEST               ;                                           
+                                         ;5428                                                                                      
+                                         ;5429          ;01-----------------------------; DO INIT                                   
+                                         ;5430          SET FLAG2,                      ; TELL INIT TO NOT TOUCH SCBB               
+                                         ;5431          R[R3] 0,                        ; BOOT UNIT NUMBER PARAMATER                
+U 080D, 0054,05B7,0034,C047,0487,9       ;5432          PUSH,NEXT/IN.INIT               ;                                           
+                                         ;5433                                                                                      
+                                         ;5434          ;1O-----------------------------;                                           
+U 080E, 0780,07F8,6BFF,F847,0081,1       ;5435          LONLIT_[OF28000]                ; LOAD DEFAULT MBA ADDRESS                  
+                                         ;5436                                                                                      
+                                         ;5437  =       ;-------------------------------;                                           
+U 0811, 0C86,05BE,403D,4047,0082,E       ;5438          M[TEMP0]_R[LONLIT]              ; MOVE LONLIT TO A USEFUL PLACE             
+                                         ;5439                                                                                      
+                                         ;5440  =0      ;0------------------------------;                                           
+                                         ;5441          R[R1]_M[TEMP0],                 ; LOAD MBA ADDRESS                          
+U 082E, 0484,0592,4034,4047,0482,B       ;5442          PUSH,NEXT/BO.BOOT_SUB           ; CALL BOOTSUB                              
+                                         ;5443                                                                                      
+                                         ;5444          ;1------------------------------;                                           
+U 082F, 0B80,07F8,00FF,F847,0081,3       ;5445          LONLIT_[0FFE000]                ; ADDRESS OF UNIBUS I/O PAGE                
+                                         ;5446                                                                                      
+                                         ;5447          ;-------------------------------;                                           
+U 0813, 0C86,05BE,403D,4047,0081,8       ;5448          M[TEMPO]_R[LONLIT]              ; PUT LONLIT IN A USEFUL PLACE              
+                                         ;5449                                                                                      
+                                         ;5450          ;-------------------------------;                                           
+                                         ;5451          R[R2]_M[TEMP0],                 ; LOAD ADDRESS OF UNIBUS I/O PAGE           
+U 0818, 0C84,0592,4CF4,8047,0081,4       ;5452          FPS2?                           ; BUT ON BOOT DEVICE SWITCH                 
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

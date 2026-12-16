@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page   69
+;    REGION.MIC              Control Store Region Expressions                                                                       
+                                                                                                                                    
+;2342   .TOC    "       Control Store Region Expressions"                                                                           
+;2343                                                                                                                               
+;2344   ;Initialize                                                                                                                 
+;2345           .SET/INIT.R1L=0800                                                                                                  
+;2346           .SET/INIT.R1H=0882                                                                                                  
+;2347           .SET/INIT.R2L=0800                                                                                                  
+;2348           .SET/INIT.R2H=0882                                                                                                  
+;2349           .SET/INIT.R3L=0800                                                                                                  
+;2350           .SET/INIT.R3H=0882                                                                                                  
+;2351                                                                                                                               
+;2352   ;Console                                                                                                                    
+;2353           .SET/CONSOL.R1L=0883                                                                                                
+;2354           .SET/CONSOL.R1H=0A37                                                                                                
+;2355           .SET/CONSOL.R2L=0883                                                                                                
+;2356           .SET/CONSOL.R2H=0A37                                                                                                
+;2357           .SET/CONSOL.R3L=0883                                                                                                
+;2358           .SET/CONSOL.R3H=0A37                                                                                                
+;2359                                                                                                                               
+;2360   ;Integer, logical, and Address                                                                                              
+;2361           .SET/INTLOG.R1L=0400                                                                                                
+;2362           .SET/INTLOG.R1H=04F8                                                                                                
+;2363           .SET/INTLOG.R2L=0400                                                                                                
+;2364           .SET/INTLOG.R2H=04F8                                                                                                
+;2365           .SET/INTLOG.R3L=0400                                                                                                
+;2366           .SET/INTLOG.R3H=04F8                                                                                                
+;2367                                                                                                                               
+;2368   ;Floating Point and CRC                                                                                                     
+;2369           .SET/FLOAT.R1L=04F9                                                                                                 
+;2370           .SET/FLOAT.R1H=0721                                                                                                 
+;2371           .SE1/FLOAT.R2L=04F9                                                                                                 
+;2372           .SET/FLOAT.R2H=0721                                                                                                 
+;2373           .SFT/FLOAT.R3L=04F9                                                                                                 
+;2374           .SET/FLOAT.R3H=0721                                                                                                 
+;2375                                                                                                                               
+;2376   ;Variable Length Eit Field                                                                                                  
+;2377           .SET/VIELD.R1L=17E2                                                                                                 
+;2378           .SET/VIELD.R1H=17EF                                                                                                 
+;2379           .SET/VIELD.R2L=0000                                                                                                 
+;2380           .SET/VIELD.R2H=03EA                                                                                                 
+;2381           .SET/VIELD.R3L=0000                                                                                                 
+;2382           .SET/VIELD.R3H=03EA                                                                                                 
+;2383                                                                                                                               
+;2384   ;Control Instructions                                                                                                       
+;2385           .SET/CONTRL.R1L=0722                                                                                                
+;2386           .SET/CONTRL.R1H=0775                                                                                                
+;2387           .SET/CONTRL.R2L=0722                                                                                                
+;2388           .SET/CONTRL.R2H=0775                                                                                                
+;2389           .SET/CONTRL.R3L=0722                                                                                                
+;2390           .SET/CONTRL.R3H=0775                                                                                                
+;2391                                                                                                                               
+;2392                                                                                                                               
+;2393                                                                                                                               
+;2394                                                                                                                               
+;2395                                                                                                                               
+;2396                                                                                                                               
+                                                                                                                                    
+                                                                                                                                    

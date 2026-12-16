@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   88
+;     DEFIN.MIC              Machine Definition         : ROTSRK                                                                    
+                                                                                                                                    
+;3192           VIELD.000=0                             ;SL.EQ.0        (PL<4:0>+SL).GT.32      ZERO    ZERO    ZERO                
+;3193           VIELD.001=1                             ;SL.EQ.0        (PL<4:0>+SL).GT.32      ZERO    ZERO    ALKC                
+;3194           VIELD.002=2                             ;SL.EQ.0        (PL<4:0>+SL).GT.32      ZERO    ZERO    ONE                 
+;3195           VIELD.010=4                             ;SL.EQ.0        (PL<4:0>+SL).GT.32      ZERO    ONE     ZERO                
+;3196           VIELD.011=5                             ;SL.EQ.0        (PL<4:0>+SL).GT.32      ZERO    ONE     ALKC                
+;3197           VIELD.012=6                             ;SL EQ.0        (PL<4:0>+SL).GT.32      ZERO    ONE     ONE                 
+;3198           VIELD.110=24                            ;SL.EQ.0        (PL<4:0>+SL).GT.32      SIGN    ONE     ZERO                
+;3199           VIELD.111=25                            ;SL.EQ.0        (PL<4:0>+SL).GT.32      SIGN    ONE     ALKC                
+;3200           VIELD.112=26                            ;SL.EQ.0        (PL<4:0>+SL).GT.32      SIGN    ONE     ONE                 
+;3201                                                                                                                               
+;3202           SL.EQ.0.SIGN.101=21                     ;SL.EQ.0        PL<5>                   SIGN    ZERO    ALKC                
+;3203           SL.LQ.0.SIGN.102=22                     ;SL.EQ.0        PL<5>                   SIGN    ZERO    ONE                 
+;3204           SL.EQ.0.100=20                          ;SL.EQ.0        UNDEFINED               SIGN    ZERO    ZERO                
+;3205                                                                                                                               
+;3206           WBRANGE.131.D=2D                        ;WBUS RANGE CHECK (SEE TABLE)           SIGN    ZERO    ZERO                
+;3207           WBRANGE.133.D=2F                        ;WBUS RANGE CHECK (SEE TABLE)           SIGN    ZERO    ZERO                
+;3208           WBRANGE.130=2C                          ;WBUS RANGE CHECK (SEE TABLE)           SIGN    ROT     ZERO                
+;3209           WBRANGE.132=2E                          ;WBUS RANGE CHECK (SEE TABLE)           SIGN    ROT     ONE                 
+;3210                                                                                                                               
+;3211           WX.NE.0.113.D=27                        ;WX<31:16>.NE.0 WX<15:0>.NE.0           SIGN    ZERO    ZERO                
+;3212           WX.NE.0.103=23                          ;WX<31:16>.NE.0 WX<15:0>.NE.0           SIGN    ZERO    PSLC                
+;3213                                                                                                                               
+;3214           PL5.003=3                               ;0              PL<5>                   ZERO    ZERO    PSLC                
+;3215           PL5.013=7                               ;0              PL<5>                   ZERO    ONE     PSLC                
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

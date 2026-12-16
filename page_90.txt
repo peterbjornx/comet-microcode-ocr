@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   90
+;     DEFIN.MIC              Machine Definition         : RSRC, SPW                                                                 
+                                                                                                                                    
+;3271           TEMP.R=30       ;RTMP INDEXED BY RNUM                                                                               
+;3272           TEMP.R+1=3C     ;RTMP INDEXED BY RNUM+1                                                                             
+;3273           TEMP.ROR1=38    ;RTMP INDEXED BY RNUM.OR.1                                                                          
+;3274           GPR.R=33        ;GPR  INDEXED BY RNUM                                                                               
+;3275           GPR.R+1=3F      ;GPR  INDEXED BY RNUM+1                                                                             
+;3276           GPR.ROR1=3B     ;GPR  INDEXED BY RNUM.OR.1                                                                          
+;3277           DST.R=31        ;GPR  INDEXED BY RNUM           INH WRT IF NOT REG MODE                                             
+;3278           DST.R+1=3D      ;GPR  INDEXED BY RNUM+1         INH WRT IF NOT REG MODE                                             
+;3279           DST.ROR1=39     ;GPR  INDEXED BY RNUM.OR.1      INH WRT IF NOT REG MODE                                             
+;3280           IPR.R=32        ;IPR  INDEXED BY RNUM                                                                               
+;3281           IPR.R+1=3E      ;IPR  INDEXED BY RNUM+1                                                                             
+;3282           IPR.ROR1=3A     ;IPR  INDEXED BY RNUM.OR.1                                                                          
+;3283                                                                                                                               
+;3284           LONLIT=35       ;RBUS <- LONLIT REGISTER        DEFAULT FOR WRT = RTMP0                                             
+;3285           ZERO=36         ;RBUS <- 0                      DEFAULT FOR WRT = RTMP0                                             
+;3286           ZERO.CLRRBSP=37 ;RBUS <- 0  .  RBSP <- 0        DEFAULT FOR WRT = RTMP0                                             
+;3287                                                                                                                               
+;3288   SPW/=<70:69>,.DEFAULT=0 .SCRATCH PAD WRITE CONTROL                                                                          
+;3289           NOP=0                                   ;NO-OPERATION                                                               
+;3290           RSIZE=1,        .VALIDITY=<V070>        ;WRITE SCRATCH PAD R SIZE DEPENDENT                                         
+;3291           RLONG=2                                 ;WRITE SCRATCH PAD R SIZE IS LONG                                           
+;3292           MLONG=3                                 ;WRITE SCRATCH PAD M SIZE IS LONG                                           
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

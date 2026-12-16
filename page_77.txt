@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-N0V-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   77
+;     DEFIN.MIC              Machine Definition         : BUS                                                                       
+                                                                                                                                    
+;2706   .TOC "  Machine Definition              : BUS"                                                                              
+;2707                                                                                                                               
+;2708   BUS/=<24:20>,.DEFAULT=7                 ;BUS FUNCTIONS                                                                      
+;2709           NOP=7                                   ;NO OP                                                                      
+;2710           READ=10,        .VALIDITY=<V22.70>      ;MDR <- MEMORY PER BY VA AND DSIZE.                                         
+;2711           READ.MOD=14,    .VALIDITY=<V22.70>      ;CHECK FOR WRITE ACCESS THEN "RD".                                          
+;2712           READ.LNG=11,    .VALIDITY=<V022>        ;READ IGNORING THE TWO LSB'S OF THE VA                                      
+;2713           READ.LNG.MOD=15,.VALIDITY=<V022>        ;CHECK FOR WRITE ACCESS THE "RD.L".                                         
+;2714           READ.NT=2,      .VALIDITY=<V022>        ;SUPPRESS ACV AND UNALIGNED DATA U-TRAPS                                    
+;2715           READ MOD.LCK=13,.VALIDITY=<V22.70>      ;READ, LOCK OUT OTHER READ LOCKS                                            
+;2716           READ.PHY=0,     .VALIDITY=<V022>        ;READ TREATING VA AS PHYSICAL ADDRESS, IGNORE 2 LSB'S.                      
+;2717           READ.SEC=6,     .VALIDITY=<V022>        ;FETCH REMAINDER OF A READ CROSSING LONG BOUNDARY.                      -   
+;2718                                                                                                                               
+;2719           WRITE=18,       .VALIDITY=<V20.70>      ;WRITE MEMORY SPECIFIED_BY VA, DSIZE, WDR                                   
+;2720           WRITE.NOREG=1A, .VALIDITY=<V20.70>      ;WRITE UNLESS REGISTER MODE ASSERTTED.                                      
+;2721           WRITE.LNG=19,   .VALIDITY=<V20.70>      ;WRITE IGNORING THE 2 LSB'S OF THE VA                                       
+;2722           WRITE.NT=0C,    .VALIDITY=<V020>        ;WRITE. SUPPRESS ACV, UNALIGNED DATA, AND PAGE BOUNDARY U-TRAPS             
+;2723           WRITE NT.LNG=0E,.VALIDITY=<V020>        ;"WRITE.NOTRP"  LONGWORD. USED FOR WRITING THE M-BIT.                       
+;2724           WRITE.UL=1B,    .VALIDITY=<V20.70>      ;WRITE. RELEASE LOCK SET BY_READ.LCK                                        
+;2725           WRITE.PHY=8,    .VALIDITY=<V020>        ;WRITE TREATING VA AS PHYSICAL ADDRESS, IGNORE 2 LSB'S.                     
+;2726           WRITE.SEC=0A,   .VALIDITY=<V020>        ;WRITE SECOND REFERENCE                                                     
+;2727           WRITE.UL.SEC=0B,.VALIDITY=<V020>        ;WRITE.SEC. RELEASE LOCK SET BY "RD.LK".                                    
+;2728                                                                                                                               
+;2729           PRB RD=1F,      .VALIDITY=<V24.25.70>   ;PROBE PTL IN TB FOR READ ACCESS AT ADDRESS IN VA.                          
+;2730           PRB.RD.MODE=1E, .VALIDITY=<V24.25.70>   ;PRB.R USING WBUS<25:24> INSTEAD OF THE CURRENT MODE.                       
+;2731           PRB.RD.PTE=16,  .VALIDITY=<V023>        ;PROBE PTE IMAGE ON WBUS FOR READ ACCESS.                                   
+;2732           PRB.RD.PTE.K=17,.VALIDITY=<V023>        ;PTE.R USING KERNEL MODE INSTEAD OF CURRENT MODE.                           
+;2733           PRB.WR=1D,      .VALIDITY=<V24.25.70>   ;PROBE PTE IN TB FOR WRITE ACCESS AT ADDRESS IN VA.                         
+;2734           PRB.WR.MODE=1C, .VALIDITY=<V24.25.70>   ;PRB.W USING WBUS<25:24> INSTEAD OF THE CURRENT MODE.                       
+;2735           PRB.WR.PTE=12,  .VALIDITY=<V023>        ;PROBE PTE IMAGE ON WBUS FOR WRITE ACCESS.                                  
+;2736           IOINIT=3,       .VALIDITY=<V021>        ;GENERATE UNIBUS INIT.                                                      
+;2737           PRINIT=1,       .VALIDITY=<V021>        ;GENERATE A MASTER PROCESSOR RESET. (INCLUDES AN IOINIT)                    
+;2738           REICHK=9,       .VALIDITY=<V008>        ;REI CHECK                                                                  
+;2739           GRANT=0F,       .VALIDITY=<V09.21>      ;ISSUE UNIBUS GRANT                                                         
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

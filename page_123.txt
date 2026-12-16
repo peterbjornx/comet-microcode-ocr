@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  123
+;     MACRO.MIC              Register Transfer Macros                                                                               
+                                                                                                                                    
+;4790   STEPC_M[]_ZLIT28[]              "WCTRL/STEPC_WB,MSRC/@1,SPW/MLONG,LIT/LITRL,LITRL/@2,ROT/ZLIT28,ALPCTL/WX_S"                
+;4791   STEPC_PL                        "WCTRL/STEPC_WB,ROT/PL,ALPCTL/WX_S"                                                         
+;4792   STEPC_Q M[].SR.1                "WCTRL/STEPC_WB,DQ1/Q WX,ALU/AND.SR,MUX/M.S,MSRC/@1,ROT/MINUS1"                             
+;4793   STEPC_Q_R[].SR.1                "WCTRL/STEPC_WB,DQ1/Q_WX,ALU/AND.SR,MUX/R.S,RSRC/@1,ROT/MINUS1"                             
+;4794   STEPC R ].RR.P                  "WCTRL/STEPC_WB,RSRC/@1,ROT/RR.RR.P,ALPCTL/WX_S"                                            
+;4795   STEPC_R[].SR.1                  "WCTRL/STEPC_WB,ALU/A+B+CI.SR,MUX/R.S,RSRC/@1 ROT/ZERO"                                     
+;4796   STEPC_ZLIT0[]                   "WCTRL/STEPC_WB,ALPCTL/WX_S,ROT/ZLIT0,LIT/LITRL,LITRL/@1"                                   
+;4797                                                                                                                               
+;4798   TB BAD PARITY                   "WC RL/TB_WB,MISC/FORCE.TB,MSRC/VA,ALPCTL/WX S,ROT/MINUS1"                                  
+;4799   TB_D+ZLIT8[]                    "WC1RL/TB_WB,ALU/A+B+CI,MUX/D.S,ROT/ZLIT8,LIT/LITRL,LITRL/@1,MSRC/VA"                       
+;4800   TB_R[]                          "WCTRL/TB_WB,ALU/OR,MUX/R.S,RSRC/@1,ROT/ZERO,MSRC/VA"                                       
+;4801                                                                                                                               
+;4802   TCSR_0                          "WCTRL/TCSR_WB,ROT/ZERO,ALPCTL/WX_S"                                                        
+;4803   TCSR_M[].AND.ZLIT16[]           "WCTRL/TCSR_WB,ALU/AND,MUX/M.S,MSRC/@1,ROT/ZLIT16,LIT/LITRL,LITRL/@2"                       
+;4804   TCSR_M[].OR.R[]                 "WCTRL/TCSR_WB,ALU/OR,MUX/M.R1,MSRC/@1,RSRC/@2"                                             
+;4805                                                                                                                               
+;4806   TOYCR_D.XOR.ZLIT16[]            "WCTRL/TODCLK_WB,ALU/XOR,MUX/D.S,ROT/ZLIT16,LIT/LITRL,LITRL/@1"                             
+;4807   TOYCR_D_(M[].XZ).OR.R[]         "WCTRL/TODCLK_WB,DQ1/D_WX,ALU/OR,MUX/R.S,RSRC/@2,ROT/XZ.MM,MSRC/@1"                         
+;4808   TOYCR_M[].OR.R[]                "WCTRL/TODCLK_WB,ALU/OR,MUX/M.R1,MSRC/@1,RSRC/@2"                                           
+;4809   TOYCR_M[].OR.ZLIT16[]           "WCTRL/TODCLK_WB,ALU/OR,MUX/M.S,MSRC/@1,ROT/ZLIT16,LIT/LITRL,LITRL/@2"                      
+;4810   TOYCR_M[]_MB-ZLIT16[]           "WCTRL/TODCLK_WB,MSRC/@1.SPW/MLONG,ALU/A-B-CI,MUX/M.S,ROT/ZLIT16,LIT/LITRL,LITRL/@2"        
+;4811   TOYCR_M[]_ZLIT16[]              "WCTRL/TODCLK_WB,SPW/MLONG,MSRC/@1,ALPCTL/WX_S,ROT/ZLIT16,LIT/LITRL,LITRL/@2"               
+;4812   TRAR_ZLIT16[]                   "WCTRL/LOADTRAR,ALPCTL/WX_S,ROT/ZLIT16,LIT/LTTRL,LITRL/@1"                                  
+;4813                                                                                                                               
+;4814   TU58REGS_M[].AND.OLIT16[]       "WCTRL/TU58WRITE,MSRC/@1,ROT/OLIT16,LIT/LITRL,LITRL/@2,ALU/AND,MUX/M.S"                     
+;4815   TU58REGS_M[].OR.ZLIT16[]        "WCTRL/TU58WRITE,MSRC/@1,ROT/ZLIT16,LIT/LITRL,LITRL/@2,ALU/OR,MUX/M.S"                      
+;4816   TU58REGS_M[].RR.16              "WCTRL/TU58WRITE,ALPCTL/WX_S,ROT/RR.MM.SIZ,VSIZE/1,DTYPE/WORD,MSRC/@1"                      
+;4817   TU58REGS_M[]_MB.RL.8            "WCTRL/TU58WRITE,MSRC/@1,SPW/MLONG,ALPCTL/WX_S,ROT/RR.MM.SIZ,VSIZE/1,DTYPE/LONG"            
+;4818   TU58REGS_R[]_0                  "WCTRL/TU58WRITE,SPW/RLONG,RSRC/@T,ALPCTL/WX_S,ROT/ZERO"                                    
+;4819   TU58REGS_ZLIT16[]               "WCTRL/TU58WRITE,ALPCTL/WX_S,ROT/ZLIT16,LIT/LITRL,LITRL/@1"                                 
+;4820                                                                                                                               
+;4821   VA_D+R[]                        "WCTRL/VA_WB,ALU/A+B+CI,MUX/D.R1,RSRC/@1"                                                   
+;4822   VA_D+R[]+1                      "WCTRL/VA_WB,ALU/A+B+CI,MUX/D.RI,RSRC/@1,ALUCI/ONE"                                         
+;4823   VA_D+ZLIT0[]                    "WCTRL/VA_WB,ALU/A+B+CI,MUX/D.S,ROT/ZLIT0,LIT/LITRL,LITRL/@1"                               
+;4824   VA_D-ZLIT0[]                    "WCTRL/VA_WB,LIT/LITRL,LITRL/@1,ROT/ZLIT0,MUX/D.S,ALU/A-B-CI"                               
+;4825   VA_D.XOR.ZLIT16[]               "WCTRL/VA_WB,ALU/XOR,MUX/D.S,ROT/ZLIT16,LIT/LITRL,LITRL/@1"                                 
+;4826   VA_D_D+ZLIT8[] INVALIDATE TB    "WCTRL/CLRTB.VA_WB,DQ1/D_WX,ALU/A+B+CI,MUX/D.S,ROT/ZLIT8,LIT/LITRL,LITRL/@1,BUS/PRB.RD.PTE" 
+;4827   VA_D_M[]+R[]                    "WCTRL/VA_WB,DQ1/D_WX,ALU/A+B+CI,MUX/M.R1,MSRC/@1,RSRC/@2"                                  
+;4828   VA_D_M[]-ZLIT0[]                "WCTRL/VA_WB,DQ1/D_WX,ALU/A-B-CI,MUX/M.S,MSRC/@1,ROT/ZLIT0,LIT/LITRL,LITRL/@2"              
+;4829   VA_D_M[]_R[]                    "WCTRL/VA_WB,DQ1/D_WX,MSRC/@1,SPW/MLONG,RSRC/@2,MUX/R.S,ROT/ZERO,ALU/OR"                    
+;4830   VA_D_ZLIT0[]                    "WCTRL/VA_WB,ALPCTL/WX_D_S,R0T/ZLIT0,LIT/LITRL,LITRL/@1"                                    
+;4831   VA_D_ZLIT24[]                   "WCTRL/VA_WB,ALPCTL/WX_D_S,R0T/ZLIT24,LIT/LITRL,LITRL/@1"                                   
+;4832   VA_MTEMP0_D_VA+ZLIT8[]          "WCTRL/VA_WB,SPW/MLONG,DQ1/D_WX,MSRC/VA,ROT/ZLIT8,LIT/LITRL,LITRL/@1,MUX/M_S,ALU/A+B+CI"    
+;4833   VA_MTEMP0_PC                    "WCTRL/VA_WB,MSRC/PC,SPW/MLONG,RSRC/ZERO,MUX/M.R1,ALU/OR"                                   
+;4834   VA_MTEMP0_PC+SEXT(XB)+2 PC_PC+2 "WCTRL/VA_PC+I+W.PC_PC+I,MSRC/XB.PC_PC+I,SPW/MLONG,RSRC/ZERO,MUX/XM.R,ALUXM/SIGN,ALU/OR,    
+;4835                                                            VSIZE/1,DTYPE/WORD,ISTRM/ISIZE_DSIZE"                              
+;4836   VA_MTEMP0_VA.AND.OLIT0[]        "WCTRL/VA_WB,MSRC/VA,ROT/OLIT0,LIT/LITRL,LITRL/@1,MUX/M_S,ALU/AND,SPW/MLONG"                
+;4837   VA_MTEMP0_SEXT(XB)+R[] PC_PC+2  "WCTRL/VA_WB,MSRC/XB.PC PC+I,SPW/MLONG,RSRC/@1,MUX/XM.R,ALUXM/SIGN,ALU/A+B+CI,              
+;4838                                                VSIZE/1,DTYPE/WORD,ISTRM/ISIZE_DSIZE"                                          
+;4839   VA_MTEMP0_ZEXT(MDR)             "WCTRL/VA_WB,MSRC/MDR,SPW/MLONG,RSRC/ZERO,MUX/XM.R,ALUXM/ZERO ALU/OR"                       
+;4840   VA_MTEMP0_ZEXT(XB) PC_PC+2      "WCTRL/VA_WB,MSRC/XB.PC_PC+I,SPW/MLONG,RSRC/ZERO,MUX/XM.R,ALUXM/ZERO,ALU/OR,                
+;4841                                                ISTRM/ISIZE_DSIZE,VSIZE/1,DTYPE/WORD"                                          
+;4842   VA_M[]                          "WCTRL/VA_WB,MSRC/@1,RSRC/ZERO,MUX/M.R1,ALU/OR"                                             
+;4843   VA_M[]+(R[].ASL.SIZE)           "WCTRL/VA_WB,MSRC/@1,RSRC/@2,ROT/ASL.R.SIZ,MUX/M.S,ALU/A+B+CI"                              
+;4844   VA_M[]-(R[].RR.8)               "WCTRL/VA_WB,ALU/A-B-CI,MUX/M.S,MSRC/@1,R0T/RR.RR.SIZ,RSRC/@2,VSIZE/1,DTYPE/BYTE"           
+                                                                                                                                    
+                                                                                                                                    

@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   32
+;    CHARTS.MIC              Macro Level Charts         : Machine Check Logout Stack                                                
+                                                                                                                                    
+;744    .TOC "  Macro Level Charts              : Machine Check Logout Stack"                                                       
+;745    ;                                       MACHINE CHECK EXCEPTION STACK LOGOUT TABLE                                          
+;746    ;                                                                                                                           
+;747    ;                         (SP)      LENGTH PARAMETER    00000028                SUMMARY PARAMETER                           
+;748    ;                         (SP)+4    SUMMARY PARAMETER   0000000X                                                            
+;749    ;                         (SP)+8    VA                  XXXXXXXX                1 = CS Parity Error                         
+;750    ;                         (SP)+C    PC at time of error XXXXXXXX                2 = Memory Error,  Cache Parity,            
+;751    ;                         (SP)+10   MDR                 XXXXXXXX                    Time Out, or TBUF parity                
+;752    ;                         (SP)+14   SAVED MODE REG      0000000X                6 = Micro-sequencing error,                 
+;753    ;                         (SP)+18   RLTO                0000000X                    entered filler micro-code               
+;754    ;                         (SP)+1C   TBGPR               0000000X                7 = Bad IRD                                 
+;755    ;                         (SP)+20   CAER                0000000X                                                            
+;756    ;                         (SP)+24   BER                 0000000X                                                            
+;757    ;                         (SP)+28   MCESR               0000000X                                                            
+;758    ;                         (SP)+2C   PC                  XXXXXXXX                                                            
+;759    ;                         (SP)+3O   PSL                 XXXXXXXX                                                            
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

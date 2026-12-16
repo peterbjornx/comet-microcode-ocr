@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   29
+;    CHARTS.MIC              Macro Level Charts         : Internal Processor Registers                                              
+                                                                                                                                    
+;608    .TOC "  Macro Level Charts              : Internal Processor Registers"                                                     
+;609                                                                                                                                
+;610    ;  +---------------------------------------------------------------------------------------------------------------+        
+;611    ;  |                                                  COMET IPR'S                                                  |        
+;612    ;  +--------------+--+-------------------------------------+--------------+--+-------------------------------------+        
+;613    ;  |              |  |                                     |              |  |                                     |        
+;614    ;  |              |RW|                                     |              |RW|                                     |        
+;615    ;  |              |  |                                     |              |  |                                     |        
+;616    ;  +--------------+--+-------------------------------------+--------------+--+-------------------------------------+        
+;617    ;  | 00  KSP      |  | KERNEL STACK POINTER                | 20  RXCS     |  | CONSOLE RECEIVE CONTROL/STATUS      |        
+;618    ;  | 01  ESP      |  | EXECUTIVE STACK POINTER             | 21  RXDB     |RO| CONSOLE RECEIVE DATA BUFFER         |        
+;619    ;  | 02  SSP      |  | SUPERVISOR STACK POINTER            | 22  TXCS     |  | CONSOLE TRANSMIT CONTROL/STATUS     |        
+;620    ;  | 03  USP      |  | USER STACK POINTER                  | 23  TXDB     |WO| CONSOLE TRANSMIT DATA BUFFER        |        
+;621    ;  | 04  ISP      |  | INTERRUPT STACK POINTER             | 24  TBDR     |  | TRANSLATION BUFFER DISABLE REGISTER |        
+;622    ;  | 05  Reserved |  |                                     | 25  CADR     |  | CACHE DISABLE REGISTER              |        
+;623    ;  | 06  Reserved |  |                                     | 26  MCESR    |  | MACHINE CHECK ERROR SUMMARY REGISTER|        
+;624    ;  | 07  Reserved |  |                                     | 27  CAER     |  | CACHE ERROR REGISTER                |        
+;625    ;  | 08  P0BR     |  | P0 BASE REGISTER                    | 28  ACCS     |RO| ACCELERATOR CONTROL/STATUS REG      |        
+;626    ;  | 09  POLR     |  | P0 LENGTH REGISTER                  | 29  Reserved |  |                                     |        
+;627    ;  | 0A  P1BR     |  | P1 BASE REGISTER                    | 2A  Reserved |  |                                     |        
+;628    ;  | 0B  P1LR     |  | P1 LENGTH REGISTER                  | 2B  Reserved |  |                                     |        
+;629    ;  | 0C  SBR      |  | SYSTEM BASE REGISTER                | 2C  Reserved |  |                                     |        
+;630    ;  | 0D  SLR      |  | SYSTEM LENGTH REGISTER              | 2D  Reserved |  |                                     |        
+;631    ;  | 0E  Reserved |  |                                     | 2E  Reserved |  |                                     |        
+;632    ;  | 0F  Reserved |  |                                     | 2F  Reserved |  |                                     |        
+;633    ;  | 10  PLBB     |  | PROCESS CONTROL BLOCK BASE          | 30  Reserved |  |                                     |        
+;634    ;  | 11  SCBB     |  | SYSTEM CONTROL BLOCK BASE           | 31  Reserved |  |                                     |        
+;635    ;  | 12  IPL      |  | INTERRUPT PRIORITY LEVEL            | 32  Reserved |  |                                     |        
+;636    ;  | 13  ASTR     |  | AST LEVEL REGISTER                  | 33  Reserved |  |                                     |        
+;637    ;  | 14  SIRR     |WO| SOFTWARE INTERRUPT REOUEST REGISTER | 34  Reserved |  |                                     |        
+;638    ;  | 15  SISR     |  | SOFTWARE INTERRUPT SUMMARY REGISTER | 35  Reserved |  |                                     |        
+;639    ;  | 16  Reserved |  |                                     | 36  Reserved |  |                                     |        
+;640    ;  | 17  CMIERR   |RO| CMI ERROR REGISTER                  | 37  IO RESET |WO| INITIALIZE UNIBUS                   |        
+;641    ;  | 18  ICCS     |  | INTERVAL CLOCK CONTROL/STATUS       | 38  MME      |  | MEMORY MANAGEMENT ENABLE            |        
+;642    ;  | 19  NICR     |WO| NEXT INTERVAL COUNT REGISTER        | 39  TBIA     |WO| TRANSLATION BUFFER INVALIDATE ALL   |        
+;643    ;  | 1A  ICR      |RO| INTERVAL COUNT REGISTER             | 3A  TBIS     |WO| TRANSLATION BUFFER INVALIDATE SINGLE|        
+;644    ;  | 1B  TODR     |  | TIME OF DAY REGISTER                | 3B  TB DATA  |  | TRANSLATION BUFFER DATA             |        
+;645    ;  | 1C  CSRS     |  | CONSOLE STORAGE RECEIVER STATUS     | 3C  Reserved |  |                                     |        
+;646    ;  | 1D  CSRD     |RO| CONSOLE STORAGE RECEIVER DATA       | 3D  PMR      |  | PERFORMANCE MONITOR REGISTER        |        
+;647    ;  | 1E  CSTS     |  | CONSOLE STORAGE TRANSMIT STATUS     | 3E  SID      |RO| SYSTEM IDENTIFICATION               |        
+;648    ;  | 1F  CSTD     |WO| CONSOLE STORAGE TRANSMIT DATA       | 3F  TBHP     |WO| Probe tb for tb hit                 |        
+;649    ;  +--------------+--+-------------------------------------+--------------+--+-------------------------------------+        
+;650    ;                                                                                                                           
+;651    ;                              +---------------------------------------------------------------+                            
+;652    ;                              |                   System Identification                       |                            
+;653    ;                              +---------------+---------------+---------------+---------------+                            
+;654    ;                              |3 3 2 2 2 2 2 2|2 2 2 2 1 1 1 1|1 1 1 1 1 1 0 0|0 0 0 0 0 0 0 0|                            
+;655    ;                              |1 0 9 8 7 6 5 4|3 2 1 0 9 8 7 6|5 4 3 2 1 0 9 8|7 6 5 4 3 2 1 0|                            
+;656    ;                              +---------------+---------------+---------------+---------------+                            
+;657    ;                              |0 0 0 0 0 0 1 0|0 0 0 0 0 0 0 0|  Micro Rev    | Hardware Rev  |                            
+;658    ;                              +---------------+---------------+---------------+---------------+                            
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

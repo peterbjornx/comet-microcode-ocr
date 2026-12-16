@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   75
+;     DEFIN.MIC              Machine Definition         : ALPCTL                                                                    
+                                                                                                                                    
+;2597   .TOC "  Machine Definition              : ALPCTL"                                                                           
+;2598                                                                                                                               
+;2599   ALPCTL/=<57:48>,.DEFAULT=364            ;ALP SPECIAL FUNCTIONS                                     ;ALU OPERATION FOR       
+;2600           NOP=364                                         ;ALUOD/OR,MUX/Z.S,DQ1/NOP                  ;SETTING OF ALU FLAGS    
+;2601           WX_D_Q.Q_D=2D7                                  ;WMUX & D <- Q OLD      Q <- D OLD               D+Q+CI.BCD         
+;2602           WX_D_Q.Q_M=0D7                                  ;WMUX & D <- Q OLD      Q <- MBUS                M+Q+CI.BCD         
+;2603           WX_D_R.Q_D=257                                  ;WMUX & D <- RBUS       Q <- D OLD               D+R+CI.BCD         
+;2604           WX_D_R.Q_M=057                                  ;WMUX & D <- RBUS       Q <- MBUS                M+R+CI.BCD         
+;2605           WX_D_R.Q_XM=157,        .VALIDITY=<V070>        ;WMUX & D <- RBUS       Q <- S/Z MBUS           XM+R+CI.BCD         
+;2606           WX_D_S.Q_0=357                                  ;WMUX & D <- SUP ROT    Q <- 0                   0+S+ 0.BCD         
+;2607           WX_D_S.Q_R=3D7                                  ;WMUX & D <- SUP ROT    Q <- RBUS                R+S+ 0.BCD         
+;2608           WX_D_S.Q_XM=1D7,        .VALIDITY=<V070>        ;WMUX & D <- SUP ROT    Q <- S/Z MBUS           XM+S+ 0.BCD         
+;2609           WX_Q.Q_D=2C7                                    ;WMUX     <- Q OLD      Q <- D                   D-Q-CI.BCD         
+;2610           WX_Q.Q_M=0C7                                    ;WMUX     <- Q OLD      Q <- MBUS                M-Q-CI.BCD         
+;2611           WX_R.Q_D=247                                    ;WMUX     <- RBUS       Q <- D                   D-R-CI.BCD         
+;2612           WX_R.Q_M=047                                    ;WMUX     <- RBUS       Q <- MBUS                M-R-CI.BCD         
+;2613           WX_R.Q_XM=147,          .VALIDITY=<V070>        ;WMUX     <- RBUS       Q <- S/Z MBUS           XM-R-CI.BCD         
+;2614           WX_S.Q_0=347                                    ;WMUX     <- SUP ROT    Q <- O                   0-S- 0.BCD         
+;2615           WX_S.Q_R=3C7                                    ;WMUX     <- SUP ROT    Q <- RBUS                R-S- 0.BCD         
+;2616           WX_S.Q_XM=1C7,          .VALIDITY=<V070>        ;WMUX     <- SUP ROT    Q <- S/Z MBUS           XM-S- 0.BCD         
+;2617                                                                                                                               
+;2618           WX_D_Q_S=373                                    ;WMUX & D & Q <- SUP ROT                                            
+;2619           WX_D_S=372                                      ;WMUX & D     <- SUP ROT                                            
+;2620           WX_Q_S=371                                      ;WMUX & Q     <- SUP ROT                                            
+;2621           WX_S=370                                        ;WMUX         <- SUP ROT                                            
+;2622           WX_D_Q_.NOT.S=363                               ;WMUX & D & Q <- .NOT.(SUP ROT)                                     
+;2623           WX_D_.NOT.S=362                                 ;WMUX & D     <- .NOT.(SUP ROT)                                     
+;2624           WX_Q_.NOT.S=361                                 ;WMUX & Q     <- .NOT.(SUP ROT)                                     
+;2625           WX_.NOT.S=360                                   ;WMUX         <- .NOT.(SUP ROT)                                     
+;2626                                                                                                                               
+;2627           WX_D_DSL.SQL=24E                                ;WMXU & D <- D SHF LEFT     Q <- SHF LEFT       (D-R-CI).SL         
+;2628           WX_D_DSL.SQR=24F                                ;WMXU & D <- D SHF LEFT     Q <- SHF RIGHT      (D-R-CI).SL         
+;2629           WX_D_DSR.SQL=24A                                ;WMXU & D <- D SHF RIGHT    Q <- SHF LEFT       (D-R-CI).SR         
+;2630           WX_D_DSR.SQR=24B                                ;WMXU & D <- D SHF RIGHT    Q <- SHF RIGHT      (D-R-CI).SR         
+;2631                                                                                                                               
+;2632           WB_LOOPF=378                                    ;WB<31:3O> <- 0'LOOP FLAG                                           
+;2633           WB_LOOPF.Q_0=379                                ;WB<31:3O> <- 0'LOOP FLAG   Q     <- 0                              
+;2634           WB_LOOPF.D_0=37A                                ;WB<31:30> <- 0'LOOP FLAG   D     <- 0                              
+;2635           WB_LOOPF.Q_D_0=37B                              ;WB<31:30> <- 0'LOOP FLAG   Q & D <- 0                              
+;2636           WB_ALUF=37C                                     ;WB<31:3O> <- ALUS0'ALKC                                            
+;2637           WB_ALUF.Q_S=37D                                 ;WB<31:30> <- ALUS0'ALKC    Q     <- S                              
+;2638           WB_ALUF.D_S=37E                                 ;WB<31:30> <- ALUS0'ALKC    D     <- S                              
+;2639           WB_ALUF.Q_D_S=37F                               ;WB<31:30> <- ALUS0'ALKC    Q &  D <- S                             
+;2640                                                                                                                               
+;2641           MULFAST+=279,   .VALIDITY=<V21.50-54.70>        ;MULTIPLY +RBUS BY Q (2 ITERATIONS PER CYCLE)                       
+;2642           MULSLOW+=27B,   .VALIDITY=<V50.51.70>           ;MULTIPLY +RBUS BY Q (1 ITERATION  PER CYCLE)                       
+;2643           MULFAST-=269,   .VALIDITY=<V21.50-54.70>        ;MULTIPLY -RBUS BY Q (2 ITERATIONS PER CYCLE)                       
+;2644           MULSLOW-=26B,   .VALIDITY=<V50.51.70>           ;MULTIPLY -RBUS BY Q (1 ITERATION  PER CYCLE)                       
+;2645           DIVFAST+=26C,   .VALIDITY=<V21.50-54.70>        ;DIVIDE Q BY +RBUS (2 ITERATIONS PER CYCLE)                         
+;2646           DIVSLOW+=26E,   .VALIDITY=<V50.51.70>           ;DIVIDE Q BY +RBUS (1 ITERATION  PER CYCLE)                         
+;2647           DIVFAST-=27C,   .VALIDITY=<V21.5O-54.70>        ;DIVIDE Q BY -RBUS (2 ITERATIONS PER CYCLE)                         
+;2648           DIVSLOW-=27E,   .VALIDITY=<V50.51.70>           ;DIVIDE Q BY -RBUS (1 ITERATION  PER CYCLE)                         
+;2649           REM=26A,        .VALIDITY=<V050>                ;UNSHIFT REMAINDER (RBUS MUST BE 0)                                 
+;2650           DIVDA=27F,      .VALIDITY=<V050>                ;DIVIDE DOUBLE ADD                                                  
+;2651           DIVDS=26F,      .VALIDITY=<V050>                ;DIVIDE DOUBLE SUB                                                  
+                                                                                                                                    
+                                                                                                                                    

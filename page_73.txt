@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   73
+;     DEFIN.MIC              DEFIN.MIC                                                                                              
+                                                                                                                                    
+                                              ;2524     .TOC "DEFIN.MIC"                                                            
+                                              ;2525     .TOC "REVISION 67.0"                                                        
+                                              ;2526     ;    Jeff Peng, P. R. GUILBAULT                                             
+                                              ;2527                                                                                 
+;2528   .NOBIN                                                                                                                      
+;2529   .ULINE                                                                                                                      
+;2530   .RTOL                                                                                                                       
+;2531   .HEXADECIMAL                                                                                                                
+;2532   .SOURCE/35                                                                                                                  
+;2533   .TITLE  "CLOKX Rev @@@@@, Clock rate = ???ns"                                                                               
+;2534   .SET/INIT=0             ;SWITCH THAT INDICATES INIT_U-CODE FOR VALIDITY CHECK                                               
+;2535   .WIDTH/81                                                                                                                   
+;2536   .NOCREF                 ;SET UP FOR CREF ONLY WHEN FULL ASSEMBLY                                                            
+;2537   .FILLERPAGE                                                                                                                 
+;2538   .BOUNDS/ROW 1:0000,03FF/ROW 2:0400,07FF/ROW 3:0800,0BFF                                                                     
+;2539   .BOUNDS/ROW 4:0C00,0FFF/ROW 5:1000,13FF/ROW 6:1400,17FF                                                                     
+;2540   .BOUNDS/WCS:2000,23FF/PCS:2800,2BFF                                                                                         
+;2541                                                                                                                               
+;2542   .TOC    "       Revision History"                                                                                           
+;2543   ; 67    Add a VALIDITY check V025 to verify the hardware conflict of "MSRC/TEMP4" and "BUS/PROBE.WR".                       
+;2544   ;         and correct some error comments.                                                                                  
+;2545   ; 66    Increase the width of u-word by one; Add a PATCH field in bit #80; Move the VSIZE field to bit #84.                 
+;2546   ; 65    ADD BRANCH ON FPA PRESENT                                                                                           
+;2547   ; 64    Initial release.                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

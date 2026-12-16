@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICR02  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page   92
+;     DEFIN.MIC              Machine Definition         : WCTRL                                                                     
+                                                                                                                                    
+;3347                                                           ;MEMORY CONTROL                                                     
+;3348           PME=14                                                  ;PERFORMANCE MONITOR ENABLE                                 
+;3349           MDR_WB=23,              .VALIDITY=<V02.33>              ;MDR <- WBUS                                                
+;3350           MDR_0=27,               .VALIDITY=<V02.21>              ;MDR <- 0                                                   
+;3351           MDR_IR=2B,              .VALIDITY=<V02.33.41>           ;MDR <- IR ZERO-EXTENDED                                    
+;3352           WDR_WB=2E,              .VALIDITY=<V02.33>              ;WDR <- WBUS ROTATED FOR LONGWORD ALIGNMENT                 
+;3353           WDR_WB.UR=2A,           .VALIDITY=<V02.33>              ;WDR <- WBUS UN-ROTATED                                     
+;3354           MBUS_WDR=26,            .VALIDITY=<V07.37>              ;MBUS <- WDR            (NOTE: MSRC=WDR)                    
+;3355           TB_WB=28,               .VALIDITY=<V11.34>              ;TRANSLATION BUFFER DATA <- WBUS                            
+;3356           CLRTB.VA_WB=29,         .VALIDITY=<V10.35>              ;TB VALID BIT <- 0      (INVALIDATE BOTH GROUPS AT THE      
+;3357                                                                   ;VA <- WBUS              INDEX POSITION ADDRESSED BY VA)    
+;3358           CLRCH.VA_WB=2D,         .VALIDITY=<V04.33>              ;CACHE VALID BIT <- 0   (INVALIDATE BOTH GROUPS AT THE      
+;3359                                                                   ;VA <- WBUS              INDEX POSITION ADDRESSED BY VA)    
+;3360           MEMSCAR_WB=34,          .VALIDITY=<V00.30>              ;MEMORY STATUS & CONTROL ADDRESS REG <- WBUS<27:24>         
+;3361           MEMSCR=32,              .VALIDITY=<V01.32.40.80>        ;WBUS<27:24> <- MEMORY STATUS & CONTROL REG (@MSCAR)        
+;3362           MEMSCR_WB=30,           .VALIDITY=<V01.32.40>           ;MEMORY STATUS & CONTROL REG(@MEMSCAR) <- WBUS<27:24>       
+;3363                                                                                                                               
+;3364   .CREF                           ;END OF CREF ONLY WHEN FULL ASSEMBLY THE FOLLOWING WILL ALWAYS CREF                         
+;3365                                                                                                                               
+;3366                                                                                                                               
+;3367   .NOCREF                 ;SET UP FOR NEVER CREF                                                                              
+;3368   .NOCREF                                                                                                                     
+;3369                                                                                                                               
+;3370   PAR1/=<78:78>,.DEFAULT=<.NOT[.PARITY[<CC/>,<RSRC/>,<DTYPE/>,<BUT/>,<ALPCTL/>,<ROT/>,<MSRC/>,<SPW/>]]>           ;EVEN_PARITY
+;3371   PAR2/=<79:79>,.DEFAULT=<     .PARITY[<NEXT/>,<JSR/>,<CLKX/>,<FPA/>,<BUS/>,<WCTRL/>,<ISTRM/>,<MISC/>,<LIT/>]>    ;ODD_PARITY 
+;3372                                                                                                                               
+;3373                                                                                                                               
+;3374   VSIZE/=<84:84>,.DEFAULT=0                               ;DSIZE CHECK                                                        
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  130
+;     MACRO.MIC              Branching macros                                                                                       
+                                                                                                                                    
+;5145   GFLOAT(FLAG4)?                  "BUT/MM.NOINT"                                                                              
+;5146                                                                                                                               
+;5147   INTPEND OR TIMER?               "BUT/INT-TIMSERV"                                                                           
+;5148   IP.TS(SIGND CMP)?               "CC/NOP.CCBR_SIGND,BUT/CCBR1.INT-TS"                                                        
+;5149   IP.TS?                          "BUT/CCBR1.INT-TS,CCMISC/NOP.CCBR_BRATST"                                                   
+;5150   IR<2>?                          "BUT/IR2"                                                                                   
+;5151   IR<5>?                          "BUT/IR5"                                                                                   
+;5152   IR<2-0>?                        "BUT/IR.2TO0"                                                                               
+;5153                                                                                                                               
+;5154   LOD BRA?                        "BUT/LOD.BRA"                                                                               
+;5155   LOD INC BRA?                    "BUT/LOD.INC.BRA"                                                                           
+;5156                                                                                                                               
+;5157   MDR GPR.R RNUM.EQ.7?            "BUT/SPASTA,WCTRL/MDR_WB,RSRC/GPR.R,ROT/ZERO,MUX/R.S,ALU/OR"                                
+;5158   MDR ZEXT(OSR) BRATST?           "BUT/CCBR,CCPSL/MDR_0SR.CCBR_BRATST"                                                        
+;5159                                                                                                                               
+;5160   MICRO VECTOR?                   "BUT/UVCTR,CLKX/XTND"                                                                       
+;5161                                                                                                                               
+;5162   MM.ALLOW.INT?                   "BUT/MM.ALLOW.INT"                                                                          
+;5163   MM.NOINT?                       "BUT/MM.NOINT"                                                                              
+;5164                                                                                                                               
+;5165   MOPZERO (MUL1 XOR MUL2)?        "BUT/F1.XOR23"                                                                              
+;5166   MOPZERO(FLAG1)?                 "BUT/FLAG1"                                                                                 
+;5167                                                                                                                               
+;5168   MUL1(FLAG2) XOR MUL2(FLAG3)?    "BUT/F1.XOR23"                                                                              
+;5169   MUL2(FLAG3)?                    "BUT/FLAG3"                                                                                 
+;5170                                                                                                                               
+;5171   M[] BIT24?                      "BUT/WX.NE.0,ALU/AND,MUX/M.S,MSRC/@1,ROT/ZLIT24,LIT/LITRL,LITRL/1"                          
+;5172   M[].EQ.-1?                      "BUT/CCBR0.SRKSTA0,CC/NOF.CCBR_SIGND,MSRC/@1,MUX/M.S,ALU/NOTAND,ROT/MINUS1"                 
+;5173   M[]<31-16>.EQ.FFFF?             "BUT/CCBR,ALPCTL/WX_.NOT.S,ROT/RR.MM.SIZ,VSIZE/1,DTYPE/WORD,MSRC/@1,CC/NOP_CCBR_SIGND"      
+;5174                                                                                                                               
+;5175   ODD ADDRESS?                    "BUT/CM.ODD.ADD"                                                                            
+;5176   OTHER UTRAPS?                   "BUT/BUTXB"                                                                                 
+;5177   OPZERO(FLAG3)?                  "BUT/FLAG3"                                                                                 
+;5178   OVER(FLAG2)?                    "BUT/FLAG2"                                                                                 
+;5179                                                                                                                               
+;5180   PL<4-0>.EQ.0?                   "BUT/SRKSTA"                                                                                
+;5181   PL<4-0>.EQ.0? PL<5>?            "BUT/SRKSTA,ROTSRK/PL.EQ.0.SIGN.120"                                                        
+;5182   POP1C(FLAG4)?                   "BUT/MM.NOINT"                                                                              
+;5183   POS>31? (PL+SL)>32?             "BUT/CCBR0.SRKSTAO,CC/NOP.CCBR_ALUS,ROTSRK/VIELD.012"                                       
+;5184                                                                                                                               
+;5185   NOT.Q<31>?                      "BUT/WBUS31TO30,RSRC/ZERO,MUX/R.Q,ALU/A-B-CI.SR,ALUCI/ONE,ALUSHF/ZERO"                      
+;5186                                                                                                                               
+;5187   PROBE READ MODE ON WB?          "BUT/UVCTR,CLKX/XTND,BUS/PRB.RD.MODE"                                                       
+;5188   PROBE READ?                     "BUT/UVCTR,CLKX/XTND,BUS/PRB.RD"                                                            
+;5189   PROBE WRITE MODE 0N WB?         "BUT/UVCTR,CLKX/XTND,BUS/PRB.WR.M0DE"                                                       
+;5190   PROBE WRITE?                    "BUT/UVCTR.CLKX/XTND,BUS/PRB.WR"                                                            
+;5191                                                                                                                               
+;5192   PSL<C>?                         "BUT/PSLC"                                                                                  
+;5193   PSL<IS.CURM>?                   "BUT/UVCTR,CLKX/XTND,WCTRL/UVCTR_CM.IS"                                                     
+;5194   PSL<TP>?                        "BUT/PSLTP"                                                                                 
+;5195                                                                                                                               
+;5196   PTE CHECK READ KERNAL?          "BUT/UVCTR,CLKX/XTND,BUS/PRB.RD.PTF.K"                                                      
+;5197   PTE CHECK READ?                 "BUT/UVCTR,CLKX/XTND,BUS/PRB.RD.PTE"                                                        
+;5198   PTE CHECK WRITE?                "BUT/UVCTR,CLKX/XTND,BUS/PRB.WR.PTE"                                                        
+;5199                                                                                                                               
+                                                                                                                                    
+                                                                                                                                    

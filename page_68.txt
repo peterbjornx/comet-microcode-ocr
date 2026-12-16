@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   68
+;    REGION.MIC              Location of modules in control store                                                                   
+                                                                                                                                    
+;2325   .TOC "  Location of modules in control store"                                                                               
+;2326                                                                                                                               
+;2327   ;0000-03FF      IRD1/   IRDX/   VIELD(part 2)                                                                               
+;2328                                                                                                                               
+;2329   ;0400-07FF      INTLOG/ OSR,    FL0AT,  CONTRL, GHFLT(rom part)                                                             
+;2330                                                                                                                               
+;2331   ;0800-0BFF      INIT,   CONSOL, CHAR                                                                                        
+;2332                                                                                                                               
+;2333   ;0C00-0FFF      PCALL,  MISQUE, DECMAL(part of CVTLP & CVTPL),  MPRCHM, IANDE                                               
+;2334                                                                                                                               
+;2335   ;1000-13FF      DECMAL(except CVTLP & CVTPL)                                                                                
+;2336                                                                                                                               
+;2337   ;1400-17FF      CMODE,  EDIT/   MM/     UVERFY/ PRLDSV, VIELD(part 1)                                                       
+;2338                                                                                                                               
+;2339   ;2O00-23FF      GHFLT(wcs part)                                                                                             
+;2340                                                                                                                               
+;2341   ;NOTE:  Files seperated by slashes are regioned into the same locations.                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

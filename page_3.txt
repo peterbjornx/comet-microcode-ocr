@@ -1,0 +1,66 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page    3
+;                            Table of Contents                                                                                      
+                                                                                                                                    
+; 6179          Console Command Parser          :  Type Console Prompt, Decode Command Character                                    
+; 6438          Console Command Parser          : Command Parser                                                                    
+; 6561          Console Command Parser          :       Parse Device for Boot Command                                               
+; 6622          Console Command Parser          : Console Command Dispatch Table                                                    
+; 6711          Console Command Parser          :        EXAMINE ROUTINE                                                            
+; 6844          Console Command Parser          :       DEPOSIT ROUTINE                                                             
+; 6937          Console Command Parser          :       START, NEXT, CONTINUE COMMANDS                                              
+; 6992          Console Command Parser          :       BOOT COMMAND                                                                
+; 7139          Console Command Parser          :       X(binary load/unload)  COMMAND                                              
+; 7240          Console Command Parser          : General Console Routines                                                          
+; 7241          Console Command Parser          :       CN.TYPE.RESULT                                                              
+; 7296          Console Command Parser          :       CN.GET.SWITCH                                                               
+; 7596          Console Command Parser          :       CN.GET.NUMBER                                                               
+; 7771          Console Command Parser          :       CN.GET.NUM.RUBOUT                                                           
+; 7834          Console Command Parser          :       CN.GET.NEXT (input character)                                               
+; 7879          Console Command Parser          :       CN.TYPE.NUMBER                                                              
+; 7926          Console Command Parser          :       CN.TYPE.CHAR                                                                
+; 7987          Console Command Parser          :       CN.GET.CHAR                                                                 
+; 8105          Console Command Parser          :       CN.VIRT.TO.PHY                                                              
+; 8155          Console Command Parser          :       CN.CLEAR.TEMPS                                                              
+; 8179          Console Command Parser          :       CN.ERROR                                                                    
+; 8207  INTLOG.MIC                                                                                                                  
+; 8208  REVISION 26.0                                                                                                               
+; 8212          Revision History                                                                                                    
+; 8226          Integer, Logical, & Address     : BIT, CMP, TST                                                                     
+; 8279          Integer, Logical, & Address     : CVT                                                                               
+; 8334          Integer, Logical, & Address     : MOV(B,W,L), MOVA(B,W,L), MCOM, MNEG, MOVZ                                         
+; 8389          Integer, Logical, & Address     : MOVQ, MOVAQ/D                                                                     
+; 8442          Integer, Logical, & Address     : PUSH, PUSHA                                                                       
+; 8473          Integer, Logical, & Address     : ROTL                                                                              
+; 8512          Integer, Logical, & Address     : CLR, ADWC                                                                         
+; 8565          Integer, Logical, & Address     : ADD                                                                               
+; 86O8          Integer, Logical, & Address     : INC  ADAWI                                                                        
+; 8654          Integer, Logical, & Address     : SUB                                                                               
+; 8697          Integer, Logical, & Address     : DEC, SBWC                                                                         
+; 8738          Integer, Logical, & Address     : XOR                                                                               
+; 8782          Integer, Logical, & Address     : BIS                                                                               
+; 8826          Integer, Logical, & Address     : BIC                                                                               
+; 8871          Integer, Logical, & Address     : MUL without FPA                                                                   
+; 8951          Integer, Logical, & Address     : MUL with FPA                                                                      
+; 8997          Integer, Logical, & Address     : EMUL without FPA                                                                  
+; 9073          Integer, Logical, & Address     : EMUL with FPA                                                                     
+; 9126          Integer, Logical, & Address     : MULSUB.MDR_O                                                                      
+; 9243          Integer, Log|cal, & Address     : DIV                                                                               
+; 9342          Integer, Logical, & Address     : EDIV                                                                              
+; 9528          Integer, Logical, & Address     : DIVSUB                                                                            
+; 9654          Integer, Logical, & Address     : ASH                                                                               
+; 9845          Integer, Logical, & Address     : Ird Rom Definition                                                                
+; 10514         Integer, Logical, & Address     :  Dsize Rom Definition                                                             
+; 10617 FLOAT.MIC                                                                                                                   
+; 10618 Revision 26.O                                                                                                               
+; 10621         Revision History                                                                                                    
+; 10655         Floating point and CRC          : MOVF                                                                              
+; 10705         Floating point and CRC          : MOVD                                                                              
+; 10778         Floating point and CRC          : MNEGF                                                                             
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

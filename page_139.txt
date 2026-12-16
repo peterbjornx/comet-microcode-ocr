@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  139
+;      INIT.MIC              Boot                               : Boot Sub                                                          
+                                                                                                                                    
+                                         ;5509  .TOC    "       Boot                            : Boot Sub"                         
+                                         ;5510                                                                                      
+                                         ;5511  ;*****************************************************************************      
+                                         ;5512  ;*****************************************************************************      
+                                         ;5513  BO.BOOT_SUB:                                                                        
+                                         ;5514          ;-------------------------------;                                           
+U 082B, 0186,CC77,0031,4047,0072,1       ;5515          M[FPDOFFSET]_ZLIT28[28]         ; CLAIM DISPTACH SLOT 2 ON MACH CHECK       
+                                         ;5516                                                                                      
+                                         ;5517  721:    ;*********FORCE ADDRESS*********;                                           
+                                         ;5518          ;-------------------------------;                                           
+U 0721, 0D80,0CB7,0030,3687,007D,D       ;5519          MEMSCAR_ZLIT24[6]               ; LOAD ADDRESS OF CACHE DISABLE REGISTER    
+                                         ;5520                                                                                      
+                                         ;5521  7DD:    ;*********FORCE ADDRESS*********;                                           
+                                         ;5522          ;-------------------------------;                                           
+U 07DD, 0D80,0CB7,0030,0E07,0083,3       ;5523          MEMSCR_ZLIT24[1]                ; DISABLE THE CACHE FOR MEMORY TEST.        
+                                         ;5524                                                                                      
+                                         ;5525          ;-------------------------------;                                           
+U 0833, 0086,05BE,603D,84A7,0085,2       ;5526          VA_D_M[TEMP0]_R[ZERO]           ; STARTING ADDRESS FOR READS                
+                                         ;5527  =0                                                                                  
+                                         ;5528  BO.START SEARCH:                                                                    
+                                         ;5529          ;0------------------------------;                                           
+                                         ;5530          M[TEMP1]_ZLIT8[40],             ; NUMBER OF WORDS TO READ (64K)             
+U 0852, 0D86,1DB7,0032,0047,0083,4       ;5531          NEXT/BO.INITIAL_READ            ;                                           
+                                         ;5532                                                                                      
+                                         ;5533          ;1------------------------------;                                           
+                                         ;5534          M[FPDOFFSET]_ZLIT0[13],         ; SET UP HALT CODE                          
+U 0853, 0186,CC37,0030,9847,0000,1       ;5535          NEXT/CN.CONSOLE                 ;                                           
+                                         ;5536                                                                                      
+                                         ;5537  BO.DEC_WORD_COUNT:                                                                  
+                                         ;5538          ;-------------------------------.                                           
+                                         ;5539          M[TEMP1]_MB-ZLIT0[1],           ; DEC "WORDS LEFT TO READ" COUNT            
+U 0837, 0586,1C10,0A30,0847,0883,4 384*  ;5540          WX.EQ.0?                        ; 64K FOUND???                              
+                                         ;5541                                                                                      
+                                         ;5542  =00                                                                                 
+                                         ;5543  BO.INITIAL_READ:                                                                    
+                                         ;5544          ;00-----------------------------;                                           
+                                         ;5545          READ,SIZE[LONG],                ; ACCESS A LONGWORD                         
+                                         ;5546          VA R[TEMPO]_RB+CONX(4),         ; POINT ADDRESS TO NEXT WORD                
+U 0834, 0084,073D,0020,04B0,0083,7       ;5547          NEXT/BO.DEC_WORD_COUNT          ; IF THIS READ FAILS CONTROL WILL BE        
+                                         ;5548                                          ; PASSED THROUGH SLOT 2 OF  ACH CHECK       
+                                         ;5549                                          ; DISPATCH TABLE                            
+                                         ;5550                                                                                      
+                                         ;5551          ;01-----------------------------;                                           
+                                         ;5552          VA_R[TEMP0]_RB-CONX(4),         ; P0INT ADDRESS TO HIGHEST WORD READ        
+U 0835, 0485,273C,0020,04A7,0O82,C       ;5553          MB_M MDR],NEXT/BO.WRITE_ZERO    ; GO START TESTING HIGHEST WORD             
+                                         ;5554                                                                                      
+                                         ;5555          ;10-----------------------------;                                           
+U 0836, 0480,0036,4030,0047,0084,6       ;5556          NEXT/BO.RESTART_SEARCH1         ; CATCH MACHINE CHECK RETURN                
+                                         ;5557  =                                                                                   
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

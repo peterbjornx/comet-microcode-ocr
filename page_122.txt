@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  122
+;     MACRO.MIC              Register Transfer Macros                                                                               
+                                                                                                                                    
+;4735   R[]_RB.RL.16                    "RSRC/@1,SPW/RLONG,ROT/RR.RR.SIZ,VSIZE/1,DTYPE/WORD,ALPCTL/WX_S"                            
+;4736   R[]_RB.RL.8                     "RSRC/@1,SPW/RLONG,ROT/RR.RR.SIZ,VSIZE/1,DTYPE/LONG,ALPCTL/WX_S"                            
+;4737   R[]_RB.RL.P                     "RSRC/@1,SPW/RLONG,ROT/RL.RR.P,ALPCTL/WX_S"                                                 
+;4738   R[]_RB.RR.24                    "RSRC/@1,SPW/RLONG,ALPCTL/WX_S,ROT/RR.RR.SIZ,VSIZE/1,DTYPE/LONG"                            
+;4739   R[]_RB.RR.8                     "RSRC/@1,SPW/RLONG,ROT/RR.RR.SIZ,VSIZE/1,DTYPE/BYTE,ALPCTL/WX_S"                            
+;4740   R[]_RB.RR.P                     "RSRC/@1,SPW/RLONG,ROT/RR.RR.P,ALPCTL/WX S"                                                 
+;4741   R[]_RB.XOR.MINUS1               "RSRC/@1,SPW/RLONG,ROT/MINUS1,MUX/R.S,ALU/XOR"                                              
+;4742   R[]_RB.XZ                       "RSRC/@1,SPW/RLONG,ALPCTL/WX_S,ROT/XZ.RR"                                                   
+;4743   R[]_RBSP                        "RSRC/@1,SPW/RLONG,MSRC/WB_RBSP,ALPCTL/NOP"                                                 
+;4744   R[]_RNUM                        "RSRC/@1,SPW/RLONG,ALPCTL/NOP,MSRC/WBUS_RNUM"                                               
+;4745   R[]_RNUM_MTEMP0.XZ              "RSRC/@1,SPW/RLONG,MSRC/RNUM_WBUS,ALPCTT/WX S,ROT/XZ.MM"                                    
+;4746   R[]_SEXT(M[])                   "RSRC/@1,SPW/RLONG,MSRC/@2,ALUXM/SIGN,MUX/XM.S,ROT/MINUS1,ALU/AND""                         
+;4747   R[]_TB                          "RSRC/@1,SPW/RLONG,MSRC/TB,BUS/PRB.RD,VSIZE/1,ALU/OR,MUX/M.S,ROT/ZERO"                      
+;4748   R[]_VA_M[]                      "RSRC/@1,SPW/RLONG,MSRC/@2,ROT/ZERO,MUX/M.S,ALU/OR,WCTRL/VA_WB"                             
+;4749   R[]_VA_RB+1                     "RSRC/@1,SPW/RLONG,ROT/MINUS1,MUX/R.S,ALU/A-B-CI,WCTRL/VA_WB"                               
+;4750   R[]_VA_RB-Q                     "RSRC/@1,SPW/RLONG,MUX/R.Q,ALU/A-B-CI,WCTRL/VA_WB"                                          
+;4751   R[]_WDR                         "RSRC/@1,SPW/RLONG,WCTRL/MBUS_WDR,MSRC/WDR,ALU/OR,MUX/M.S,ROT/ZERO"                         
+;4752   R[]_XB PC_PC+1                  "RSRC/@1,SPW/RLONG,ALU/OR,MUX/M.S,MSRC/XB.PC_PC+I,ROT/ZERO,ISTRM/ISIZE_DSIZE,               
+;4753                                                   VSIZE/1,DTYPE/BYTE"                                                         
+;4754   R[]_XB PC_PC+4                  "RSRC/@1,SPW/RLONG,ALU/OR,MUX/M.S,MSRC/XB.PC_PC+I,ROT/ZERO,ISTRM/ISIZE_DSIZE,               
+;4755                                                   VSIZE/1,DTYPE/LONG"                                                         
+;4756   R[]_XB PC_PC+1                  "RSRC/@1,SPW/RL0NG,ALU/OR,MUX/M.S,MSRC/XB.PC_PC+I,ROT/ZERO,ISTRM/ISIZE_DSIZE,               
+;4757                                                   VSIZE/1,DTYPE/IDEP"                                                         
+;4758   R[]_ZEXT(M[])                   "RSRC/@1,SPW/RLONG,ALU/OR,MUX/XM.S,MSPC/@2,ROT/ZERO"                                        
+;4759   R[]_ZEXT(M[]).SL.1              "RSRC/@1,SPW/RLONG,ALU/A+B+CI.SL,MUX/XM.S,ALUXM/ZERO,MSRC/@2,ROT/ZERO"                      
+;4760   R[]_ZEXT(XB) PC_PC+1            "RSRC/@1,SPW/RLONG,MSRC/XB.PC_PC+I,ROT/ZERO,MUX/XM.S,ALU/OR,ISTRM/ISIZE_DSIZE,              
+;4761                                                   VSIZE/1,DTYPE/BYTE"                                                         
+;4762   R[]_ZEXT(XB) PC_PC+2            "RSRC/@1,SPW/RLONG,MSRC/XB.PC_PC+I,ROT/ZERO,MUX/XM.S,ALU/OR,ISTRM/ISIZE_DSIZE,              
+;4763                                                   VSIZE/1,DTYPE/WORD"                                                         
+;4764                                                                                                                               
+;4765   SL_[]                           "ROT/OLIT0.SL_LIT,LIT/LITRL,LITRL/@1"                                                       
+;4766   SOFTIPR_0                       "WCTRL/SOFTIPR_WB,ROT/ZERO,ALPCTL/WX_S"                                                     
+;4767   SOFTIPR_M[].RR.16               "WCTRL/SOFTIPR_WB,ALPCTL/WX_S,MSRC/@1,ROT/RR.MM.SIZ,VSIZE/1,DTYPE/WORD"                     
+;4768   SPICR_SPNICR                    "RSRC/SPNICR.SPICR,SPW/RSIZE,ROT/RR.RR.SIZ,VSIZE/1,DTYPE/WORD,ALPCTL/WX_S"                  
+;4769                                                                                                                               
+;4770   STEPC_(M[]+2).SR.1              "WCTRL/STEPC_WB.ALU/A+B+CI.SR,MUX/M.S,MSRC/@1,ROT/ZLIT0,LIT/LITRL,LITRL/2"                  
+;4771   STEPC_(M[]+ZLIT0[]).SR.1        "WCTRL/STEPC_WB,MSRC/@1,LIT/LITRL,LITRL/@2,ROT/ZLIT0,ALU/A+B+CI.SR,MUX/M.S"                 
+;4772   STEPC_(SEXT(M[])+2).SR.1        "WCTRL/STEPC_WB,ALU/A+B+CI.SR,MUX/XM.S,MSRC/@1,ROT/ZLIT0,LIT/LITRL,LITRL/2"                 
+;4773   STEPC_(ZEXT(M[])+CONX(2)).SR.1  "WCTRL/STEPC_WB,ALU/A+B+CI.SR,MUX/XM.S,MSRC/@1,ROT/CONX.SIZ,VSIZE/1,DTYPE/WORD,ALUXM/ZERO"  
+;4774   STEPC_14.                       "MISC/SC_14"                                                                                
+;4775   STEPC_2                         "MISC/SC_2"                                                                                 
+;4776   STEPC_30.                       "MISC/SC_30"                                                                                
+;4777   STEPC_6                         "MISC/SC_6"                                                                                 
+;4778   STEPC_D_(M[]+CONX(2)).SR.1      "WCTRL/STEPC_WB,DQ1/D_WX,ALU/A+B+CI.SR,MUX/M.S,MSRC/@1,ROT/CONX.SIZ,VSIZE/1,DTYPE/WORD"     
+;4779   STEPC_D_M[]-ZLIT0[]             "WCTRL/STEPC_WB,DQ1/D_WX,MSRC/@1,LIT/LITRL,LITRL/@2,ROT/ZLIT0,MUX/M.S,ALU/A-B-CI"           
+;4780   STEPC_D_M[].SR.1                "WCTRL/STEPC_WB,DQ1/D_WX,ALU/A+B+CI.SR,MUX/M.R1,MSRC/@1,RSRC/ZERO"                          
+;4781   STEPC_D_RNUM_ZLIT0[]            "WCTRL/STEPC_WB,ALPCTL/WX_D_S,MSPC/RNUM_WBUS,ROT/ZLIT0,LIT/LITRL.LITRL/@1"                  
+;4782   STEPC_D_SEXT M[]).SR.1          "WCTRL/STEPC_WB,DQ1/D_WX,ALU/A+B+CI.SR,MUX/XM.R,ALUXM/SIGN,MSRC/@1,RSRC/ZERO"               
+;4783   STEPC_M[]+ZLIT0[]               "WCTRL/STEPC_WB,MSRC/@1,LIT/LITRL,LITRL/@2,ROT/ZLIT0,ALU/A+B+CI,MUX/M.S"                    
+;4784   STEPC_M[]-R[]                   "WCTRL/STEPC_WB,MSRC/@1,RSRC/@2,ALU/A-B-CI,MUX/M.R1"                                        
+;4785   STEPC_M[]-ZLIT0[]               "WCTRL/STEPC_WB,MSRC/@1,LIT/LITRL,LITRL/@2,ROT/ZLIT0,ALU/A-B-CI,MUX/M.S"                    
+;4786   STEPC_M[].SR.1                  "WCTRL/STEPC_WB,ALU/A+B+CI.SR,MUX/M.S,MSRC/@1,ROT/ZER0"                                     
+;4787   STEPC_M[]<3-0>.                 "WCTRL/STEPC_WB,MSRC/@1,ROT/GETNIB,ALPCTL/WX_S"                                             
+;4788   STEPC_M[]_R[].RR.P              "WCTRL/STEPC_WB,MSRC/@1,SPW/MLONG,ALPCTL/WX_S,RSRC/@2,ROT/RR.RR.P"                          
+;4789   STEPC_M[]_ZLIT0[]               "WCTRL/STEPC_WB,MSRC/@1,SPW/MLONG,ALPCTL/WX_S,ROT/ZLIT0,LIT/LITRL,LITRL/@2"                 
+                                                                                                                                    
+                                                                                                                                    

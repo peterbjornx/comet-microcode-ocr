@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  133
+;      INIT.MIC              INIT.MIC                                                                                               
+                                                                                                                                    
+                                         ;5288  .TOC "INIT.MIC"                                                                     
+                                         ;5289  .TOC "REVISION 25.0"                                                                
+                                         ;5290  ;       C. McDowell, Brian Allison, B. WARD                                         
+                                         ;5291                                                                                      
+;5292   .NOBIN                                                                                                                      
+;5293   .TOC "  Revision History"                                                                                                   
+;5294   ; REV   EXPLANATION                                                                                                         
+;5295   ; 25    Fix the 2 changes made in Rev 24                                                                                    
+;5296   ;       REassign locations to get return -19 working                                                                        
+;5297   ;       Change BO.INIT_UBA_MAPS to be a subroutine that is called on                                                        
+;5298   ;       both cold and  arm boots.                                                                                           
+;5299   ; 24    Change boot code to init the last 16 unibus addresses as not valid.                                                 
+;5300   ;       Change boot code to make B/number work without specifying the device.                                               
+;5301   ; 23    29-MAY-1980                                                                                                         
+;5302   ;       Fix INIT code to invalidate 1st two locations in the TB.                                                            
+;5303   ; 22    Turn off the cache when doing memory test for booting.                                                              
+;5304   ;       Initialize the UNIBUS in the INIT code.                                                                             
+;5305   ;       Clear TU58 control and status registers in INIT.                                                                    
+;5306   ;       Add BUS/PRB.RD.PTE to avoid machine hang clearing TB and CACHE.                                                     
+;5307   ;  21   Initial release.                                                                                                    
+                                         ;5308          .BIN                                                                        
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

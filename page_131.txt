@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  131
+;     MACRO.MIC              Branching Macros                                                                                       
+                                                                                                                                    
+;5200   Q IS NEG?                       "BUT/CCBR,RSRC/ZERO,MUX/R.Q,ALU/OR,CC/NOP.CCBR_SIGND"                                       
+;5201   Q IS ZER0?                      "BUT/WX.EQ.0,MUX/R.Q,RSRC/ZERO,ALU/OR,DQ1/Q_WX"                                             
+;5202   Q.NOT IS POS?                   "BUT/WBUS31TO30,RSRC/ZERO,MUX/R.Q,ALU/A-B-CI,ALUCI/ONE"                                     
+;5203                                                                                                                               
+;5204   R6_RB+CONX(2) RNUM.EQ.7?        "BUT/SPASTA,RSRC/R6,SPW/RLONG,ROT/CONX.SIZ,MUX/R.S,ALU/A+B+CI,VSIZE/1,DTYPE/WORD"           
+;5205   R7_M[] RNUM.EQ.7?               "BUT/SPASTA,RSRC/R7,SPW/RLONG,MSRC/@1,ALU/OR,MUX/M.S,ROT/ZERO"                              
+;5206   RBS + 0R - ?                    "BUT/SPASTA"                                                                                
+;5207   RBSP.EQ.0?                      "BUT/SPASTA"                                                                                
+;5208   READ(FLAG1) FPA(FLAG0)?         "BUT/FLAG1TO0"                                                                              
+;5209   READ(FLAG1)?                    "BUT/FLAG1"                                                                                 
+;5210   REG MODE?                       "BUT/REGMODE"                                                                               
+;5211   REGINT(FLAG1) ADD1(FLAG0)?      "BUT/FLAG1TO0"                                                                              
+;5212   REGINT(FLAG1)?                  "BUT/FLAG1"                                                                                 
+;5213   REI CHECK?                      "BUT/UVCTR,CLKX/XTND,WCTRL/REICHK,BUS/REICHK"                                               
+;5214   RNUM.EQ.7?                      "BUT/SPASTA,RSRC/GPR.R"                                                                     
+;5215   RNUM_R[] IPR CHECK?             "BUT/SPASTA,MSRC/RNUM_WBUS,ALU/OR,MUX/R.S,RSRC/@1,ROT/ZERO"                                 
+;5216                                                                                                                               
+;5217   S<3-0>.NE.0?                    "BUT/SRKSTA,ROTSRK/BCDSIGN.063"                                                             
+;5218   SAMESIGN(FLAG4)?                "BUT/MM.NOINT"                                                                              
+;5219   SET V SIGND CMP?                "BUT/CCBR,CCMISC/SETV.CCBR_SIGND"                                                           
+;5220   SHIFT SIZE?                     "BUT/SRKSTA,ROTSRK/PL.EQ.0.SIGN.121"                                                        
+;5221   SIGN(FLAG0)?                    "BUT/FLAG0"                                                                                 
+;5222   SIGND CMP .NOT.IR0?             "BUT/CCBR1.CCBR0.IR0,CC/NOP.CCBR_SIGND"                                                     
+;5223   SIGND CMP DEF?                  "BUT/CCBR"                                                                                  
+;5224   SIGND CMP?                      "BUT/CCBR,CC/NOP.CCBR_SIGND"                                                                
+;5225   SL_D_SEXT(M[]) WBRANGE?         "BUT/SRKSTA,ROT/PL.SL_WB,MSRC/@1,RSRC/ZERO,MUX/XM.R,ALUXM/SIGN,ALU/OR,DQ1/D_WX"             
+;5226   SL_M[] WBRANGE?                 "BUT/SRKSTA,ROT/PL.SL_WB,MSRC/@1,RSRC/ZERO,MUX/M.R1,ALU/OR"                                 
+;5227   STACK FLAG?                     "BUT/STACKFLG"                                                                              
+;5228   STEPC.GE.4? DECBY4              "BUT/BR.SC-4.INT-TS"                                                                        
+;5229   SUB(FLAG1)?                     "BUT/FLAG1"                                                                                 
+;5230                                                                                                                               
+;5231   TIMER?                          "BUT/INT-TIMSERV"                                                                           
+;5232                                                                                                                               
+;5233   VA<0>?                          "BUT/WBUS0,MSRC/VA,RSRC/ZERO,MUX/M.R1,ALU/OR"                                               
+;5234   VA_R6_RB-CONX(2) RNUM.EQ.7?     "BUT/SPASTA,WCTRL/VA_WB,RSRC/R6,SPW/RLONG,ROT/CONX.SIZ,MUX/R.S,ALU/A-B-CI,VSIZE/1,          
+;5235                                                   DTYPE/WORD"                                                                 
+;5236                                                                                                                               
+;5237   WB<0>?                          "BUT/WBUS0"                                                                                 
+;5238   WB<1-0>?                        "BUT/WBUS1TO0"                                                                              
+;5239   WB<1-0>.NE.0?                   "BUT/WBUS1TO0.NE.0"                                                                         
+;5240   WX<15-0>.NE.0?                  "BUT/SRKSTA"                                                                                
+;5241   WX<31-16>.NE.0?                 "BUT/SRKSTA"                                                                                
+;5242   WB<31-30>?                      "BUT/WBUS31TO30"                                                                            
+;5243   WB<5-0>?                        "BUT/WBUS5TO0"                                                                              
+;5244   WB_M[]+63 PL_31 WB<7>EQ0?       "BUT/SRKSTA,MSRC/@1,MUX/M.S,ALU/A+B+CI,ROT/OLIT0.PL_LIT,LIT/LITRL,LITRL/3F,VSIZE/1,         
+;5245                                                   DTYPE/BYTE"                                                                 
+;5246   WCS DISABLED?                   "BUT/WCSENA"                                                                                
+;5247   WRITE(FLAG1)?                   "BUT/FLAG1"                                                                                 
+;5248   WX(SIZ).EQ.0?                   "BUT/CCBR0.SRKSTA0,CC/NOP.CCBR_SIGND"                                                       
+;5249   WX.EQ.0?                        "BUT/WX.EQ.0"                                                                               
+;5250   WX.NE.0?                        "BUT/WX.NE.0"                                                                               
+;5251                                                                                                                               
+;5252   ZEXT(M[]).EQ.0                  "BUT/WX.EQ.0,MSRC/@1,MUX/XM.R,ALUXM/ZERO,ALU/OR,RSRC/ZERO"                                  
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

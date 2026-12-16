@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CL0KX Rev 13.00, Clock rate = 160ns                  Page  132
+;     MACRO.MIC              Ird a d Dsize Rom Macros                                                                               
+                                                                                                                                    
+;5253   .TOC    "       Ird and Dsize Rom Macros"                                                                                   
+;5254                                                                                                                               
+;5255   .NOCREF                 ;SET UP FOR NEVER CREF                                                                              
+;5256   .NOCREF                                                                                                                     
+;5257                                                                                                                               
+;5258   .ICODE                                                                                                                      
+;5259   FPD [][] [][]           "FOP/@1,FPD/<.SHIFT[<.AND[<NEXT/@2>,3F8]>,-3]>,FFOP/@3,FPD.FPA/<.SHIFT[<.AND[<NEXT/@4>,3F8]>,-3 >,  
+;5260                            VFPD/<.EQL[0,  <.AND[<NEXT/@2>,3C07]>,  <.AND[<NEXT/@4>,3C07]>  ]>"                                
+;5261                                                                                                                               
+;5262   IRD1[][] [][]           "IOP/@1,IRD1/<.SHIFT[<.AND[<NEXT/@2>,3F8]>,-3]>,IFOP/@3,IRD1.FPA/<.SHIFT[<.AND[<NEXT/@4>,3F8]>,-3]>,
+;5263                            VIRD1/<.EQL[0,  <.AND[<NEXT/@2>,3C07]>,  <.AND[<NEXT/@4>,3C07]>  ]>"                               
+;5264                                                                                                                               
+;5265   .OCODE                                                                                                                      
+;5266   CNT0[][][] [][][]       "0OP/ @1,CNT0.REG/    <.AND[<NEXT/@2>,7FF]>,CNT0.MEM/    <.AND[<NEXT/@3>,7FF]>,                     
+;5267                            0FOP/@4,CNTO.FPA.REG/<.AND[<NEXT/@5>,7FF]>,CNT0.FPA.MEM/<.AND[<NEXT/@6>,7FF]>,                     
+;5268                            VCNT0/<.EQL[ 0, <.AND[<NEXT/@2>,3800]> , <.AND[<NEXT/@5>,38O0]> ]>"                                
+;5269                                                                                                                               
+;5270   CNT1[][][] [][][]       "1OP/ @1,CNT1.REG/    <.AND[<NEXT/@2>,7FF]>,CNT1.MEM/    <.AND[<NEXT/@3>,7FF]>,                     
+;5271                            1FOP/@4,CNT1.FPA.REG/<.AND[<NEXT/@5>,7FF]>,CNT1.FPA.MEM/<.AND[<NEXT/@6>,7FF]>,                     
+;5272                            VCNT1/<.EQL[ 0, <.AND[<NEXT/@2>,3800]> , <.AND[<NEXT/@5>,3800]> ]>"                                
+;5273                                                                                                                               
+;5274   .CCODE                                                                                                                      
+;5275   REG [] [] []            "IRD1.REG/<.AND[<NEXT/@1>,7FF]>,CNT0.REG/<.AND[<NEXT/@2>,7FF]>,CNT1.REG/<.AND[<NEXT/@3>,7FF]>,      
+;5276                            VREG/<.EQL[ 0, <.AND[<NEXT/@1>,3800]> , <.AND[<NEXT/@2>,3800]> , <.AND[<NEXT/@3>,3800]> ]>"        
+;5277                                                                                                                               
+;5278   MEM [] [] []            "IRD1.MEM/<.AND[<NEXT/@1>,7FF]>,CNT0.MEM/<.AND[<NEXT/@2>,7FF]>,CNT1.MEM/<.AND[<NEXT/@3>,7FF]>,      
+;5279                            VMEM/<.EQL[ 0, <.AND[<NEXT/@1>,3800]> , <.AND[<NEXT/@2>,3800]> , <.AND[<NEXT/@3>,3800]> ]>"        
+;5280                                                                                                                               
+;5281   .DCODE                                                                                                                      
+;5282   SIZE [] [] [] [] [] []  "OS1/@1,OS2/@2,OS3/@3,OS4/@4,OS5/@5,OS6/@6"                                                         
+;5283                                                                                                                               
+;5284   .CREF                                                                                                                       
+;5285   .CREF                   ;END OF NEVER CREF THE FOLLOWING WILL ALWAYS CREF                                                   
+;5286   .UCODE                                                                                                                      
+                                         ;5287  .BIN                                                                                
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

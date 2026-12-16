@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page   87
+;     DEFIN.MIC              Machine Definition         : ROTSRK                                                                    
+                                                                                                                                    
+;3140   .TOC "  Machine Definition              : ROTSRK"                                                                           
+;3141                                                                                                                               
+;3142   ROTSRK/=<63:58>                                 ;SRKSTA<1>      SRKSTA<0>               XM      SHF     CI                  
+;3143                                                                                                                               
+;3144           ABSVAL.163.D=3B                         ;ABS VAL CHECK (SEE TABLE)              SIGN    ZERO    ZERO                
+;3145           ABSVAL.171.D=3D                         ;ABS VAL CHECK (SEE TABLE)              SIGN    ZERO    ZERO                
+;3146           ABSVAL.173.D=3F                         ;ABS VAL CHECK (SEE TABLE)              SIGN    ZERO    ZERO                
+;3147           ABSVAL.140=30                           ;ABS VAL CHECK (SEE TABLE)              SIGN    ALU0.Q1 ZERO                
+;3148           ABSVAL.141=31                           ;ABS VAL CHECK (SEE TABLE)              SIGN    ALU0.Q1 ALKC                
+;3149           ABSVAL.142=32                           ;ABS VAL CHECK (SEE TABLE)              SIGN    ALU0.Q1 ONE                 
+;3150           ABSVAL.143=33                           ;ABS VAL CHECK (SEE TABLE)              SIGN    ALU0.Q1 PSLC                
+;3151           ABSVAL.150=34                           ;ABS VAL CHECK (SEE TABLE)              SIGN    ALU1.Q0 ZERO                
+;3152           ABSVAL.151=35                           ;ABS VAL CHECK (SEE TABLE)              SIGN    ALU1.Q0 ALKC                
+;3153           ABSVAL.152=36                           ;ABS VAL CHECK (SEE TABLE)              SIGN    ALU1.Q0 ONE                 
+;3154           ABSVAL.153=37                           ;ABS VAL CHECK (SEE TABLE)              SIGN    ALl1.Q0 PSLC                
+;3155           ABSVAL.160=38                           ;ABS VAL CHECK (SEE TABLE)              SIGN    WBUS30  ZERO                
+;3156           ABSVAL.161=39                           ;ABS VAL CHECK (SEE TABLE)              SIGN    WBUS30  ALKC                
+;3157           ABSVAL.162=3A                           ;ABS VAL CHECK (SEE TABLE)              SIGN    WBUS30  ONE                 
+;3158           ABSVAL.170=3C                           ;ABS VAL CHECK (SEE TABLE)              SIGN    PSLC    ZERO                
+;3159           ABSVAL.172=3E                           ;ABS VAL CHECK (SEE TABLE)              SIGN    PSLC    ONE                 
+;3160                                                                                                                               
+;3161           ASCIISIGN.050=14                        ;ASCII SIGN CHECK (SEE TABLE)           ZERO    ALU1.Q0 ZERO                
+;3162           ASCIISIGN.051=15                        ;ASCII SIGN CHECK (SEE TABLE)           ZERO    ALU1.Q0 ALKC                
+;3163           ASCIISIGN.052=16                        ;ASCII SIGN CHECK (SEE TABLE)           ZERO    ALU1.Q0 ONE                 
+;3164           ASCIISIGN.053=17                        ;ASCII SIGN CHECK (SEE TABLE)           ZERO    ALU1.Q0 PSLC                
+;3165           ASCIISIGN.070=1C                        ;ASCII SIGN CHECK (SEE TABLE)           ZERO    PSLC    ZERO                
+;3166           ASCIISIGN.071=1D                        ;ASCII SIGN CHECK (SEE TABLE)           ZERO    PSLC    ALKC                
+;3167           ASCIISIGN.072=1E                        ;ASCII SIGN CHECK (SEE TABLE)           ZERO    PSLC    ONE                 
+;3168           ASCIISIGN.073=1F                        ;ASCII SIGN CHECK (SEE TABLE)           ZERO    PSLC    PSLC                
+;3169                                                                                                                               
+;3170           DSIZE.020=8,    .VALIDITY=<V072>        ;DSIZE<1>       DSIZE<0>                ZERO    SHF     ZERO                
+;3171           DSIZE.021=9,    .VALIDITY=<V072>        ;DSIZE<1>       DSIZE<0>                ZERO    SHF     ALKC                
+;3172           DSIZF.022=0A,   .VALIDITY=<V072>        ;DSIZE<1>       DSIZE<0>                ZERO    SHF     ONE                 
+;3173           DSIZE.023=0B,   .VALIDITY=<V072>        ;DSIZE<1>       DSIZE<0>                ZERO    SHF     PSLC                
+;3174           DSIZE.030=0C,   .VALIDITY=<V072>        ;DSIZE<1>       DSIZE<0>                ZERO    ROT     ZERO                
+;3175           DSIZE.031=0D,   .VALIDITY=<V072>        ;DSIZE 1>       DSIZE<0>                ZERO    ROT     ALKC                
+;3176           DSIZE.032=0E,   .VALIDITY=<V072>        ;DSIZE<1>       DSIZE<0>                ZERO    ROT     ONE                 
+;3177           DSIZE.033=0F,   .VALIDITY=<V072>        ;DSIZE<1>       DSIZE<0>                ZERO    SHF     ONE                 
+;3178                                                                                                                               
+;3179           PL.EQ.0.SIGN.120=28                     ;PL<4:0>.EQ.0   PL<5>                   SIGN    SHF     ZERO                
+;3180           PL.EQ.0.SIGN.121=29                     ;PL<4:0>.EQ.0   PL<5>                   SIGN    SHF     AlKC                
+;3181           PL.EQ.0.SIGN.122=2A                     ;PL<4:0>.EQ.0   PL<5>                   SIGN    SHF     ONE                 
+;3182           PL.EQ.0.123=2B                          ;PL<4:0>.EQ.0   0                       SIGN    SHF     PSLC                
+;3183                                                                                                                               
+;3184           BCDSIGN.040=10                          ;S<3:0>.NE.0    S<3:0>.NE.(11,13)       ZERO    ALU0 Q1 ZERO                
+;3185           BCDSIGN.041=11                          ;S<3:0>.NE.0    S<3:0>.NE.(11,13)       ZERO    ALU0.Q1 ALKC                
+;3186           BCDSIGN.042=12                          ;S<3:0>.NE.0    S<3:0>.NE.(11,13)       ZERO    ALU0.Q1 ONE                 
+;3187           BCDSIGN.003=13                          ;S<3:0>.NE.0    S<3:0>.NE.(11,13)       ZERO    ALU0.Q1 PSLC                
+;3188           BCDSIGN.060=18                          ;S<3:0>.NE.0    S<3:0>.NE.(11,13)       ZERO    WBUS30  ZERO                
+;3189           BCDSIGN.061=19                          ;S<3:0>.NE.0    S<3:0>.NE.(11,13)       ZERO    WBUS30  ALKC                
+;3190           BCDSIGN.062=1A                          ;S<3:0>.NE.0    S<3:0>.NE.(11,13)       ZERO    WBUS30  ONF                 
+;3191           BCDSIGN.063=1B                          ;S<3:0>.NE.0    S<3:0>.NE.(11,13)       ZERO    WBUS30  PSLC                
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

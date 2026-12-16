@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-N0V-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   15
+;    REV750.MIC              REVISION 98                                                                                            
+                                                                                                                                    
+;111                                                                                                                                
+;112    ; 57    THIS IS AN INTERIM ECO                                                                                              
+;113    ;       CHAR    -       Optimize MATCHC fix                                                                                 
+;114    ;       EDIT    -       Fix EDITPC to get proper data in R5                                                                 
+;115    ;       IANDE   -       Use location 3EE instead of FEE to avoid ROM changes                                                
+;116    ;       FILLER  -       Add four words to filler from MATCHC optimization                                                   
+;117    ;                       SWAP loc FEE with 3EF ,                                                                             
+;118                                                                                                                                
+;119    ; 56    THIS IS AN INTERIM ECO                                                                                              
+;120    ;       MM      -       Change location 15FC so that the TB gets cleared. This is                                           
+;121    ;                       to avoid a conflict between an access violation and a xb-tb miss.                                   
+;122    ;       FLOAT   -       Use locations 232 and 233 for a fix in IANDE but leave them in float                                
+;123    ;                       Fix POLYD and POLYF instructions. Change two locations from word to long.                           
+;124    ;       INTLOG  -       Reassign addresses in EDIV routine, and restore micro-address in                                    
+;125    ;                       ADWC routine, which was previously swapped to fix EDIV problem.                                     
+;126    ;       CMODE   -       JSR:    Make JSR look for reserved operand fault (register mode)                                    
+;127    ;                               at beginning of instruction so PC doesn't get changed.                                      
+;128    ;                       TSTB:   Change size[word] to size[idep] when register mode pc                                       
+;129    ;       FILLER  -       Remove some microwords                                                                              
+;130                                                                                                                                
+;131    ; 55    THIS IS AN INTERIM ECO                                                                                              
+;132    ;       INTLOG  -       Assign permanent addresses to IL.EDIVC and IL.EDIVC1                                                
+;133    ;       PCALL   -       The "CALLS and CALLG" instructions have to read the                                                 
+;134    ;                       mask as a word instead of a longword.                                                               
+;135    ;       CHAR    -       Fix MATCHC bug fixed in 18                                                                          
+;136    ;       DECMAL  -       Whenever the src len > dest len and the source string is not                                        
+;137    ;                       egual to zero and the first byte after a possible zero                                              
+;138    ;                       byte is not an illegal ascii character then a                                                       
+;139    ;                       reserved operand fault will occur.                                                                  
+;140    ;       IANDE   -       When going to WCS using the "XFC" instruction the PC has to                                         
+;141    ;                       be backed up and all flags cleared.                                                                 
+;142    ;                       When going to Compatibility Mode check that the first                                               
+;143    ;                       PC in CMODE is not ODD.                                                                             
+;144    ;       CMODE   -       DIV:    Zero is an acceptable "expected-negative" result.                                           
+;145    ;                               Fix problem that called it overflow and left result unwritten.                              
+;146    ;                       MUL:    Fix bug mentioned in 17                                                                     
+;147    ;                       ASH:    Left shift should not overflow when result sign = original sign.                            
+;148    ;                               Sign extending Q before the test fixes the problem.                                         
+;149    ;       FILLER  -       Delete words for rev 55 changes.                                                                    
+;150                                                                                                                                
+;151                                                                                                                                
+;152    ; 54    THIS IS AN INTERIM ECO                                                                                              
+;153    ;       OSR -           Code around an undocumented hardware conflict that causes                                           
+;154    ;                       MDR_0 and IRDX in the same cycle not to work properly,                                              
+;155    ;                       causing QUAD and DOUBLE short literals not to work properly                                         
+;156    ;                       when they are the last byte on a page and there                                                     
+;157    ;                       is a TB MISS on the next page.                                                                      
+;158    ;       DECMAL -        Fix illegal # detection in CVTTP                                                                    
+;159    ;                       In CVTPS instruction the Z-bit was not cleared when source length = 1                               
+;160                                                                                                                                
+;161    ; 54    MISQUE -        Fix problem in QU.UNLOCK routine to restore registers properly when                                 
+;162    ;                       faulted out of an instruction using an auto-increment or auto-decrement                             
+;163    ;                       addressing mode.                                                                                    
+;164    ;       CMODE -         ASH: Vbit should be cleared if sign of result is                                                    
+;165    ;                       the same as sign of original operand.                                                               
+                                                                                                                                    
+                                                                                                                                    

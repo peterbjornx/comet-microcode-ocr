@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   78
+;     DEFIN.MIC              Machine Definition         : BUT                                                                       
+                                                                                                                                    
+;2740   .TOC "  Machine Definition              : BUT"                                                                              
+;2741                                                                                                                               
+;2742   BUT/=<47:42>,.DEFAULT=0                                                                                                     
+;2743                           ; NOTE 01 : ALU/A+B+CI.BCD, ALEG/DATA, BLEG/0.  A 1 IN CSA<0> Indicates Illegal BCD Char            
+;2744                                                                                                                               
+;2745                           ; NOTE 02 : VA<0>.AND.NOT.IR<3> FOR Native Mode, VA<0>.AND.NOT.IR<7> FOR Compatibility Mode         
+;2746                                                                                                                               
+;2747                           ; NOTE 03 : STEPC <- STEPC - 4 & Branch ON Original Value  CSA<2>  CSA<1>  CSA<0>                   
+;2748                           ;          ORIG VALUE = 0                                   0       0       0                       
+;2749                           ;          ORIG VALUE = 1                                   0       0       1                       
+;2750                           ;          ORIG VALUE = 2                                   0       1       0                       
+;2751                           ;          ORIG VALUE = 3                                   0       1       1                       
+;2752                           ;          ORIG VALUE >OR= 4, AND NO INT OR TIM OV          1       0       0                       
+;2753                           ;          ORIG VALUE >OR= 4, AND INT OR TIM OV             1       0       1                       
+;2754                                                                                                                               
+;2755                           ; NOTE 04 : CSA<1> = (.NOT.MM.NOINT).AND.(INT.OR.TIMSERV)                                           
+;2756                                                                                                                               
+;2757                           ; NOTE 05 : For Description of BUT/SPASTA Operation See Tables and Charts                           
+;2758                                                                                                                               
+;2759                           ; NOTE 06 : For Description of BUT/SRKSTA 0peration See ROT & ROTSRK Micro field Definitions        
+;2760                                                                                                                               
+;2761                           ; NOTE 07 : For Description of BUT/CCBR Operation See Tables and Charts                             
+;2762                                                                                                                               
+;2763                           ; NOTE 08 : In Compatibility Mode BUT is on CIR(See MSQ Spec Page 32)                               
+;2764                                                                                                                               
+;2765                           ; NOTE 09 : For Description of BUT/UVCTR Operation See Tables and Charts                            
+;2766                                                                                                                               
+;2767                           ; NOTE 10 :  START<1>  START<0>  Function                                                           
+;2768                           ;              0         0       Restart/Boot                                                       
+;2769                           ;              0         1       Restart/Halt                                                       
+;2770                           ;              1         0       Boot                                                               
+;2771                           ;              1         1       Halt                                .                              
+;2772                                                                                                                               
+;2773                           ; NOTE 11 :  BOOT<1>   BOOT<0>   Function                                                           
+;2774                           ;              0         0          D                                                               
+;2775                           ;              0         1          C                                                               
+;2776                           ;              1         0          B                                                               
+;2777                           ;              1         1          A                                                               
+;2778                                                                                                                               
+;2779           NOP=0           ;NO BRANCH                                                                                          
+;2780           IRD1=4          ;EVALUATE OPCODE AND 1ST OPERAND OF NEXT INSTRUCTION                                                
+;2781           IRD1TST=5       ;SAME AS IRD1 EXCEPT NEXT ADDRESS IS FROM 'NEXT'                                                    
+;2782           IRDX=1          ;RE1URN FRCM OPERAND EVALUATION                                                                     
+;2783           RETURN=2        ;POP U-STK AND RET TO 'STK + NEXT'(MOD64)                                                           
+;2784           RET.DINH=3      ;POP U-STK AND RET TO 'STK + NEXT'(MOD64),DEST INH                                                  
+;2785           LOD.INC.BRA=6   ;LOAD OSR, INC IRDCNT, BRANCH ON ADD MODE                                                           
+;2786           LOD.BRA=7       ;LOAD OSR,           , BRANCH ON ADD MODE                                                           
+;2787           BRA.ON.ADD=18   ;        ,           , BRANCH ON ADD MODE                                                           
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

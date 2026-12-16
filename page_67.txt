@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   67
+;    REGION.MIC              REGION.MIC                                                                                             
+                                                                                                                                    
+                                              ;2313     .TOC "REGION.MIC"                                                           
+                                              ;2314     .TOC "REVISION 11.0"                                                        
+                                              ;2315     ;     C. E. MCDOWELL                                                        
+                                              ;2316                                                                                 
+;2317   .NOBIN                                                                                                                      
+;2318   .HEXADECIMAL                                                                                                                
+;2319   .TOC "  Revision History"                                                                                                   
+;2320                                                                                                                               
+;2321   ; 11    Move CMODE boundary for rev 061.                                                                                    
+;2322   ; 10    Add regions for G and H floating.                                                                                   
+;2323   ;       Adjust IANDE region.                                                                                                
+;2324   ; 09    Initial release.                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

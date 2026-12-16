@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   13
+;    REV750.MIC              REV750.MIC                                                                                             
+                                                                                                                                    
+                                              ;1        .TOC    "REV750.MIC"                                                        
+                                              ;2        .TOC    "REVISION 98"                                                       
+                                              ;3        ;       Jeff Peng, J.Heom, Gerard Koeckhoven, Brian Allison, C. E. MCDOWELL 
+                                              ;4                                                                                    
+                                              ;5        .SET/MICROREV=98.                                                           
+;6      .NOBIN                                                                                                                      
+;7                                                                                                                                  
+;8      ;       This revision history indicates which modules have changed, and a SUMMARY of those changes.                         
+;9      ;       Individual revision histories should be consulted for descriptions of the                                           
+;10     ;       changes.  The location of each revision history is available from the table                                         
+;11     ;       of contents.                                                                                                        
+;12     ;                                                                                                                           
+;13     ; REV   EXPLAINATION                                                                                                        
+;14     ;                                                                                                                           
+;15     ; 98    MM      -       Set flags in MM.GET.WRITE.PTE and MM.GET.PTE for TB parity error recovery                           
+;16     ;       IANDF   -       Modify Machine Check routine (uTRAP address 28:) to recovery TB parity error                        
+;17     ;                                                                                                                           
+;18     ; 97    DEFIN   -       Modify VALIDITY check v024 to verify BUS vs MSRC conflict                                           
+;19     ;       INSQTI  -       Fix BUS/PROBE.WR and MSRC/TEMP4 hardware conflict.                                                  
+;20     ;                                                                                                                           
+;21     ; 96    DEFIN   -       Increase the width of micro-word to 81 bits. Add a PATCH field in bit #80.                          
+;22     ;                       Move VSIZE field into bit #84.                                                                      
+;23     ;       PCALL   -       Fix CALLS  and CALLG with write-protected stack area.                                               
+;24     ;       OSR     -       Fix instructions PUSHAQ and MOVAQ which increase PC incorrectly.                                    
+;25     ;       MPRCHM  -       Jump to PCS to set microrev in SID register.                                                        
+;26     ;       MISQUE  -       Fix instruction INSQHI with reserved operand.                                                       
+;27     ;       DECMAL  -       Location 1312 and 1313 remain unused.                                                               
+;28                                                                                                                                 
+;29     ; 95    Replace CCS bread board with PCS.                                                                                   
+;30                                                                                                                                 
+;31     ; 94    Revision numbers 63 thru 93 were not used to allow the changing as                                                  
+;32     ;       few roms as possible when changing the rev # for the next change.                                                   
+;33     ;                                                                                                                           
+;34     ;       MM      -       Save flags and then set MM.NOINT when modifying                                                     
+;35     ;                       an unaligned operand that is crossing a page boundary.                                              
+;36     ;                       Flags are then restored.                                                                            
+;37     ;       MISQUE  -       Save MMTEMP3 (which has the faulting address which aborted the                                      
+;38     ;                       instruction) in temp6. This prevents MM from destroying the                                         
+;39     ;                       information if a tb-miss occurs when unlocking                                                      
+;40     ;                       the header. MMTEMP3 is then restored.                                                               
+;41     ;               -       Additional check provided for the case of a software interlock set and checking of                  
+;42     ;                       bits 1 and 2. if not zero, then reserved operand.                                                   
+;43     ;       DECMAL  -       Set mm.noint prior to and clearing it afterwards when writing                                       
+;44     ;                       data that crosses a page boundary in the general purpose                                            
+;45     ;                       write routine for the decimal instructions.                                                         
+;46     ;               -       some routines were merged to gain some ucode locations in row 5 of ccs                              
+;47     ;       FLOAT   -       use the correct temp (temp3) instead of temp1 in FP IRD1                                            
+;48     ;                       specifically for FPA                                                                                
+;49     ;       FILLER  -       remove loc FF7 and FFA for MM fix                                                                   
+;50     ;                                                                                                                           
+;51     ; 62                                                                                                                        
+;52     ;       CHARTS -        Change some documentation and add a few charts                                                      
+;53     ;       INIT   -        Fix the 2 changes made in Rev 24                                                                    
+;54     ;                       REassign locations to get return -19 working                                                        
+;55     ;                       Change BO.INIT_UBA_MAPS to be a subroutine that is called on                                        
+                                                                                                                                    
+                                                                                                                                    

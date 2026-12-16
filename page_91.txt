@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page   91
+;     DEFIN.MIC              Machine Definition         : WCTRL                                                                     
+                                                                                                                                    
+;3293   .TOC "  Machine Definition              : WCTRL"                                                                            
+;3294                                                                                                                               
+;3295   WCTRL/=<30:25>,.DEFAULT=2                       ;WBUS CONTROL                                                               
+;3296                                                                                                                               
+;3297                                                           ;MISC                                                               
+;3298           NOP=2                                                   ;NO OPERATION                                               
+;3299           ACLOSYNC=1D,            .VALIDITY=<V080>                ;WBUS<16> <- ACLO SYNC                                      
+;3300           FPA.ENABLE_WB5=15                                       ;FPA ENABLE <- WBUS<5>                                      
+;3301           REVLEVEL=11,            .VALIDITY=<V080>                ;WBUS<23:16> <- REVISION LEVEL                              
+;3302                                                                                                                               
+;3303                                                           ;INTERRUPT AND EXCEPTIONS                                           
+;3304           FPTCR=03,               .VALIDITY=<V080>                ;WBUS<2:0> <- FLOATING POINT TRAP CODE REGISTER             
+;3305           ASTLVL=3A,              .VALIDITY=<V00.30.80>           ;WBUS<26:24> <- ASTLVL                                      
+;3306           ASTLVL_WB=38,           .VALIDITY=<V00.30>              ;ASTLVL <- WBUS<26:24>                                      
+;3307           SOFTIPR_WB=3C,          .VALIDITY=<V00.30>              ;SOFTWARE IPR REGISTER <- WBUS<20:16>                       
+;3308           PREV_CUR.ISCUR_WB=35,   .VALIDITY=<V01.30>              ;PSL<PREV> <- PSL<CUR> . PSL<IS,CUR> <- WB<26:24>           
+;3309           PREV_WB=31,             .VALIDITY=<V00.30>              ;PSL<PREV> <- WBUS<23:22>                                   
+;3310           IPL_WB=3D,              .VALIDITY=<V00.30>              ;PSL<IPL> <- WBUS<20:16>                                    
+;3311           IPR=3F,                 .VALIDITY=<V00.30.80>           ;WBUS<20:16> <- IPL OF_HIGHEST IPR                          
+;3312           UVCTR_CM.IS=10                                          ;UVCTR<3:0> <- UNP'IS'CM<1:0>                               
+;3313           REICHK=37,              .VALIDITY=<V05.30>              ;REI CHECK                                                  
+;3314           GRANT=33,               .VALIDITY=<V06.36.40>           ;ISSUE UNIBUS GRANT                                         
+;3315                                                                                                                               
+;3316                                                           ;MICRO SEQUENCER FUNCTIONS                                          
+;3317           STEPC_WB=8                                              ;STEP COUNTER <- WBUS<4:0>                                  
+;3318           CM.TP FPD.F5.STEPC=0C,  .VALIDITY=<V080>                ;WBUS<31:30,27,5:0> <- PSL<CM,TP,FPD>, FLAG5, STEP COUNTER  
+;3319           FLAGS_WB=18                                             ;STATUS FLAGS <- WBUS<5:0>                                  
+;3320           CM.TP.FPD.FLAGS=1C,     .VALIDITY=<V080>                ;WBUS<31:30,27,5:0> <- PSL<CM.TP.FPD>, STATUS FLAGS         
+;3321                                                                                                                               
+;3322                                                           ;TIMER CONTROL & TOD CLOCK                                          
+;3323           TCSR_WB=0B                                              ;TIMER CONTROL AND STATUS REG. <- WBUS<31,24:16>            
+;3324           INIR=0E,                .VALIDITY=<V080>                ;WBUS<15:0> <- INTERNAL NEXT INTERVAL_REG.                  
+;3325           TCSR.IICR=0F,           .VALIDITY=<V080>                ;WBUS<31,24:16> <- TCSR . WBUS<15:0> <- IICR                
+;3326           INIR_WB=0A                                              ;INTERNAL NEXT INTERVAL REG <- WBUS<15:0>                   
+;3327           TODCLK_WB=0D                                            ;TOD CLOCK <- WBUS<31:O>                                    
+;3328           TODCLK=9,               .VALIDITY=<V080>                ;WBUS<31:0> <- TOD CLOCK                                    
+;3329                                                                                                                               
+;3330                                                           ;CONSOLE & TU58 INTERFACE CONTROL                                   
+;3331           LOADCRAR=12                                             ;CRAR <- WBUS<23:22>                    (SEF TABLE 2)       
+;3332           CONWRITE=16                                             ;WRITE CONSOLE REGISTER PER CRAR        (SEE TABLE 2)       
+;3333           CONREAD=1E,             .VALIDITY=<V080>                ;READ  CONSOLE REGISTER PER CRAR        (SEE TABLE 2)       
+;3334           READCRAR=1A,            .VALIDITY=<V080>                ;WBUS<31:30> <- CRAR                    (SEE TABlE 2)       
+;3335           LOADTRAR=13                                             ;TRAR <- WBUS<23:22>                    (SEE TABLE 3)       
+;3336           TU58WRITE=17                                            ;WRITE TU58 REGISTER PER TRAR           (SEE TABLE 3)       
+;3337           TU58READ=1F,            .VALIDITY=<V080>                ;READ  TU58 REGISTER PER TRAR           (SEE TABLE 3)       
+;3338           READTRAR=1B,            .VALIDITY=<V080>                ;WBUS<31:30> <- TRAR                    (SEE TABLE 3)       
+;3339                                                                                                                               
+;3340                                                           ;ADDRESS CONTROL                                                    
+;3341           PC_WB=24,               .VALIDITY=<V00.30.41>           ;PC <- WBUS                                                 
+;3342           PC_PC+WB=2C,            .VALIDITY=<V00.30.41>           ;PC <- PC + WBUS                                            
+;3343           VA_WB=25,               .VALIDITY=<V00.30>              ;VA <- WBUS                                                 
+;3344           VA_VA+4=22,             .VALIDITY=<V00.30>              ;VA <- VA + 4                                               
+;3345           VA_PC+I+W.PC_PC+I=20,   .VALIDITY=<V01.31.40.70>        ;VA <- PC+ISIZE+WBUS . PC <- PC+ISIZE                       
+;3346                                                                   ;(NO BUS CYCLE OR BUT XB DURING THIS CYCLE                  
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160                    Page  135
+;      INIT.MIC              Power Up                   : Power Up                                                                  
+                                                                                                                                    
+                                         ;5360  =0000                                                                               
+                                         ;5361  =0010   ;0010---------------------------; CLEAR BOOT CONTROL FLAGS                  
+U 0802, 0884,05B7,0035,4047,0080,6       ;5362          R[R5]_0,NEXT/BO.BOOT            ; DO A COLD START                           
+                                         ;5363                                                                                      
+                                         ;5364          ;0011---------------------------;                                           
+                                         ;5365          M[FPDOFFSET]_ZLIT0[11],         ; SET HALT CODE                             
+U 0803, 0586,CC37,0030,8847,0000,1       ;5366          NEXT/CN.CONS0LE                 ; AND GO TO CONSOLE                         
+                                         ;5367                                                                                      
+                                         ;5368  BO.ACTION_SWITCH:                                                                   
+                                         ;5369          ;0100---------------------------; RESTART/BOOT                              
+                                         ;5370          R[R12]_M[FPDOFFSET],            ; LOAD HALT CODE INTO AP                    
+U 0804, 0084,C592,4037,0047,0487,4       ;5371          PUSH,NEXT/BO.FIND_RPB_SUB       ; GO GET RPB                                
+                                         ;5372                                                                                      
+                                         ;5373  BO.RESTART_HALT:                                                                    
+                                         ;5374          ;0101---------------------------; RESTART/HALT                              
+                                         ;5375          R[R12]_M[FPDOFFSET],            ; LOAD HALT CODE INTO AP                    
+U 0805, 0084,C592,4037,0047,0487,4       ;5376          PUSH,NEXT/BO.FIND_RPB_SUB       ; GO GET RPB                                
+                                         ;5377                                                                                      
+                                         ;5378  BO.BOOT:                                                                            
+                                         ;5379          ;0110---------------------------; BOOT                                      
+                                         ;5380          WB_RNUM,                        ; TEST FLAG FOR /X COMMAND                  
+U O806, 0881,C036,42B0,0047,0080,C       ;5381          WB<O>?,NEXT/BO.BOOT1            ; (RUNM BIT 0) 0=NO 1=YES                   
+                                         ;5382                                                                                      
+                                         ;5383          ;0111---------------------------; HALT                                      
+                                         ;5384          M[FPDOFFSET]_ZLIT0[16],         ; SET HALT CODE                             
+U 0807, 0D86,CC37,0030,B047,0000,1       ;5385          NEXT/CN.CONSOLE                 ; AND LET THE USER DECIDE WHAT TO DO        
+                                         ;5386                                                                                      
+                                         ;5387          ;1000---------------------------;                                           
+                                         ;5388          WB_M MDR],                      ; CHECK WARM START BIT                      
+U 0808, 0881,2592,42B0,0047,0082,2       ;5389          WB<0>?,NEXT/BO.R-B_WARM_CHECK   ;                                           
+                                         ;5390                                                                                      
+                                         ;5391          ;1001---------------------------;                                           
+                                         ;5392          WB_M MDR],                      ; CHECK WARM START BIT                      
+U 0809, 0881,2592,42B0,0047,0080,A       ;5393          WB<0>?,NEXT/BO.R-H_WARM_CHECK   ;                                           
+                                         ;5394  =                                                                                   
+                                         ;5395  =0                                                                                  
+                                         ;5396  BO.R-H_WARM_CHECK:                                                                  
+                                         ;5397          ;0------------------------------;                                           
+                                         ;5398          M[TEMP5]_D+ZLIT8[2],            ; GET STARTING SP                           
+U 080A, 0186,5DB1,0030,1047,00BB,D       ;5399          NEXT/BO.RESTART                 ;                                           
+                                         ;5400                                                                                      
+                                         ;5401          ;1------------------------------;                                           
+                                         ;5402          M[FPDOFFSET]_ZLIT0[12],         ; SET HALT CODE                             
+U 080B, 0586,CC37,0030,9047,0000,1       ;5403          NEXT/CN.CONSOLE                 ; AND GO TO CONSOLE                         
+                                         ;5404                                                                                      
+                                         ;5405  =0                                                                                  
+                                         ;5406  BO.R-B_WARM_CHECK:                                                                  
+                                         ;5407          ;0------------------------------;                                           
+                                         ;5408          M[TEMP5]_D+ZLIT8[2],            ; GET STARTING SP                           
+U 0822, 0186,5DB1,0030,1047,00BB,D       ;5409          NEXT/BO.RESTART                 ;                                           
+                                         ;5410                                                                                      
+                                         ;5411  BO.BOOT.CLR.FLAGS:                                                                  
+                                         ;5412          ;1------------------------------; CLEAR BOOT CONTR0L FLAGS                  
+U 0823, 0884,05B7,0035,4047,0080,6       ;5413          R[R5]_0,NEXT/BO.BOOT            ; DO A COLD START                           
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

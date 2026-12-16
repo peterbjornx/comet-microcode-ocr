@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   14
+;    REV750.MIC              REVISION 98                                                                                            
+                                                                                                                                    
+;56     ;                       both cold and warm boots                                                                            
+;57     ;       CONSOL -        Fix B/number to work without specifying the device.                                                 
+;58     ;       INTLOG -        Remove free location                                                                                
+;59     ;       FLOAT  -        Fix a POLYD problem that causes the VA to be incorrect, when the arg =0,                            
+;60     ;                       and the degree not equal to zero and doing a read with FPD set.                                     
+;61     ;                       Recover locations 232 and 233 for use in IANDE.MIC                                                  
+;62     ;                       Assign permanent addresses to free locations (where possible)                                       
+;63     ;       VIELD  -        Force some address.                                                                                 
+;64     ;       CONTRL -        Force some addresses                                                                                
+;65     ;       CHAR   -        Swap a couple un-constrained words with INIT.MIC to make a return -19                               
+;66     ;                       work correctly.                                                                                     
+;67     ;       DECMAL -        Set_MM.NOINT during the write of CVTPL to avoid problem with                                        
+;68     ;                       the Write Crossing Page Boundry routine.                                                            
+;69     ;       PRLDSV -        Fix PROBE instructions to flush the XB after restoring the PSL to                                   
+;70     ;                       avoid erroneous ACVs due to prefetch while PSL had modified current                                 
+;71     ;                       mode bits to execute the probe.  Also fix to report no access it                                    
+;72     ;                       probe across a page boundary with first page access ok but not valid,                               
+;73     ;                       and second page no access.                                                                          
+;74     ;       IANDE  -        Read modify ACVs go thru read ACV micro trap, and must be                                           
+;75     ;                       detected, so just taking a read tbmiss is no good.                                                  
+;76     ;                       Disable interrupts during logging of machine check.                                                 
+;77     ;       MM     -        Clear TB to avoid possible conflict between access violation and XB - TB-miss,                      
+;78     ;       CMODE  -        Cause ODD Address traps when the SP is odd in JSR, RTS, MFPx, MTPx and RTI/RTT                      
+;79     ;       UVERFY -        Clean up DSIZE test.                                                                                
+;80     ;       FILLER -        Remove words for CMT061.                                                                            
+;81                                                                                                                                 
+;82     ; 61    DO EVERYTHING                                                                                                       
+;83     ; 60    THIS IS AN INTERIM ECO                                                                                              
+;84     ;       CMODE   -       Fix ODD address check of operands with RTS,JSR, JMP                                                 
+;85     ;       INTLOG  -       Recover FREE.00C and FREE.00D, now used in IANDE.                                                   
+;86     ;       IANDE   -       More on unaligned read bug.  Was causing KSNV because stack flag was left set if tb miss            
+;87     ;                       routine tried to service an interrupt.                                                              
+;88                                                                                                                                 
+;89     ; 59    THIS IS AN INTERIM ECO                                                                                              
+;90     ;       CHARTS  -       Documentation change                                                                                
+;91     ;       MM      -       Fix such that the VA will not be off by 4 when reading across                                       
+;92     ;                       a page boundry and FPD set and you restart the instruction.                                         
+;93     ;       IANDE   -       Reassign FEE  with 3EF                                                                              
+;94     ;                       Fix unaligned read across a page boundary to not clobber VA if a fault is taken with FPD=1          
+;95     ;                       on the second half of the read.                                                                     
+;96     ;       CHAR    -       Fix SKPC to read longword aligned                                                                   
+;97     ;                       Change word to long when comparing scr len with dest len                                            
+;98     ;       DECMAL  -       ASHP:    Change byte to word                                                                        
+;99     ;       CMODE   -       Remove free locations 147c and 147d                                                                 
+;100    ;       UVERFY  -       Remove free locations 173A and 1738                                                                 
+;101    ;       FILLER  -       Put 3EF in filler and remove FEE                                                                    
+;102    ;                       Remove words for CMT059                                                                             
+;103                                                                                                                                
+;104    ; 58    THIS IS AN INTERIM ECO                                                                                              
+;105    ;       CHAR    -       Fix problem with RO in MATCHC                                                                       
+;106    ;       MM      -       Fix such that the VA will not be off by 8 when writing crossing                                     
+;107    ;                       a page boundery and FPD set and you restart the instruction                                         
+;108    ;       IANDE   -       Fix when FPD set & access violation & no TB miss i.e. the PTE is in the TB but access is not        
+;109    ;                       allowed the MDR will not be clobbered.                                                              
+;110    ;       FILLER  -       Remove two words for fix in char and mm                                                             
+                                                                                                                                    
+                                                                                                                                    

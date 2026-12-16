@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   72
+;    REGION.MIC              Control Store Region Expressions                                                                       
+                                                                                                                                    
+;2507   ;G and H floating (rom part)                                                                                                
+;2508           .SET/GHFLT.R1L=0776                                                                                                 
+;2509           .SET/GHFLT.R1H=07EF                                                                                                 
+;2510           .SET/GHFLT.R2L=0776                                                                                                 
+;2511           .SET/GHFLT.R2H=07EF                                                                                                 
+;2512           .SET/GHFLT.R3L=0776                                                                                                 
+;2513           .SET/GHFLT.R3H=07EF                                                                                                 
+;2514                                                                                                                               
+;2515   ;G and H floating (WCS part)                                                                                                
+;2516           .SET/WCS.R1L=2000                                                                                                   
+;2517           .SET/WCS.R1H=23FF                                                                                                   
+;2518           .SET/WCS.R2L=2000                                                                                                   
+;2519           .SET/WCS.R2H=23FF                                                                                                   
+;2520           .SET/WCS.R3L=2000                                                                                                   
+;2521           .SET/WCS.R3H=23FF                                                                                                   
+;2522                                                                                                                               
+                                              ;2523     .BIN                                                                        
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
