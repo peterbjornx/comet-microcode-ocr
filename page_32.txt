@@ -16,7 +16,7 @@
 ;756    ;                         (SP)+24   BER                 0000000X                                                            
 ;757    ;                         (SP)+28   MCESR               0000000X                                                            
 ;758    ;                         (SP)+2C   PC                  XXXXXXXX                                                            
-;759    ;                         (SP)+3O   PSL                 XXXXXXXX                                                            
+;759    ;                         (SP)+30   PSL                 XXXXXXXX                                                            
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

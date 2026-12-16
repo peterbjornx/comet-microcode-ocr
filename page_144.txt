@@ -40,7 +40,7 @@
                                          ;5868  ;                                                                                   
                                          ;5869  ;       A PROCESS INIT BUS FUNCTION IS DONE.                                        
                                          ;5870  ;       EVERYTHING ELSE MENTIONED IN THE SRM SECTION 9.7                            
-                                         ;5871  ;       IS EITHER INITIALIZED BY THE  ARDWARE OR UNPREDICTABLE.                     
+                                         ;5871  ;       IS EITHER INITIALIZED BY THE HARDWARE OR UNPREDICTABLE.                     
                                          ;5872  ;****************************************************************************       
                                                                                                                                     
                                                                                                                                     

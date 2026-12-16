@@ -1,52 +1,52 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   46
+;    CHARTS.MIC              Micro Level Charts         : Fixed Control Store Address                                               
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+;1367   .TOC "  Micro Level Charts              : Fixed Control Store Address"                                                      
+;1368                                                                                                                               
+;1369                                                                                                                               
+;1370   ;    +------+------------------------------------+-----------------------------+                                            
+;1371   ;    | Add  | Function of Vector                 | Method of Initiation        |                                            
+;1372   ;    +------+------------------------------------+-----------------------------+                                            
+;1373   ;    | 0000 | Power Up                           |                             |                                            
+;1374   ;    | 0011 | Arithmetic Trap                    | DO Service                  |                                            
+;1375   ;    | 0012 | FPA Integer Overflow Trap          | DO Service                  |                                            
+;1376   ;    | 0014 | Timer Service                      | DO Service                  |                                            
+;1377   ;    | 0015 | T-Bit trap                         | DO Service                  |                                            
+;1378   ;    | 0016 | Console ^P Trap                    | DO Service                  |                                            
+;1379   ;    |      |                                    |                             |                                            
+;1380   ;    | 0020 | Control Store Parity Frror         | Micro Trap                  |                                            
+;1381   ;    | 0021 | Read Unaligned Data                | Micro Trap                  |                                            
+;1382   ;    | 0022 | MSRC XB Miss                       | Micro Trap                  |                                            
+;1383   ;    | 0023 | MSRC XB ACV                        | Micro Trap                  |                                            
+;1384   ;    | 0024 | Write Unlock Unaligned Data        | Micro Trap                  |                                            
+;1385   ;    | 0025 | Write Unaligned Data               | Micro Trap                  |                                            
+;1386   ;    | 0026 | Write Unlock Crossing Page Boundry | Micro Trap                  |                                            
+;1387   ;    | 0027 | Write Crossing Page Boundry        | Micro Trap                  |                                            
+;1388   ;    | 0028 | Machine Check Exceptions(See Note) | Micro Trap                  |                                            
+;1389   ;    | 0029 | But XB Miss                        | Micro Trap                  |                                            
+;1390   ;    | 002A | Read TB Miss                       | Micro Trap                  |                                            
+;1391   ;    | 002B | Write 1B Miss                      | Micro Trap                  |                                            
+;1392   ;    | 002C | FPA Reserved Operand               | Micro Trap                  |                                            
+;1393   ;    | 002D | But XB ACV                         | Micro Trap                  |                                            
+;1394   ;    | 002E | Read ACV                           | Micro Trap                  |                                            
+;1395   ;    | 002F | Write ACV                          | Micro Trap                  |                                            
+;1396   ;    |      |                                    |                             |                                            
+;1397   ;    | 0038 | Soft Interrupt                     | DO Service  Execution Flows |                                            
+;1398   ;    | 0039 | Console Interrupt                  | DO Service, Execution Flows |                                            
+;1399   ;    | 003A | Unibus  Interrupt                  | DO Service, Execution Flows |                                            
+;1400   ;    | 003B | Interval Timer Interrupt           | DO Service, Execution Flows |                                            
+;1401   ;    | 003C | Corrected Memory Interrupt         | DO Service, Execution Flows |                                            
+;1402   ;    | 003E | Write Bus Error Interrupt          | DO Service, Execution Flows |                                            
+;1403   ;    | 003F | Power Fail                         | DO Service, Execution Flows |                                            
+;1404   ;    +------+------------------------------------+-----------------------------+                                            
+;1405   ;                                                                                                                           
+;1406   ;     NOTE :  MSRC XB TB Frror                                                                                              
+;1407   ;             MSRC XB Bus Error                                                                                             
+;1408   ;             Bus Error                                                                                                     
+;1409   ;             Unaligned UNIBUS Data                                                                                         
+;1410   ;             IB Error                                                                                                      
+;1411   ;             But XB TB Error                                                                                               
+;1412   ;             But XB Bus Frror                                                                                              
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

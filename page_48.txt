@@ -1,4 +1,4 @@
-;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CL0KX Rev 13.00, Clock rate = 160ns                  Page   48
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   48
 ;    CHARTS.MIC              Micro Level Charts         : Description of FPD                                                        
                                                                                                                                     
 ;1464   .TOC "  Micro Level Charts              : Description of FPD "                                                              
@@ -12,7 +12,7 @@
 ;1472   ;       4) interrupt.                                                                                                       
 ;1473   ;                                                                                                                           
 ;1474   ;  In the first case the memory management flows will branch to the                                                         
-;1475   ;  pack routine at IE.FPD.PACK + FPD0FFSET, and initiate the fault.                                                         
+;1475   ;  pack routine at IE.FPD.PACK + FPDOFFSET, and initiate the fault.                                                         
 ;1476   ;                                                                                                                           
 ;1477   ;  In the second case the micro code will branch to IE.OPER.FAULT which                                                     
 ;1478   :  will branch to the pack routine and initiate the fault.                                                                  
@@ -20,7 +20,7 @@
 ;1480   ;  In the third case the micro code will branch to IE.FLxxx.FAULT which                                                     
 ;1481   ;  will branch to the pack routine and initiate the fault.                                                                  
 ;1482   ;                                                                                                                           
-;1483   ;  In the fourth case when the  icro code decides to allow an interrupt it will                                             
+;1483   ;  In the fourth case when the micro code decides to allow an interrupt it will                                             
 ;1484   ;  branch to IE.SERV.IP.TS which will branch to the pack routine and initiate                                               
 ;1485   ;  the interrupt (interrupts may be taken by the memory management flows                                                    
 ;1486   ;  if a TB miss occurs and the flag MM.NOINT is clear).                                                                     
@@ -38,13 +38,13 @@
 ;1498   ;          by IANDF before going to the pack routine and must not be modified                                               
 ;1499   ;          by the pack routine.                                                                                             
 ;1500   ;                                                                                                                           
-;1501   ;       4) Micro temp FPDOFFSET<16:8> is modified by IAN E before going to the                                              
+;1501   ;       4) Micro temp FPDOFFSET<16:8> is modified by IANDE before going to the                                              
 ;1502   ;          pack routine and must not be modified by the pack routine                                                        
 ;1503   ;          (FPDOFFSET<7:O> will be preserved).                                                                              
 ;1504   ;                                                                                                                           
 ;1505   ;       5) In some cases the pack routine may need to return to the instruction                                             
 ;1506   ;          flows before branching to IE.PACK.DONE, if so the address at the                                                 
-;1507   ;          top of the  icro stack will have one of two possible values:                                                     
+;1507   ;          top of the micro stack will have one of two possible values:                                                     
 ;1508   ;               a) IF the oack routine was branched to because of a memory                                                  
 ;1509   ;                     management fault or because of an interrupt taken from a                                              
 ;1510   ;                     tbmiss routine (MM.NOINT clear)                                                                       

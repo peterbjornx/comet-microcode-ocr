@@ -33,7 +33,7 @@
 ;3169                                                                                                                               
 ;3170           DSIZE.020=8,    .VALIDITY=<V072>        ;DSIZE<1>       DSIZE<0>                ZERO    SHF     ZERO                
 ;3171           DSIZE.021=9,    .VALIDITY=<V072>        ;DSIZE<1>       DSIZE<0>                ZERO    SHF     ALKC                
-;3172           DSIZF.022=0A,   .VALIDITY=<V072>        ;DSIZE<1>       DSIZE<0>                ZERO    SHF     ONE                 
+;3172           DSIZE.022=0A,   .VALIDITY=<V072>        ;DSIZE<1>       DSIZE<0>                ZERO    SHF     ONE                 
 ;3173           DSIZE.023=0B,   .VALIDITY=<V072>        ;DSIZE<1>       DSIZE<0>                ZERO    SHF     PSLC                
 ;3174           DSIZE.030=0C,   .VALIDITY=<V072>        ;DSIZE<1>       DSIZE<0>                ZERO    ROT     ZERO                
 ;3175           DSIZE.031=0D,   .VALIDITY=<V072>        ;DSIZE 1>       DSIZE<0>                ZERO    ROT     ALKC                

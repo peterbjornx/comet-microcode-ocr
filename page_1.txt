@@ -42,7 +42,7 @@
 ; 1724          Micro Level Charts              :       Native Mode Addressing Branch                                               
 ; 1764          Micro Level Charts              :       Compatibility Mode Addressing Branch                                        
 ; 1807          Micro Level Charts              : WBUS Drive Chart                                                                  
-; 1854          Micro Level Charts              : WCTRL/CCPSL vs BUS Micro Order Conflict Chart                                     
+; 1854          Micro Level Charts              : WCTRL/CCPSL vs BUS Micro Order Conflict :part                                     
 ; 1899          Micro Level Charts              ; BUS vs MSRC Micro Order Conflict Chart                                            
 ; 1945          Micro Level Charts              ; WCTRL/CCPSL vs MSRC Micro Order Conflict Chart                                    
 ; 1988          Micro Level Charts              ; BUT/CCBR Chart                                                                    

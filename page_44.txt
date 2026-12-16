@@ -1,60 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   44
+;    CHARTS.MIC              Macro Level Charts         : Micro Verify Error Codes                                                  
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+;1257   .TOC "  Macro Level Charts              : Micro Verify Error Codes"                                                         
+;1258   ; +-----+-----+-------------------------------+-----+-----+-----------------------------------------------------------+     
+;1259   ; |  C  |  P  |                               |  C  |  P  |                                                           |     
+;1260   ; |  O  |  C  |                               |  O  |  C  |                                                           |     
+;1261   ; |  D  |  +  |  TEST NAME/ERROR MESSAGE      |  D  |  +  |  TEST NAME/ERROR MESSAGE                                  |     
+;1262   ; |  E  |  2  |                               |  F  |  2  |                                                           |     
+;1263   ; +-----+-----+---------------------------- --+-----+-----+-----------------------------------------------------------+     
+;1264   ; | '@' |     | RBUS, WBUS TEST               | 'O' |     | XB/IR/OSR BIT TEST                                        |     
+;1265   ; |     | 000 | BAD BIT IN DREG OR SUPROT     |     | 0F1 | ERROR IN XB<31:O>                                         |     
+;1266   ; |     | 001 | BAD BIT IN RBUS 0R WBUS       |     | 0F2 | ERROR IN XB<63:32>                                        |     
+;1267   ; |     |     |                               ;     | 0F4 | ERROR IN IR                                               |     
+;1268   ; ; 'C' |     | MBUS TEST                     |     | 0F7 | ERROR IN OSR                                              |     
+;1269   ; |     | 031 | BAD BIT INLQREG               |     |     |                                                           |     
+;1270   ; |     | 032 | BAD BIT IN MBUS               | 'Q' |     | SOURCE XB PC INCREMENT TEST                               |     
+;1271   ; |     |     |                               |     | 111 | ERROR SOURCING ONE BYTE FROM XB                           |     
+;1272   ; | 'E' |     | SCRATCH PAD BIT TEST          |     | 112 | ERROR SOURCING 2 BYTES FROM XB OR INCREMENTING PC BY 1    |     
+;1273   ; |     | 051 | ERROR CLEARING RTEMP          |     | 114 | ERROR SOURCING AN UNALIGNED LONGWORD  OR INC PC BY 2      |     
+;1274   ; |     | 052 | ERROR FILLING RTEMP WITH ONES |     | 117 | ERROR INCREMENTING PC BY 4                                |     
+;1275   ; |     | 054 | ERROR CLEARING GPR            |     |     |                                                           |     
+;1276   ; |     | 057 | ERROR FILLING GPR WITH UNES   | 'R' |     | RNUM/DSIZF TEST                                           |     
+;1277   ; |     | 058 | ERROR CLEARING IPR            |     | 121 | ERROR READING DSIZE ROM OPERAND 1                         |     
+;1278   ; |     | 05B | ERROR FILLING IPR WITH ONES   |     | 122 | ERROR LOADING/READING RNUM                                |     
+;1279   ; |     | 05D | ERROR CLEARING MTEMP          |     | 124 | ERROR READING DSIZE ROM OPERAND 2                         |     
+;1280   ; |     | 05E | ERROR FILLING MTEMP WITH ONES |     | 127 | ERROR LOADING/READING RNUM                                |     
+;1281   ; |     |     |                               |     | 128 | ERROR READING DSIZE ROM OPERAND 3                         |     
+;1282   ; | 'F' |     | MTEMP EXPLICIT ADDRESS TEST   |     | 12B | ERROR LOADING/READING RNUM                                |     
+;1283   ; |     | 061 | FRROR ADDRESSING MTEMP0       |     | 12D | ERROR READING DSIZE ROM OPERAND 4                         |     
+;1284   ; |     | 062 | ERROR ADDRESSING MTEMP1       |     | 12E | ERROR LOADING/READING RNUM                                |     
+;1285   ; |     | 064 | ERROR ADDRESSING MTEMP2       |     |     |                                                           |     
+;1286   ; |     | 067 | ERROR ADDRESSING MTEMP4       | 'T' |     | RNUM/DSIZE TEST CONTINUED                                 |     
+;1287   ; |     | 068 | ERROR ADDRESSING MTEMP8       |     | 141 | ERROR READING DSIZE ROM OPERAND 5                         |     
+;1288   ; |     |     |                               |     | 142 | ERROR LOADING/READING RNUM                                |     
+;1289   ; | 'I' |     | RTEMP EXPLICIT ADDRESS TEST   |     | 144 | ERROR READING DSIZE ROM OPERAND 6                         |     
+;1290   ; |     | 091 | ERROR ADDRESSING RTEMP0       |     |     |                                                           |     
+;1291   ; |     | 092 | ERROR ADDRESSING RTEMP1       | 'X' |     | CACHE PARITY ERROR TEST                                   |     
+;1292   ; |     | 094 | ERROR  ADDRESSING RTEMP2      |     | 181 | FAILED TO GET CACHE PARITY ERROR                          |     
+;1293   ; |     | 097 | ERROR ADDPESSING RTEMP4       |     | 182 | BAD MACHINE CHECK ERROR SUMMARY REGISTER                  |     
+;1294   ; |     | 098 | ERROR ADDRESSING RTEMP8       |     | 184 | BAD CACHE ERROR REGISTER                                  |     
+;1295   ; |     |     |                               |     |     |                                                           |     
+;1296   ; | 'J' |     | IPR EXPLICIT ADDRESS TEST     | '[' |     | TB PARITY ERROR TEST                                      |     
+;1297   ; |     | 0A1 | ERROR ADDRESSING IPR0         |     | 1B1 | FAILED TO GET GROUP O TB PARITY FRROR                     |     
+;1298   ; |     | 0A2 | ERROR ADDRESSING IPR1         |     | 1B2 | BAD TB GROUP PARITY ERROR REGISTER                        |     
+;1299   ; |     | 0A4 | ERROR ADDRESSING IPR2         |     | 1B4 | BAD MACHINE CHECK FRROR SUMMARY REGISTER                  |     
+;1300   ; |     | 0A7 | ERROR ADDRESSING IPR4         |     | 1B7 | FAILED TO GET GROUP 1 TB PARITY ERROR                     |     
+;1301   ; |     | 0A8 | ERROR ADDRESSING IPR8         |     | 1B8 | BAD TB GROUP PARITY ERROR REGISTER                        |     
+;1302   ; |     |     |                               |     | 1BB | BAD MACHINE CHECK FRROR SUMMARY REGISTER                  |     
+;1303   ;   'L' |     | GPR EXPLICIT ADDRESS TEST     |     |     |                                                           |     
+;1304   ; |     | 0C1 | ERROR ADDRESSING RO           | ']' |     | CONTROL STORE PARITY ERROR TEST                           |     
+;1305   ; |     | 0C2 | ERROR ADDRESSING R]           |     | 1D1 | FAILED TO GET CONTROL STORE PARITY ERROR                  |     
+;1306   ; |     | 0C4 | ERROR ADDRESSING R2           |     | 1D2 | FRROR IN CONTROL STORE PARITY ERROR                       |     
+;1307   ; |     | 0C7 | ERROR ADDRESSING R4           |     |     |                                                           |     
+;1308   ; |     | 0C8 | ERROR ADDRESSING R8           | '^' |     | CACHE TFST                                                |     
+;1309   ; |     | 0CE | ERROR ADDRESSING DUAL PORT    |     | 1F1 | ERROR FILLING CACHE WITH ONES. LOCATION NOT INITIALLY = 0 |     
+;1310   ; |     |     |                               |     | 1F2 | ERROR FILLING CACHE WITH ONES. UNABLE TO WRITE 0NES       |     
+;1311   ; +-----+-----+-------------------------------+-----+-----+-----------------------------------------------------------+     
                                                                                                                                     
                                                                                                                                     

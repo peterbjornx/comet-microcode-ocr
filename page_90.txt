@@ -18,7 +18,7 @@
 ;3285           ZERO=36         ;RBUS <- 0                      DEFAULT FOR WRT = RTMP0                                             
 ;3286           ZERO.CLRRBSP=37 ;RBUS <- 0  .  RBSP <- 0        DEFAULT FOR WRT = RTMP0                                             
 ;3287                                                                                                                               
-;3288   SPW/=<70:69>,.DEFAULT=0 .SCRATCH PAD WRITE CONTROL                                                                          
+;3288   SPW/=<70:69>,.DEFAULT=0 ;SCRATCH PAD WRITE CONTROL                                                                          
 ;3289           NOP=0                                   ;NO-OPERATION                                                               
 ;3290           RSIZE=1,        .VALIDITY=<V070>        ;WRITE SCRATCH PAD R SIZE DEPENDENT                                         
 ;3291           RLONG=2                                 ;WRITE SCRATCH PAD R SIZE IS LONG                                           

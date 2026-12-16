@@ -1,26 +1,26 @@
+;    CMT098.MCX              MICRO2  1M(O1)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  150
+;    CONSOL.MIC              CONSOL.MIC                                                                                             
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6008  .TOC "CONSOL.MIC"                                                                   
+                                         ;6009  .TOC "REVISION 33.0"                                                                
+                                         ;6010  ;       CHARLIE MCDOWELL                                                            
+                                         ;6011                                                                                      
+;6012   .NOBIN                                                                                                                      
+;6013                                                                                                                               
+;6014   .TOC "  Revision History"                                                                                                   
+;6015                                                                                                                               
+;6016   ; REV   EXPLAINATION                                                                                                        
+;6017                                                                                                                               
+;6018   ; 33    Fix B/number to work without specifying the device.                                                                 
+;6019   ; 32    22-May-1980                                                                                                         
+;6020   ;       Cleanup and add comments.                                                                                           
+;6021   ;       Fix D P<CR> to not deposit a 0 in the PSL.                                                                          
+;6022   ; 31    Attempt restart for halt codes other than 6.                                                                        
+;6023   ;       Clear stepc before depositing to iprs (for TBIA).                                                                   
+;6024   ;       Fix clearing of halt pending on restart.                                                                            
+;6025   ;       Set MM.NOINT on command execution to avoid some interrupts getting in.                                              
+;6026   ; 30    Initial release.                                                                                                    
+                                         ;6027          .BIN                                                                        
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

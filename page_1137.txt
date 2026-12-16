@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page 1130
+;    UVERFY.MIC              MICRO VERIFY                       : M-BUS Q-REG TEST                                                  
+                                                                                                                                    
+                                         ;46257 .TOC "  MICRO VERIFY                    : M-BUS Q-REG TEST"                         
+                                         ;46258         ;***********************************************************************    
+                                         ;46259         ;TEST M-BUS AND Q-REG                                                       
+                                         ;46260         ;       MTMP8 HOLDS THE ALP TEST VALUE                                      
+                                         ;46261         ;       MTMP9 HOLDS THE SUPROT TEST VALUE SHIFT COUNT                       
+                                         ;46262         ;       MTMP0 HOLDS THE SUPROT BASE TEST VALUE                              
+                                         ;46263         ;               SUPROT TEST VALUE = MTMPO ROTATED LEFT MTMP9 BITS           
+                                         ;46264         ;                                                                           
+                                         ;46265         ;***********************************************************************    
+                                         ;46266                                                                                     
+                                         ;46267         ;*****b**********************************                                   
+                                         ;46268         ;VERIFY WITH A 1 IN A FIELD OF 0'S                                          
+                                         ;46269         ;****************************************                                   
+                                         ;46270         ; DO INITIALIZATION OF GENERATING A 1 IN BIT0 FROM                          
+                                         ;46271         ; THE ALP AND THE SUPROT, ALSO INITIALIZE THE LOOP COUNT IN                 
+                                         ;46272         ; THE STEP COUNTER.                                                         
+                                         ;46273                                                                                     
+                                         ;46274 MV.MBUS.TEST:                                                                       
+                                         ;46275         ;-------------------------------; GET ALP TEST VALUE                        
+U 17A3, 0C86,80A9,3030,0047,017A,4       ;46276         M[TEMP8]_D_Q_D+Q+1              ; DREG=00000001         MTMP8=00000001      
+                                         ;46277                                                                                     
+                                         ;46278         ;-------------------------------; GET SUPROT BASE TEST VALUE                
+                                         ;46279         M[TEMP0]_ZLIT0[1],              ; MTMP0=00000001                            
+U 17A4, 0986,0C37,0030,0847,017A,6       ;46280         NEXT/MV.MBUS.FLOAT1.10          ;                                           
+                                         ;46281                                                                                     
+                                         ;46282         ;****BEGIN LOOP LP3*****; WALK A 1 IN A FIELD OF 0'S FROM BIT0 TO BIT32     
+                                         ;46283 =0                                                                                  
+                                         ;46284 MV.MBUS.FLOAT1:                                                                     
+                                         ;46285         ;0------------------------------; GET ALP TEST VALUE                        
+                                         ;46286         M[TEMP8]_D_(MB+Q).SL.1 Q<0>_1,  ; DREG=...010...        MTMP8 ...010...     
+U 166C, 0086,840D,E030,0047,017A,5       ;46287         NEXT/MV.MBUS.FLOAT1.O5          ;                                           
+                                         ;46288                                                                                     
+                                         ;46289         ;1------------------------------; END MBUS TEST, BEGIN SP ADDRESS TEST      
+                                         ;46290         LONLIT_[11111111],              ; INCREMENT FOR ALL 8 NIBBLES               
+U 166D, 0780,0777,7777,7047,017A,8       ;46291         NEXT/MV.SP.TEST                 ;                                           
+                                         ;46292                                                                                     
+                                         ;46293 MV.MBUS.FLOAT1.O5:                                                                  
+                                         ;46294         ;-------------------------------;  ADD 1 TO THE SHIFT COUNT                 
+U 17A5, 0O84,0BF9,0032,4047.017A,6       ;46295         PL_R[TEMP9]_RB+Q                ; PLATCH=RTMP9=RTMP9+1                      
+                                         ;46296                                                                                     
+                                         ;46297 MV.MBUS.FLOAT1.10:                                                                  
+                                         ;46298         ;-------------------------------; GET SUPROT TEST VALUE                     
+U 17A6, 0880,0877.1030,0047,017A,7       ;46299         Q_M[TEMP0].RL.P                 ; QREG=...010...                            
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

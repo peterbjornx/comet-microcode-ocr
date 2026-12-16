@@ -13,10 +13,10 @@
 ;3848   WRITE.SECOND.UL                 "BUS/WRITE.UL.SEC"                                                                          
 ;3849   WRITE.UL_M[]                    "BUS/WRITE.UL,WCTRL/WDR_WB,MSRC/@1,ALU/OR,MUX/M.S,ROT/ZERO"                                 
 ;3850   WRITE.UL_M[]+Q                  "BUS/WRITE.UL,WCTRL/WDR_WB,MSRC/@1,MUX/M.Q1,ALU/A+B+CI"                                     
-;3851   WRITF.UL_M[].ANDNOT.Q           "BUS/WRITE.UL,WCTRL/WDR_WB.UR,MSRC/@1,MUX/M.Q1,ALU/ANDNOT"                                  
-;3852   WRITF.UL_M[].OR.Q               "BUS/WRITE.UL,WCTRL/WDR_WB.UR,MSRC/@1,MUX/M.Q1,ALU/OR"                                      
+;3851   WRITE.UL_M[].ANDNOT.Q           "BUS/WRITE.UL,WCTRL/WDR_WB.UR,MSRC/@1,MUX/M.Q1,ALU/ANDNOT"                                  
+;3852   WRITE.UL_M[].OR.Q               "BUS/WRITE.UL,WCTRL/WDR_WB.UR,MSRC/@1,MUX/M.Q1,ALU/OR"                                      
 ;3853   WRITE.UL_M[].OR.ZLIT0[]         "BUS/WRITE.UL,WCTRL/WDR_WB,MSRC/@1,ALU/OR,MUX/M.S,ROT/ZLIT0,LIT/LITRL,LITRL/@2"             
-;3854   WRITE.UL_ML].ANDNOT.ZLIT0[]     "BUS/WRITE.UL,WCTRL/WDR_WB,MSRC/@1,ALU/ANDNOT,MUX/M.S,ROT/ZLIT0,LIT/LITRL,LITRL/@2"         
+;3854   WRITE.UL_M[].ANDNOT.ZLIT0[]     "BUS/WRITE.UL,WCTRL/WDR_WB,MSRC/@1,ALU/ANDNOT,MUX/M.S,ROT/ZLIT0,LIT/LITRL,LITRL/@2"         
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

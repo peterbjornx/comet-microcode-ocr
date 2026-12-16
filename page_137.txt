@@ -3,23 +3,23 @@
                                                                                                                                     
                                          ;5453  =00     ;00-----------------------------; D                                         
                                          ;5454          PC_M[PC]+ZLIT4[30],             ; POINT PC TO RIGHT ROM                     
-U 0814, 0981,ADD1,0031,8487,0081,7       ;5455          NEXT/BO.CHECK ROM               ;                                           
+U 0814, 0981,ADD1,0031,8487,0081,7       ;5455          NEXT/BO.CHECK_ROM               ;                                           
                                          ;5456                                                                                      
                                          ;5457          ;01-----------------------------; C                                         
                                          ;5458          PC_M[PC]+ZLIT4[20],             ; POINT PC TO RIGHT ROM                     
-U O815, 0D81,ADD1,0031,0487,0081,7       ;5459          NE T/BO.CHECK ROM               ;                                           
+U O815, 0D81,ADD1,0031,0487,0081,7       ;5459          NEXT/BO.CHECK_ROM               ;                                           
                                          ;5460                                                                                      
                                          ;5461          ;1O-----------------------------; B                                         
                                          ;5462          PC_M[PC]+ZLIT4[10],             ; POINT PC TO RIGHT ROM                     
-U 0816, 0D81,ADD1,0030,8487,0081,7       ;5463          NEXT/BO.CHECK ROM               ;                                           
+U 0816, 0D81,ADD1,0030,8487,0081,7       ;5463          NEXT/BO.CHECK_ROM               ;                                           
                                          ;5464                                                                                      
-                                         ;5465  BO.CHECK ROM:                                                                       
+                                         ;5465  BO.CHECK_ROM:                                                                       
                                          ;5466          ;11-----------------------------; A                                         
                                          ;5467          WB_SEXT(XB).XOR.MINUS1 PC_PC+2, ; CHECK FOR NON-EXISTENT ROM                
 U 0817, 0081,7E5F,4A50,2047,0083,0       ;5468          WX.NE.0?                        ;                                           
                                          ;5469                                                                                      
                                          ;5470  =00     ;00-----------------------------;                                           
-                                         ;5471          M[FPDOFFSET]_ZLITO[14],         ; PASS 'NO ROM' ERROR CODE                  
+                                         ;5471          M[FPDOFFSET]_ZLIT0[14],         ; PASS 'NO ROM' ERROR CODE                  
 U 0830, 0986,CC37,0030,A047,0000,1       ;5472          NEXT/CN.CONSOLE                 ;                                           
                                          ;5473                                                                                      
                                          ;5474  BO.IRD1:                                                                            

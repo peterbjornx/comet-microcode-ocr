@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page 1125
+;    UVERFY.MIC              UVERFY.MIC                                                                                             
+                                                                                                                                    
+                                         ;46086 .TOC "UVERFY.MIC"                                                                   
+                                         ;46087 .TOC "REVISION 10.0"                                                                
+                                         ;46088 ;       CHARLIE MCDOWELL                                                            
+                                         ;46089                                                                                     
+;46090  .NOBIN                                                                                                                      
+;46091                                                                                                                              
+;46092  .TOC "  Revision History"                                                                                                   
+;46093                                                                                                                              
+;46094  ; REV   EXPLAINATION                                                                                                        
+;46095                                                                                                                              
+;46096  ; 10    Clean up DSIZE test.                                                                                                
+;46097  ; 09    Clean up DSIZE test.                                                                                                
+;46098  ; 08    Remove free locations 173A and 173B                                                                                 
+;46099  ; 07    Initial release.                                                                                                    
+                                         ;46100         .BIN                                                                        
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

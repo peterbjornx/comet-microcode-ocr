@@ -8,7 +8,7 @@
 ;3039                                           ;------------------------------------------------+----------------------------------
 ;3040           XZ.MR=0                         ;EXTRACT & ZERO EXTEND_M'R, POS = PL, SIZE = SL  | SL.EQ.0        (PL<4:0>+SL).GT.32
 ;3041           XZ.MM=1                         ;EXTRACT & ZERO EXTEND M'M, POS = PL, SIZE = SL  | SL.EQ.0        (PL<4:0>+SL).GT.32
-;3042           XZ.RR=2                         ;EXTRAC1 & ZERO EXTEND R'R, POS = PL, SIZE = SL  | SL.EQ.0        (PL<4:0>+SL).GT.32
+;3042           XZ.RR=2                         ;EXTRACT & ZERO EXTEND R'R, POS = PL, SIZE = SL  | SL.EQ.0        (PL<4:0>+SL).GT.32
 ;3043           XZ.VPN=0D,     .VALIDITY=<V072> ;EXTRACT & ZERO EXTEND M'M, POS = 09, SIZE = 21  | DSIZE<1>       DSIZE<0>          
 ;3044           XZ.PTX=0C,     .VALIDITY=<V072> ;EXTRACT & ZERO EXTEND M'M, POS = 07, SIZE = 23  | DSIZE<1>       DSIZE<0>          
 ;3045                                           ;                                                |                                  
@@ -47,8 +47,8 @@
 ;3078           GETNIB=0F,     .VALIDITY=<V072> ;GET LEAST SIGNIFICANT NIBBLE FR0M_MBUS          | DSIZE<1>       DSIZE<0>          
 ;3079           BCDSWP=18                       ;BCD SWAP, MBUS                                  | S<3:0>.NE.0    S<3:0>.NE.(11,13) 
 ;3080           CVTPN=1B                        ;CONVERT PACKED TO NUMERIC, 4NIB TO 4BYTE, MBUS  | S<3:0>.NE.0    S<3:0>.NE.(11,13) 
-;3081                                           ;RBUS_MUST = 3XX33(HEX)                          |                                  
-;3082           CVTNP=1F                        ;CONVERT_NUMERIC TO PACKED, 8BYTE TO 8NIB, M'P   | ASCII SIGN CHECK (SEE TABLE)     
+;3081                                           ;RBUS MUST = 3XX33(HEX)                          |                                  
+;3082           CVTNP=1F                        ;CONVERT NUMERIC TO PACKED, 8BYTE TO 8NIB, M'P   | ASCII SIGN CHECK (SEE TABLE)     
 ;3083                                           ;                                                |                                  
 ;3084           PL_MSS=27                       ;FIND MOST SIGNIFICANT_BIT SET MBUS,WBUS         | WX<31:16>.NE.0 WX<15:0>.NE.0     
 ;3085           GETEXP=10                       ;EXTRACT & ZERO EXTEND M'M POS = 7, SIZE = 8     | S<3:0>.NE.0    S<3:0>.NE.(11,13) 

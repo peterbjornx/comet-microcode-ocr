@@ -3,11 +3,11 @@
                                                                                                                                     
 ;3090           PL=2C                           ;SUP ROT <- PLATCH                               | WBUS RANGE CHECK (SEE TABLE)     
 ;3091           SL=2E                           ;SUP ROT <- SLATCH                               | WBUS RANGE CHECK (SEE TABLE)     
-;3092           SL.PL_WB=2F                     ;S_ROT <- SLATCH . PLATCH  <- WB<5:0>            | WBUS RANGE CHECK (SEE TABLE)     
-;3093           OLIT0.PL43_WB=3F                ;S_ROT <- OLIT0 . PL<4:3> <- WB<1:0>             | ABS VAL CHECK (SEE TABLE)        
-;3094           OLIT0.PL_LTT=3B                 ;S_ROT <- OLIT0 . PLATCH  <- SHORT LITERAL       | ABS VAL CHECK (SEE TABLE)        
-;3095           PL.SL_WB 2D                     ;S ROT <- PLATCH . SLATCH  <- WB<5:0>            | WBUS RANGE CHECK (SEE TABLE)     
-;3096           OLIT0.SL_LIT=3D                 ;S_POT <- OLIT0 . SLATCH  <- SHORT LITERAL       | ABS VAL CHECK (SEE TABLE)        
+;3092           SL.PL_WB=2F                     ;S ROT <- SLATCH . PLATCH  <- WB<5:0>            | WBUS RANGE CHECK (SEE TABLE)     
+;3093           OLIT0.PL43_WB=3F                ;S ROT <- OLIT0 . PL<4:3> <- WB<1:0>             | ABS VAL CHECK (SEE TABLE)        
+;3094           OLIT0.PL_LTT=3B                 ;S ROT <- OLIT0 . PLATCH  <- SHORT LITERAL       | ABS VAL CHECK (SEE TABLE)        
+;3095           PL.SL_WB=2D                     ;S ROT <- PLATCH . SLATCH  <- WB<5:0>            | WBUS RANGE CHECK (SEE TABLE)     
+;3096           OLIT0.SL_LIT=3D                 ;S ROT <- OLIT0 . SLATCH  <- SHORT LITERAL       | ABS VAL CHECK (SEE TABLE)        
 ;3097                                           ;                                                |                                  
 ;3098           ZERO=16                         ;CONSTANT 0                                      | ASCII SIGN CHECK (SEE TABLE)     
 ;3099           MINUS1=39                       ;CONSTANT -1                                     | ABS VAL CHECK (SEE TABLE)        
@@ -27,22 +27,22 @@
 ;3113           OLIT24=3A                       ;1 EXTEND LITERAL & ROT LEFT 24 BITS             | ABS VAL CHECK (SEE TABLE)        
 ;3114                                                                                                                               
 ;3115                                                                                                                               
-;3116   ;                                                                     +-----------------------+----------------- -+         
+;3116   ;                                                                     +-----------------------+-------------------+         
 ;3117   ;                                                                     | SRKSTA<1>             | SRKSTA<0>         |         
 ;3118   ; +----------------------+--------------------------------------------+-----------------------+-------------------+         
 ;3119   ; | ASCII SIGN CHECK     | 0=WB<7:0>.EQ.45         (ASCII -)          | WB<7:0>.NE.(32,43,45) | WBUS<7:0>.NE.45   |         
-;3120   ; |                      | 1=WB<7:0>.EQ.[32,43     (ASCII + OR SPACE) |                       |                   |         
+;3120   ; |                      | 1=WB<7:0>.EQ.[32,43]    (ASCII + OR SPACE) |                       |                   |         
 ;3121   ; |                      | 2=MACHINE CHECK                            |                       |                   |         
-;3122   ; |                      | 3=WB<7:0>.NE.[32,43,45  (NOT = ASCII SIGN) |                       |                   |         
+;3122   ; |                      | 3=WB<7:0>.NE.[32,43,45] (NOT = ASCII SIGN) |                       |                   |         
 ;3123   ; +----------------------+--------------------------------------------+-----------------------+-------------------+         
-;3124   ; | WBUS RANGF CHECK     | 0=WB<7:0>.EQ.[1,31                         |_WB<7:0>.GTU.31        | WB<7:O>.NE.[1,32] |         
-;3125   ; |    (UNSIGNED)        | 1=WB<7:0>.EQ.O                             |                       |                   |         
+;3124   ; | WBUS RANGE CHECK     | 0=WB<7:0>.EQ.[1,31]                        | WB<7:0>.GTU.31        | WB<7:0>.NE.[1,32] |         
+;3125   ; |    (UNSIGNED)        | 1=WB<7:0>.EQ.0                             |                       |                   |         
 ;3126   ; |                      | 2=WB<7:0>.EQ.32                            |                       |                   |         
 ;3127   ; |                      | 3=WE<7:0>.GT.32                            |                       |                   |         
-;3128   ; +-------------------- -+--------------------------------------------+-----------------------+-------------------+         
-;3129   ; | ABSOLUTE VALUE CHECK | 0=WB<7:0>.EQ.[-1,-31                       |_WB<7>.EQ.0            | |WB<7:0>|.GE.32   |         
+;3128   ; +----------------------+--------------------------------------------+-----------------------+-------------------+         
+;3129   ; | ABSOLUTE VALUE CHECK | 0=WB<7:0>.EQ.[-1,-31]                      | WB<7>.EQ.0            | |WB<7:0>|.GE.32   |         
 ;3130   ; |                      | 1=WB<7:0>.LT.-31                           |                       |                   |         
-;3131   ; |                      | 2=WB<7:0>.EQ.[0,31                         |                       |                   |         
+;3131   ; |                      | 2=WB<7:0>.EQ.[0,31]                        |                       |                   |         
 ;3132   ; |                      | 3=WB<7:0>.GT.31                            |                       |                   |         
 ;3133   ; +----------------------+--------------------------------------------+-----------------------+-------------------+         
 ;3134                                                                                                                               

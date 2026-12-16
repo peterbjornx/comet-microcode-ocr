@@ -18,11 +18,11 @@ U 080C, 0C80,0036,4030,0047,0562,C       ;5427          PUSH,NEXT/MV.TEST       
                                          ;5428                                                                                      
                                          ;5429          ;01-----------------------------; DO INIT                                   
                                          ;5430          SET FLAG2,                      ; TELL INIT TO NOT TOUCH SCBB               
-                                         ;5431          R[R3] 0,                        ; BOOT UNIT NUMBER PARAMATER                
+                                         ;5431          R[R3]_0,                        ; BOOT UNIT NUMBER PARAMATER                
 U 080D, 0054,05B7,0034,C047,0487,9       ;5432          PUSH,NEXT/IN.INIT               ;                                           
                                          ;5433                                                                                      
-                                         ;5434          ;1O-----------------------------;                                           
-U 080E, 0780,07F8,6BFF,F847,0081,1       ;5435          LONLIT_[OF28000]                ; LOAD DEFAULT MBA ADDRESS                  
+                                         ;5434          ;10-----------------------------;                                           
+U 080E, 0780,07F8,6BFF,F847,0081,1       ;5435          LONLIT_[0F28000]                ; LOAD DEFAULT MBA ADDRESS                  
                                          ;5436                                                                                      
                                          ;5437  =       ;-------------------------------;                                           
 U 0811, 0C86,05BE,403D,4047,0082,E       ;5438          M[TEMP0]_R[LONLIT]              ; MOVE LONLIT TO A USEFUL PLACE             
@@ -35,7 +35,7 @@ U 082E, 0484,0592,4034,4047,0482,B       ;5442          PUSH,NEXT/BO.BOOT_SUB   
 U 082F, 0B80,07F8,00FF,F847,0081,3       ;5445          LONLIT_[0FFE000]                ; ADDRESS OF UNIBUS I/O PAGE                
                                          ;5446                                                                                      
                                          ;5447          ;-------------------------------;                                           
-U 0813, 0C86,05BE,403D,4047,0081,8       ;5448          M[TEMPO]_R[LONLIT]              ; PUT LONLIT IN A USEFUL PLACE              
+U 0813, 0C86,05BE,403D,4047,0081,8       ;5448          M[TEMP0]_R[LONLIT]              ; PUT LONLIT IN A USEFUL PLACE              
                                          ;5449                                                                                      
                                          ;5450          ;-------------------------------;                                           
                                          ;5451          R[R2]_M[TEMP0],                 ; LOAD ADDRESS OF UNIBUS I/O PAGE           

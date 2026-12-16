@@ -1,60 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  147
+;      INIT.MIC              Initialize Microcode for the Console and Power up                                                      
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;5873  IN.INIT:                                                                            
+                                         ;5874          ;-------------------------------;                                           
+                                         ;5875          LONLIT_[41F0000],               ;LONLIT GETS 41F0000                        
+U 0879, 0F80,07DF,07FF,F847,0087,C       ;5876          NEXT/IN.PSL.LONLIT              ;GOTO REG FLOW                              
+                                         ;5877                                                                                      
+                                         ;5878  IN.PC_0:                                                                            
+                                         ;5879          ;-------------------------------;                                           
+                                         ;5880          PC_R[ZERO],                     ;PC GETS O                                  
+                                         ;5881          CLEAR FLAG1,                    ;FOR CHARLIE'S CLEAR TB SUBR                
+U 087A, 0008,05BE,40BD,8487,0000,1       ;5882          RETURN [1]                      ;RETURN+1                                   
+                                         ;5883                                                                                      
+                                         ;5884  IN.VA_0:                                                                            
+                                         ;5885          ;-------------------------------;                                           
+                                         ;5886          COMPLETE CPU BUS CYCLES,        ;AVOID MACHINE HANG CLEARING CACHE          
+                                         ;5887          VA_R[ZERO],                     ;VA GETS O                                  
+U 087B, 0080,05BE.40BD,84B7,0000,1       ;5888          RETURN [1]                      ;RETURN+1                                   
+                                         ;5889                                                                                      
+                                         ;5890  IN.PSL.LONLIT:                                                                      
+                                         ;5891          ;-------------------------------;                                           
+U 087C, 0880,05BF,403D,4007,0086,8       ;5892          PSL_R[LONLIT]                   ;PSL GETS LONLIT                            
+                                         ;5893                                          ;                                           
+                                         ;5894  =0                                                                                  
+                                         ;5895          ;0------------------------------;                                           
+                                         ;5896          PUSH,                           ;JSR                                        
+                                         ;5897          STEPC_2,                        ;                                           
+                                         ;5898          CRAR_ZLIT16[80],                ;CRAR GETS 2                                
+U 0868, 05A0,0D37,0034,0247,0487,A       ;5899          NEXT/IN.PC_0                    ;NOW IF WE CONWRITE                         
+                                         ;5900                                          ;WE WILL WRITE TO RXCS                      
+                                         ;5901                                                                                      
+                                         ;5902          ;1------------------------------;                                           
+                                         ;5903          CONREGS_D_M[SISR]_R[ZERO],      ;RXCS GETS 0                                
+U 0869, 089E,F5BE,603D,82C7,00BE,F       ;5904          DEC STEPC                       ;SISR GETS 0                                
+                                         ;5905                                                                                      
+                                         ;5906  0BEE:   ;*********FORCE ADDRESS*********;                                           
+U 0BEE, 0C80,05BE.403D,84A7,0084,8       ;5907          VA_R[ZERO]                      ;ZERO VA F0R CLEARING TB                    
+                                         ;5908                                                                                      
+                                         ;5909  =00     ;00-----------------------------;                                           
+                                         ;5910          PUSH,DEC STEPC,                 ;                                           
+                                         ;5911          COMPLETE CPU BUS CYCLES,        ;AVOID MACHINE HANG CLEARING TB             
+                                         ;5912          CRAR_ZLIT16[40],                ;CRAR GETS 1                                
+U 0848, 0598,0D37,0032,0257,04E4,C       ;5913          NEXT/MP.MTPR.TBIA2O             ;NOW IF WE CONWRITE                         
+                                         ;5914                                          ;WE WILL WRITE TO TXCS                      
+                                         ;5915                                                                                      
+                                         ;5916          ;01-----------------------------;                                           
+                                         ;5917          PUSH,VA_D_ZLIT24[80],           ;                                           
+                                         ;5918          COMPLETE CPU BUS CYCLES,        ;AVOID MACHINE HANG CLEARING TB             
+                                         ;5919          CLEAR FLAG1,                    ;                                           
+U 0849, 0908,0CB7,2034,04B7,04E4,C       ;5920          NEXT/MP.MTPR.TBIA20             ;NOW IF WE CONWRITE                         
+                                         ;5921                                                                                      
+                                         ;5922          ;10-----------------------------;                                           
+                                         ;5923          PUSH,NEXT/IN.CLR.CACHE.ROUT,    ;CLEAR THE CACHE ROUTINE                    
+U 084A, 0480,05BE.403D,82C7,0484,D       ;5924          CONREGS_R[ZERO]                 ;TXCS FPDOFFSET GET 0                       
+                                         ;5925                                                                                      
+                                         ;5926          ;11-----------------------------;                                           
+U 084B, 0080,05B7,0030,0787,0087,D       ;5927          SOFTIPR_0                       ;                                           
                                                                                                                                     
                                                                                                                                     

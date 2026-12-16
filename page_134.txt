@@ -3,7 +3,7 @@
                                                                                                                                     
                                          ;5309  .TOC    "       Power Up                        : Power Up"                         
                                          ;5310                                                                                      
-                                         ;5311  .REGI0N/INIT.R1L,INIT.R1H/INIT.R2L,INIT.R2H/INIT.R3L,INIT.R3H                       
+                                         ;5311  .REGION/INIT.R1L,INIT.R1H/INIT.R2L,INIT.R2H/INIT.R3L,INIT.R3H                       
                                          ;5312  .CHANGE/INIT=1                                                                      
                                          ;5313  ;*****************************************************************************      
                                          ;5314  ;       The hardware forces control to micro location 0 on power-up.                
@@ -19,14 +19,14 @@
 U 0000, 0480,0036,4030,0043,0080,F       ;5324          NOP                             ; FOR RDM                                   
                                          ;5325                                                                                      
                                          ;5326          ;-------------------------------;                                           
-                                         ;5327          M[TEMP0]_ZLIT16[8],             ; GET COUNTER FUR 70MS WAIT                 
-U 080F, 0D86,0D37,0030,4043,0080,0       ;5328          IO RESET                        ; DO IO_RESET FOR 70MS                      
+                                         ;5327          M[TEMP0]_ZLIT16[8],             ; GET COUNTER FOR 70MS WAIT                 
+U 080F, 0D86,0D37,0030,4043,0080,0       ;5328          IO RESET                        ; DO IO RESET FOR 70MS                      
                                          ;5329                                                                                      
                                          ;5330  =0                                                                                  
                                          ;5331  BO.70MS_WAIT:                                                                       
                                          ;5332          ;0------------------------------;                                           
-                                         ;5333          M[TEMPO]_MB-ZLIT0[1],           ; DEC COUNTER                               
-                                         ;5334          IO RESET                        ; DO IO RESET FOR 70MS                      
+                                         ;5333          M[TEMP0]_MB-ZLIT0[1],           ; DEC COUNTER                               
+                                         ;5334          IO RESET,                       ; DO IO RESET FOR 70MS                      
 U 0800, 0186,0C10,0A30,0843,O88O,0 384*  ;5335          WX.EQ.0?,NEXT/BO.70MS_WAIT      ;                                           
                                          ;5336                                                                                      
                                          ;5337  BO.TEST_ACLO:                                                                       
@@ -34,23 +34,23 @@ U 0800, 0186,0C10,0A30,0843,O88O,0 384*  ;5335          WX.EQ.0?,NEXT/BO.70MS_WA
 U 0801, 0080,0036,4CB0,0047,0081,9       ;5339          ACLO FPLOCK?                    ; CHECK ACLO                                
                                          ;5340  =000                                                                                
                                          ;5341  =001    ;001----------------------------; ACLO OK                                   
-                                         ;5342          CLEAR FLAG0,                      ARGUMENT FOR SUBROUTINE                   
-U 0819, 0400,0036,4030,0047,0481,F       ;5343          PUSH,NEXT/BO.COLD_START_FlAG      GO CLEAR COLD START FLAG                  
+                                         ;5342          CLEAR FLAG0,                    ; ARGUMENT FOR SUBROUTINE                   
+U 0819, 0400,0036,4030,0047,0481,F       ;5343          PUSH,NEXT/BO.COLD_START_FLAG    ; GO CLEAR COLD START FLAG                  
                                          ;5344                                                                                      
                                          ;5345  =011    ;011----------------------------;                                           
 U 081B, 0480,0036,4030,0047,0080,1       ;5346          NEXT/BO.TEST_ACLO               ; WAIT FOR AC TO STABALIZE                  
                                          ;5347                                                                                      
                                          ;5348  =100    ;100----------------------------;                                           
-U 081C, 0C80,0036,4030,0047,0562,C       ;5349          PUSH,NEXT/MV.TEST               ; DO MICR0 VERIFY                           
+U 081C, 0C80,0036,4030,0047,0562,C       ;5349          PUSH,NEXT/MV.TEST               ; DO MICRO VERIFY                           
                                          ;5350                                                                                      
                                          ;5351          ;101----------------------------;                                           
-                                         ;5352          R[R5]_0,                        ; CLEAR BoOT CONTROL FLAGS                  
+                                         ;5352          R[R5]_0,                        ; CLEAR BOOT CONTROL FLAGS                  
                                          ;5353          CLEAR FLAG2,                    ; TELL INIT TO INIT SCBB                    
 U 081D, 0814,05B7,0035,4047,0487,9       ;5354          PUSH,NEXT/IN.INIT               ; DO INIT                                   
                                          ;5355                                                                                      
                                          ;5356          ;110----------------------------;                                           
                                          ;5357          PC_ZLIT0[2],                    ; SO THE CONS0LE WILL PRINT 0 ON HALT       
-U 081F, 0580,0C37,OD30,1487,0080,4       ;5358          FPS1?,NEXT/BO.ACTION_SWITCH     ; CHECK BOOT ACTI0N SWITCH                  
+U 081F, 0580,0C37,OD30,1487,0080,4       ;5358          FPS1?,NEXT/BO.ACTION_SWITCH     ; CHECK BOOT ACTION SWITCH                  
                                          ;5359  =                                                                                   
                                                                                                                                     
                                                                                                                                     

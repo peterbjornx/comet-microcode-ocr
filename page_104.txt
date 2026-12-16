@@ -15,7 +15,7 @@
 ;3795   READ.SECOND                     "BUS/READ.SEC"                                                                              
 ;3796                                                                                                                               
 ;3797   WRITE                           "BUS/WRITE,WCTRL/WDR_WB"                                                                    
-;3798   WRITE (M[] R[]).RR.4            "BUS/WRITE,WCTRL/WDR_WB,MSRC/@1,RSRC/@2,ALPCTL/WX_S,ROT/RR.MR.4                             
+;3798   WRITE (M[] R[]).RR.4            "BUS/WRITE,WCTRL/WDR_WB,MSRC/@1,RSRC/@2,ALPCTL/WX_S,ROT/RR.MR.4"                            
 ;3799   WRITE -M[]                      "BUS/WRITE,WCTRL/WDR_WB,MSRC/@1,RSRC/ZERO,ALU/B-A-CI,ALUCI/ZERO,MUX/M.R1"                   
 ;3800   WRITE -Q                        "BUS/WRITE,WCTRL/WDR_WB,MUX/R.Q,RSRC/ZERO,ALU/A-B-CI,ALUCI/ZERO"                            
 ;3801   WRITE CVTNP(M[])                "BUS/WRITE,WCTRL/WDR_WB,MSRC/@1,ALU/A+B+CI.BCD,MUX/R.S,RSRC/ZERO,ROT/CVTNP"                 
@@ -35,26 +35,26 @@
 ;3815   WRITE M[].ANDNOT.ZLIT8[]        "BUS/WRITE,WCTRL/WDR_WB,MSRC/@1,LIT/LITRL,LITRL/@2,ROT/ZLIT8,MUX/M.S,ALU/ANDNOT"            
 ;3816   WRITE M[].OR.Q                  "BUS/WRITE,WCTRL/WDR_WB,MSRC/@1,MUX/M.Q1,ALU/OR"                                            
 ;3817   WRITE M[].OR.R[]                "BUS/WRITE,WCTRL/WDR_WB,MSRC/@1,RSRC/@2,ALU/OR,MUX/M.R1"                                    
-;3818   WRITE M[].OR.ZLIT0[]            "BUS/WRITE,WCTRL/WDR_WB,ALU/OR,MUX/M.S,MSRC/@1,ROT/ZLIT0 LIT/LITRL,LITRL/@2"                
+;3818   WRITE M[].OR.ZLIT0[]            "BUS/WRITE,WCTRL/WDR_WB,ALU/OR,MUX/M.S,MSRC/@1,ROT/ZLIT0,LIT/LITRL,LITRL/@2"                
 ;3819   WRITE M[].OR.ZLIT28[]           "BUS/WRITE,WCTRL/WDR_WB,ALU/OR,MUX/M.S,MSRC/@1,ROT/ZLIT28,LIT/LITRL,LITRL/@2"               
 ;3820   WRITE M[].RR.P                  "BUS/WRITE,WCTRL/WDR_WB,MSRC/@1,ROT/RR.MM.P,ALPCTL/WX_S"                                    
 ;3821   WRITE M[].SL.1                  "BUS/WRITE,WCTRL/WDR_WB,MSRC/@1,ROT/ZERO,MUX/M.S,ALU/A+B+CI.SL"                             
 ;3822   WRITE M[].XOR.Q                 "BUS/WRITE,WCTRL/WDR_WB,MSRC/@1,MUX/M.Q1,ALU/XOR"                                           
-;3823   WRITE M[].XZ                    "BUS/WRITE,WCTRL/WDR_WB,MSRC/@1,ALPCTL/WX_S,R0T/XZ.MM"                                      
+;3823   WRITE M[].XZ                    "BUS/WRITE,WCTRL/WDR_WB,MSRC/@1,ALPCTL/WX_S,ROT/XZ.MM"                                      
 ;3824   WRITE NOTREG                    "BUS/WRITE.NOREG,WCTRL/WDR_WB"                                                              
 ;3825   WRITE Q                         "BUS/WRITE,WCTRL/WDR_WB,RSRC/ZERO,MUX/R.Q,ALU/OR"                                           
 ;3826   WRITE Q.NOT                     "BUS/WRITE,WCTRL/WDR_WB,RSRC/ZERO,MUX/R.Q,ALU/A-B-CI,ALUCI/ONE"                             
-;3827   WRITF Q_(Q.SL.1).OR.1           "BUS/WRITE,WCTRL/WDR_WB,DQ1/Q_WX,ALU/A+B+CI.SL,MUX/R.Q,RSRC/ZERO,ALUSHF/ONE"                
+;3827   WRITE Q_(Q.SL.1).OR.1           "BUS/WRITE,WCTRL/WDR_WB,DQ1/Q_WX,ALU/A+B+CI.SL,MUX/R.Q,RSRC/ZERO,ALUSHF/ONE"                
 ;3828   WRITE R[]                       "BUS/WRITE,WCTRL/WDR_WB,RSRC/@1,ALU/OR,MUX/R.S,ROT/ZERO"                                    
-;3829   WPITE R[]+CONX(4)               "BUS WRITE.WCTRL/WDR_WB,RSRC/@1,ALU/A+B+CI,MUX/R.S,ROT/C0NX.SIZ,VSIZE/1,DTYPE/LONG"         
+;3829   WRITE R[]+CONX(4)               "BUS/WRITE,WCTRL/WDR_WB,RSRC/@1,ALU/A+B+CI,MUX/R.S,ROT/CONX.SIZ,VSIZE/1,DTYPE/LONG"         
 ;3830   WRITE R[]-D-ALKC                "BUS/WRITE,WCTRL/WDR_WB,RSRC/@1,MUX/D.R1,ALU/B-A-CI,ALUCI/ALKC"                             
 ;3831   WRITE R[]-M[]                   "BUS/WRITE,WCTRL/WDR_WB,MSRC/@2,RSRC/@1,ALU/B-A-CI,MUX/M.R1"                                
-;3832   WRITE R[]-M[]-1                 "BUS/WRITE,WCTRL/WDR_WB,MSRC/@2,RSRC/@1,ALU/B-A-CI,MUX/M.R1 ALUCI/ONE"                      
-;3833   WRITE XB PC_PC+1                "BUS/WRITE,WCTRL/WDR_WB,MSRC/XB.PC_PC+I,ROT/ZERO,ALU/OR MUX/M.S,                            
+;3832   WRITE R[]-M[]-1                 "BUS/WRITE,WCTRL/WDR_WB,MSRC/@2,RSRC/@1,ALU/B-A-CI,MUX/M.R1,ALUCI/ONE"                      
+;3833   WRITE XB PC_PC+1                "BUS/WRITE,WCTRL/WDR_WB,MSRC/XB.PC_PC+I,ROT/ZERO,ALU/OR,MUX/M.S,                            
 ;3834                                              ISTRM/ISIZE_DSIZE,VSIZE/1,DTYPE/BYTE"                                            
-;3835   WRITE XB PC_PC+4                "BUS/WRITE,WCTRL/WDR_WB,MSRC/XB.PC PC+I,ROT/ZERO,ALU/OR,MUX/M.S,                            
-;3836                                              ISTRM/ISIZE DSIZE,VSIZE/1,DTYPE/LONG"                                            
-;3837   WRITE ZLIT0[]                   "BUS/WRITE.WCTRL/WDR_WB,ALPCTL/WX_S,ROT/ZLIT0,LIT/LITRL,LITRL/@1"                           
+;3835   WRITE XB PC_PC+4                "BUS/WRITE,WCTRL/WDR_WB,MSRC/XB.PC_PC+I,ROT/ZERO,ALU/OR,MUX/M.S,                            
+;3836                                              ISTRM/ISIZE_DSIZE,VSIZE/1,DTYPE/LONG"                                            
+;3837   WRITE ZLIT0[]                   "BUS/WRITE,WCTRL/WDR_WB,ALPCTL/WX_S,ROT/ZLIT0,LIT/LITRL,LITRL/@1"                           
 ;3838   WRITE.LONG                      "BUS/WRITE.LNG,WCTRL/WDR_WB.UR"                                                             
                                                                                                                                     
                                                                                                                                     

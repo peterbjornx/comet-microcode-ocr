@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page 1128
+;    UVERFY.MIC              MICRO VERIFY                       : R-BUS, W-BUS, D-REG TEST                                          
+                                                                                                                                    
+                                         ;46188 .TOC "  MICRO VERIFY                    : R-BUS, W-BUS, D REG TEST"                 
+                                         ;46189                                                                                     
+                                         ;46190 ;*****************************************************************************      
+                                         ;46191 ;TEST R-BUS, W-BUS, AND D-REG                                                       
+                                         ;46192 ;       RTMP8 HOLDS THE ALP TEST VALUE                                              
+                                         ;46193 ;       MTMP8 HOLDS THE BASE VALUE USED TO GENERATE SUPROT TEST VALUES              
+                                         ;46194 ;       MTMP9 HOLDS THE SHIFT COUNT USED TO GENERATE SUPROT TEST VALUES             
+                                         ;46195 ;               SUPROT TEST VALUE = MTMP8 ROTATED LEFT MTMP9 BITS                   
+                                         ;46196 ;                                                                                   
+                                         ;46197 ;*****************************************************************************      
+                                         ;46198                                                                                     
+                                         ;46199 MV.BUS.TEST:                                                                        
+                                         ;46200         ;-------------------------------; LOAD THE BASE ERROR CODE FOR              
+U 179D, 0D86,BDB7,0O30,3047,0179,E       ;46201         M[ERRCOD]_ZLIT8[6]              ; BUS TEST ERRORS (6XX)                     
+                                         ;46202                                                                                     
+                                         ;46203         ;****************************************                                   
+                                         ;46204         ;VERIFY WITH A 1 IN A FIELD OF 0'S                                          
+                                         ;46205         ;****************************************                                   
+                                         ;46206                                                                                     
+                                         ;46207         ; DO INITIALIZATION OF GENERATING A 1 IN BITO FROM                          
+                                         ;46208         ; THE ALP AND THE SUPROT, ALSO INITIALIZE THE LOOP COUNT IN                 
+                                         ;46209         ; THE STEP COUNTER SHOULD ALREADY BE ZERO.                                  
+                                         ;46210                                                                                     
+                                         ;46211         ;-------------------------------;                                           
+U 179E, 0086,9BFE.303D,8047,0179,F       ;46212         PL_M[TEMP9]_D_Q_0               ;                                           
+                                         ;46213                                                                                     
+                                         ;46214         ;-------------------------------; GET ALP TEST VALUE                        
+U 179F, 0484,00A9,2032,0047,017A,0       ;46215         R[TEMP8]_D_D+Q+1                ; DREG=00000001         RTMP8=00000001      
+                                         ;46216                                                                                     
+                                         ;46217         ;-------------------------------; GET SUPROT BASE TEST VALUE                
+                                         ;46218         M[TEMP8]_ZLIT0[1],              ; MTMP8=00000001                            
+U 17AO, 0586,8C37,O03O,0847,017A,2       ;46219         NEXT/MV.RWBUS.FLOAT1.10         ; SKIP 1ST PART OF LOOP THE 1ST TIME        
+                                         ;46220                                                                                     
+                                         ;46221         ;****BEGIN LOOP LP1*****. WALK A 1 IN A FIELD OF 0'S FROM BIT0 TO BIT32     
+                                         ;46222                                                                                     
+                                         ;46223 =0                                                                                  
+                                         ;46224 MV.RWBUS.FLOAT1:                                                                    
+                                         ;46225         ;0------------------------------; GET  ALP TEST VALUE                       
+                                         ;46226         R[TEMP8]_D_(D+RB).SL.1 Q<0>_1,  ; DREG=...010...        RTMP8=...010...     
+U 1648, 0884,0425,C032,0047,017A,1       ;46227         NEXT/MV.RWBUS.FLOAT1.5          ;                                           
+                                         ;46228                                                                                     
+                                         ;46229         ;1------------------------------; END OF RWBUS FLOAT1 LOOP                  
+                                         ;46230         PL_M[TEMP9]_D_Q_0,              ; QREG=DREG=00000000    MTMP9=00000000      
+U 1649, 0086,9BFE.303D,8047 017A,3       ;46231         NEXT/MV.MBUS.TEST               ;                                           
+                                         ;46232                                                                                     
+                                         ;46233 MV.RWBUS.FLOAT1.5:                                                                  
+                                         ;46234         ;-------------------------------;  ADD 1 TO THE SHIFT COUNT                 
+U 17A1, 0C86,9BC9,0030,0047.017A,2       ;46235         PL_M[TEMP9]_MB+Q                ; MTMP9=MTMP9+1         PLATCH=MTMP9        
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

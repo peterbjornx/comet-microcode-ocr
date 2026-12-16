@@ -12,7 +12,7 @@
 ;3696   CLEAR FLAG0                     "MISC/CLR.FLAG0"                                                                            
 ;3697   CLEAR FLAG1                     "MISC/CLR.FLAG1"                                                                            
 ;3698   CLEAR FLAG2                     "MISC/CLR.FLAG2"                                                                            
-;3699   CLFAR FLAG3                     "MISC/CLR.FLAG3"                                                                            
+;3699   CLEAR FLAG3                     "MISC/CLR.FLAG3"                                                                            
 ;3700   CLEAR FLAG4                     "MISC/CLR.MMNOINT"                                                                          
 ;3701   CLEAR FP TRAPS                  "WCTRL/FPTCR"                                                                               
 ;3702   CLEAR FPA(FLAG0)                "MISC/CLR.FLAG0"                                                                            
@@ -53,8 +53,8 @@
 ;3737   ISIZE[]                         "ISTRM/ISIZE_DSIZE,VSIZE/1,DTYPE/@1"                                                        
 ;3738                                                                                                                               
 ;3739   MULFAST+ CAND IN R[]            "AlPCTL/MULFAST+,RSRC/@1,ROT/0"                                                             
-;3740   MUlFAST- CAND IN R[]            "ALPCTL/MULFAST-,RSRC/@1,ROT/0"                                                             
+;3740   MULFAST- CAND IN R[]            "ALPCTL/MULFAST-,RSRC/@1,ROT/0"                                                             
 ;3741                                                                                                                               
-;3742   NOP                             "ALPLTL/NOP"                                                                                
+;3742   NOP                             "ALPCTL/NOP"                                                                                
                                                                                                                                     
                                                                                                                                     

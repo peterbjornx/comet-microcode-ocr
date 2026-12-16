@@ -20,7 +20,7 @@ U 07DD, 0D80,0CB7,0030,0E07,0083,3       ;5523          MEMSCR_ZLIT24[1]        
                                          ;5525          ;-------------------------------;                                           
 U 0833, 0086,05BE,603D,84A7,0085,2       ;5526          VA_D_M[TEMP0]_R[ZERO]           ; STARTING ADDRESS FOR READS                
                                          ;5527  =0                                                                                  
-                                         ;5528  BO.START SEARCH:                                                                    
+                                         ;5528  BO.START_SEARCH:                                                                    
                                          ;5529          ;0------------------------------;                                           
                                          ;5530          M[TEMP1]_ZLIT8[40],             ; NUMBER OF WORDS TO READ (64K)             
 U 0852, 0D86,1DB7,0032,0047,0083,4       ;5531          NEXT/BO.INITIAL_READ            ;                                           
@@ -30,7 +30,7 @@ U 0852, 0D86,1DB7,0032,0047,0083,4       ;5531          NEXT/BO.INITIAL_READ    
 U 0853, 0186,CC37,0030,9847,0000,1       ;5535          NEXT/CN.CONSOLE                 ;                                           
                                          ;5536                                                                                      
                                          ;5537  BO.DEC_WORD_COUNT:                                                                  
-                                         ;5538          ;-------------------------------.                                           
+                                         ;5538          ;-------------------------------;                                           
                                          ;5539          M[TEMP1]_MB-ZLIT0[1],           ; DEC "WORDS LEFT TO READ" COUNT            
 U 0837, 0586,1C10,0A30,0847,0883,4 384*  ;5540          WX.EQ.0?                        ; 64K FOUND???                              
                                          ;5541                                                                                      
@@ -38,14 +38,14 @@ U 0837, 0586,1C10,0A30,0847,0883,4 384*  ;5540          WX.EQ.0?                
                                          ;5543  BO.INITIAL_READ:                                                                    
                                          ;5544          ;00-----------------------------;                                           
                                          ;5545          READ,SIZE[LONG],                ; ACCESS A LONGWORD                         
-                                         ;5546          VA R[TEMPO]_RB+CONX(4),         ; POINT ADDRESS TO NEXT WORD                
+                                         ;5546          VA_R[TEMP0]_RB+CONX(4),         ; POINT ADDRESS TO NEXT WORD                
 U 0834, 0084,073D,0020,04B0,0083,7       ;5547          NEXT/BO.DEC_WORD_COUNT          ; IF THIS READ FAILS CONTROL WILL BE        
-                                         ;5548                                          ; PASSED THROUGH SLOT 2 OF  ACH CHECK       
+                                         ;5548                                          ; PASSED THROUGH SLOT 2 OF MACH CHECK       
                                          ;5549                                          ; DISPATCH TABLE                            
                                          ;5550                                                                                      
                                          ;5551          ;01-----------------------------;                                           
                                          ;5552          VA_R[TEMP0]_RB-CONX(4),         ; P0INT ADDRESS TO HIGHEST WORD READ        
-U 0835, 0485,273C,0020,04A7,0O82,C       ;5553          MB_M MDR],NEXT/BO.WRITE_ZERO    ; GO START TESTING HIGHEST WORD             
+U 0835, 0485,273C,0020,04A7,0O82,C       ;5553          MB_M[MDR],NEXT/BO.WRITE_ZERO    ; GO START TESTING HIGHEST WORD             
                                          ;5554                                                                                      
                                          ;5555          ;10-----------------------------;                                           
 U 0836, 0480,0036,4030,0047,0084,6       ;5556          NEXT/BO.RESTART_SEARCH1         ; CATCH MACHINE CHECK RETURN                

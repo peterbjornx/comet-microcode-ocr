@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(O1)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  198
+;    CONSOL.MIC              Console Command Parser             :       CN.TYPE.CHAR                                                
+                                                                                                                                    
+                                         ;7926  .TOC "  Console Command Parser          ;       CN.TYPE.CHAR"                       
+                                         ;7927  ;****************************************************************************       
+                                         ;7928  ;       CN.TYPE.CHAR    TYPE DIGIT STEPC # OF TIMES                                 
+                                         ;7929  ;               INPUT                   TEMP5           WHAT TO PRINT               
+                                         ;7930  ;                                       STEPC           # OF TIMES TO PRINT         
+                                         ;7931  ;                                                       MUST = 1 IF <CR> IS CHAR    
+                                         ;7932  ;                                       FLAG2           SET APT AND                 
+                                         ;7933  ;                                                       <CR>.NE.<CR><LF>            
+                                         ;7934  ;               OUTPUT                  STEPC           1(VALUE FOR FUTURE USE)     
+                                         ;7935  ;               RESOURCES               ERRCOD          CHECK READY BIT             
+                                         ;7936  ;                                       CRAR            NEED FOR STATUS,XMIT        
+                                         ;7937  ;               NO SUBROUTINES                                                      
+                                         ;7938  ;****************************************************************************       
+                                         ;7939                                                                                      
+                                         ;7940  9F4:    ;*********FORCE ADDRESS*********;                                           
+                                         ;7941  CN.TYPE.CHAR:                                                                       
+                                         ;7942          ;0------------------------------;                                           
+                                         ;7943          CRAR_ZLIT16[40],                ;CRAR GETS 1                                
+U 09F4, 0580,0D37,0032,0247,009F,6       ;7944          NEXT/CN.TD.CHK.READY                                                        
+                                         ;7945                                                                                      
+                                         ;7946  9F5:    ;*********FORCE ADDRESS*********.                                           
+                                         ;7947  CN.TYPE.CHAR.RET:                                                                   
+                                         ;7948          ;1------------------------------;                                           
+U 09F5, 0580,0C37,00B0,0907,0000,1       ;7949          STEPC_ZLIT0[1],RETURN [1]       ;STEPC GETS 1 RETURN                        
+                                         ;7950                                                                                      
+                                         ;7951  =0                                                                                  
+                                         ;7952  CN.TD.CHK.READY:                                                                    
+                                         ;7953          ;0------------------------------;                                           
+                                         ;7954          M[ERRCOD]_CONREGS,              ;FRRCOD GETS STATUS+JUNK                    
+U 09F6, 0886,B036,4030,03C7,00A2,B       ;7955          NEXT/CN.TD.IS.IT.READY          ;READS XCSR IN BIT 23                       
+                                         ;7956                                                                                      
+                                         ;7957          ;1------------------------------;                                           
+U 09F7, 0980,0D37,0030,0247,00A2,C       ;7958          CRAR_ZLIT16[0],NEXT/CN.TD.XMIT  ;CRAR GETS 0 TRANSMIT                       
+                                         ;7959                                                                                      
+                                         ;7960  CN.TD.IS.IT.READY:                                                                  
+                                         ;7961          ;-------------------------------.                                           
+                                         ;7962          WB_M[ERRC0D].AND.ZLIT16[80],    ;XMIT READY?                                
+U 0A2B, 0980,BD12,0A74,0047,009F,6       ;7963          WX.NE.0?,NEXT/CN.TD.CHK.READY   ;                                           
+                                         ;7964                                                                                      
+                                         ;7965  CN.TD.XMIT:                                                                         
+                                         ;7966          ;-------------------------------;                                           
+                                         ;7967          CONREGS_M[TEMP5].RR.16,         ;XMIT DATA                                  
+U 0A2C, 0C80,53B7.0490,O2C7,0088,B       ;7968          FLAG2?                          ;APT?                                       
+                                         ;7969                                                                                      
+                                         ;7970  =0**                                                                                
+                                         ;7971  CN.TD.XMIT.T:                                                                       
+                                         ;7972          ;0**----------------------------; NOT APT, CHECK FOR <CR>                   
+                                         ;7973          WB_M[TFMP5]-ZLIT0[0D],          ;TYPING A <CR>?                             
+                                         ;7974          WX.EQ.0?,                       ;=0?                                        
+U 088B, 0580,5C10,0A30,6847,089F,8 384*  ;7975          NEXT/CN.TD.DEC.STEPC            ;                                           
+                                         ;7976                                                                                      
+                                         ;7977          ;1**----------------------------; APT, DON'T CHANGE <CR> TO <CR><LF>        
+U 088F, 0C86,6001 0031 4047,009F,8       ;7978          M[TEMP6]_MB+R[TEMP5]            ; COMPUTE CHECKSUM FOR APT UNLOAD           
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

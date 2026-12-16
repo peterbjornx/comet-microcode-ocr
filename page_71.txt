@@ -50,7 +50,7 @@
 ;2498           .SET/IRDX.R1L=0000                                                                                                  
 ;2499           .SET/IRDX.R1H=03EA                                                                                                  
 ;2500           .SET/IRDX.R2L=0000                                                                                                  
-;2501           .SET/IRDX.R2H=O3EA                                                                                                  
+;2501           .SET/IRDX.R2H=03EA                                                                                                  
 ;2502                                                                                                                               
 ;2503                                                                                                                               
 ;2504                                                                                                                               

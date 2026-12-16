@@ -4,45 +4,45 @@
 ;1518   .TOC "  Micro Level Charts              : Compatability Mode Condition Codes"                                               
 ;1519                                                                                                                               
 ;1520   ; CLOPS are not valid During any micro cycle that follows an IRD1. Because of this, they cannot be used in any of the micro 
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+;1521   ; instructions that are pointed to by the IRD1 entries in the Compatibility mode rom.                                       
+;1522                                                                                                                               
+;1523   ; NOTE 1 : 'SIGN', 'WX'. 'OV', 'CRY'. ARE ALL FUNCTIONS OF DSIZE                                                            
+;1524   ; NOTE 2 : (SIGN.XOR.OV).OR.CRY                                                                                             
+;1525                                                                                                                               
+;1526   ; +--------------+----.---+-----------------+-------------+----------------+-------+                                        
+;1527   ; | INSTRUCTICN  |   N    |        Z        |      V      |       C        | CCOPx |                                        
+;1528   ; +--------------+--- ----+-----------------+-------------+----------------+-------+                                        
+;1529   ; | ADC(B)       | SIGN   | WX.EQ.0         | OV          | CRY            |   1   |                                        
+;1530   ; | ADD          | SIGN   | WX.EQ.0         | OV          | CRY            |   1   |                                        
+;1531   ; | ASH          | SIGN   | WX.EQ.0         | 0           | 0              |   1   |                                        
+;1532   ; | ASHC         | SIGN   | WX.EQ.0         | 0           | 0              ;   1   |                                        
+;1533   ; |              | SIGN   | (WX.EQ.0).AND.Z | 0           | C              |   2   |                                        
+;1534   ; | ASL          | SIGN   | WX.EQ.0         | N.XOR.C(fN) | WB<31 16>.NE.0 |   2   |                                        
+;1535   ; | ASLB         | SIGN   | WX.EQ.0         | N.XOR.C(IN) | WB<31 8>.NE.0  |   2   |                                        
+;1536   ; | ASR(B)       | SIGN   | WX.EQ.0         | N.XOR.C(IN) | WB<31>         |   1   |                                        
+;1537   ; | BI(T,S,C)(B) | SIGN   | WX.EQ.0         | 0           | C              |   1   |                                        
+;1538   ; | CLR(B)       | SIGN   | WX.EQ.0         | 0           | 0              |   1   |                                        
+;1539   ; | CMP(B)       | SIGN   | WX.EQ.0         | OV          | .NOT.CRY       |   2   |                                        
+;1540   ; | COM(B)       | SIGN   | WX.EQ.0         | OV          | .NOT.CRY       |   2   |                                        
+;1541   ; | DEC(B)       | SIGN   | WX.EQ.0         | OV          | C              |   1   |                                        
+;1542   ; | DIV          | SIGN   | WX.EQ.0         | OV          | CRY            |   1   |                                        
+;1543   ; | INC(B)       | SIGN   | WX.EQ.0         | OV          | C              |   1   |                                        
+;1544   ; | MFP(I,D)     | SIGN   | WX.EQ.0         | 0           | C              |   1   |                                        
+;1545   ; | MTP(I,D)     | SIGN   | WX.EQ.0         | 0           | C              |   1   |                                        
+;1546   ; | MOV(B)       | SIGN   | WX.EQ.0         | 0           | C              |   1   |                                        
+;1547   ; | MUl          | SIGN   | WX.EQ.0         | 0           | 0              |   1   |                                        
+;1548   ; |              | NOTE 2 | (WX.EQ.O).AND.Z | 0           | WB<L>.NE.0     |   2   |                                        
+;1549   ; | NEG(B)       | SIGN   | WX.EQ.0         | OV          | .NOT.CRY       |   2   |                                        
+;1550   ; | ROL          | SIGN   | WX.EQ.0         | N.XOR.C(IN) | WB<31:16>.NE.0 |   2   |                                        
+;1551   ; | POlB         | SIGN   | WX.FQ.0         | N.XOR.C(IN) | WB<31:8>.NE.0  |   2   |                                        
+;1552   ; | ROR(B)       | SIGN   | WX.EQ.0         | N.XOR.C(IN) | WB<31>         |   1   |                                        
+;1553   ; | SBC(B)       | SIGN   | WX.EQ.0         | OV          | .NOT.CRY       |   2   |                                        
+;1554   ; | SUB          | SIGN   | WX.EQ.0         | OV          | .NOT.CRY       |   2   |                                        
+;1555   ; | SWAB         | SIGN   | WX.EQ.0         | 0           | 0              |   1   |                                        
+;1556   ; | SXT          | SIGN   | WX.EQ.0         | 0           | C              |   1   |                                        
+;1557   ; | TST(B)       | SIGN   | WX.EQ.0         | 0           | 0              |   1   |                                        
+;1558   ; | XOR          | SIGN   | WX.EQ.0         | 0           | C              |   1   |                                        
+;1559   ; +--------------+--------+-----------------+-------------+----------------+-------+                                        
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

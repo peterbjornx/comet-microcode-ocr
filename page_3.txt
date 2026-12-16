@@ -44,7 +44,7 @@
 ; 8997          Integer, Logical, & Address     : EMUL without FPA                                                                  
 ; 9073          Integer, Logical, & Address     : EMUL with FPA                                                                     
 ; 9126          Integer, Logical, & Address     : MULSUB.MDR_O                                                                      
-; 9243          Integer, Log|cal, & Address     : DIV                                                                               
+; 9243          Integer, Logical, & Address     : DIV                                                                               
 ; 9342          Integer, Logical, & Address     : EDIV                                                                              
 ; 9528          Integer, Logical, & Address     : DIVSUB                                                                            
 ; 9654          Integer, Logical, & Address     : ASH                                                                               

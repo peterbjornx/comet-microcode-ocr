@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.OO, Clock rate = 160ns                  Page  199
+;    CONSOL.MIC              Console Command Parser             :       CN.TYPE.CHAR                                                
+                                                                                                                                    
+                                         ;7979  =0                                                                                  
+                                         ;7980  CN.TD.DEC.STEPC:                                                                    
+                                         ;7981          ;0------------------------------;                                           
+U 09F8, 0C80,0036,4330,0047,009F,4       ;7982          DBZ STEPC?,NEXT/CN.TYPE.CHAR    ;NOT <CR> TYPE AGAIN OR FINISHED?           
+                                         ;7983                                                                                      
+                                         ;7984          ;1------------------------------;                                           
+                                         ;7985          M[TEMP5]_ZLITO[0A],             ;YES <CR> TYPE LINE FFFD                    
+U 09F9, 0586,5C37,0030,5047,009F,4       ;7986          NEXT/CN.TYPE.CHAR               ;NEXT TIME THRU CHAR=A NOT D(<CR>)          
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

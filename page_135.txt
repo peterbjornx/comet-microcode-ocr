@@ -1,4 +1,4 @@
-;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160                    Page  135
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  135
 ;      INIT.MIC              Power Up                   : Power Up                                                                  
                                                                                                                                     
                                          ;5360  =0000                                                                               
@@ -7,7 +7,7 @@ U 0802, 0884,05B7,0035,4047,0080,6       ;5362          R[R5]_0,NEXT/BO.BOOT    
                                          ;5363                                                                                      
                                          ;5364          ;0011---------------------------;                                           
                                          ;5365          M[FPDOFFSET]_ZLIT0[11],         ; SET HALT CODE                             
-U 0803, 0586,CC37,0030,8847,0000,1       ;5366          NEXT/CN.CONS0LE                 ; AND GO TO CONSOLE                         
+U 0803, 0586,CC37,0030,8847,0000,1       ;5366          NEXT/CN.CONSOLE                 ; AND GO TO CONSOLE                         
                                          ;5367                                                                                      
                                          ;5368  BO.ACTION_SWITCH:                                                                   
                                          ;5369          ;0100---------------------------; RESTART/BOOT                              
@@ -22,18 +22,18 @@ U 0805, 0084,C592,4037,0047,0487,4       ;5376          PUSH,NEXT/BO.FIND_RPB_SU
                                          ;5378  BO.BOOT:                                                                            
                                          ;5379          ;0110---------------------------; BOOT                                      
                                          ;5380          WB_RNUM,                        ; TEST FLAG FOR /X COMMAND                  
-U O806, 0881,C036,42B0,0047,0080,C       ;5381          WB<O>?,NEXT/BO.BOOT1            ; (RUNM BIT 0) 0=NO 1=YES                   
+U 0806, 0881,C036,42B0,0047,0080,C       ;5381          WB<0>?,NEXT/BO.BOOT1            ; (RUNM BIT 0) 0=NO 1=YES                   
                                          ;5382                                                                                      
                                          ;5383          ;0111---------------------------; HALT                                      
                                          ;5384          M[FPDOFFSET]_ZLIT0[16],         ; SET HALT CODE                             
 U 0807, 0D86,CC37,0030,B047,0000,1       ;5385          NEXT/CN.CONSOLE                 ; AND LET THE USER DECIDE WHAT TO DO        
                                          ;5386                                                                                      
                                          ;5387          ;1000---------------------------;                                           
-                                         ;5388          WB_M MDR],                      ; CHECK WARM START BIT                      
+                                         ;5388          WB_M[MDR],                      ; CHECK WARM START BIT                      
 U 0808, 0881,2592,42B0,0047,0082,2       ;5389          WB<0>?,NEXT/BO.R-B_WARM_CHECK   ;                                           
                                          ;5390                                                                                      
                                          ;5391          ;1001---------------------------;                                           
-                                         ;5392          WB_M MDR],                      ; CHECK WARM START BIT                      
+                                         ;5392          WB_M[MDR],                      ; CHECK WARM START BIT                      
 U 0809, 0881,2592,42B0,0047,0080,A       ;5393          WB<0>?,NEXT/BO.R-H_WARM_CHECK   ;                                           
                                          ;5394  =                                                                                   
                                          ;5395  =0                                                                                  

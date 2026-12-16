@@ -1,60 +1,60 @@
+;    CMT098.MCX              MICR02  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  152
+;    CONSOL.MIC              Console Command Parser             : Console Resource Usage                                            
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6028  .TOC "  Console Command Parser          ; Console Resource Usage"'                  
+                                         ;6029                                                                                      
+                                         ;6030  ;*****************************************************************************      
+                                         ;6031  ;       Resources (unless otherwise noted these resource assignments apply to       
+                                         ;6032  ;                  all console microcode)                                           
+                                         ;6033  ;               TEMP0           Counter for number buffer 0.                        
+                                         ;6034  ;               TEMP1           Number buffer 0 (BUF0).                             
+                                         ;6035  ;               TEMP2           Counter for number buffer 1.                        
+                                         ;6036  ;               TEMP3           Number buffer 1 (BUF1).                             
+                                         ;6037  ;               TEMP5           Character to be typed or last char read.            
+                                         ;6038  ;               TEMP6           Command code and switch flags.                      
+                                         ;6039  ;               TEMP6<0>        0 if current command needs space switch             
+                                         ;6040  ;               TEMP6<1>        0 if current command needs size switch              
+                                         ;6041  ;               TEMP6<2>        0 if current command needs BUF0 number              
+                                         ;6042  ;               TEMP6<3>        0 if current command needs BUF1 number              
+                                         ;6043  ;               TEMP6<8>        0 if currenc command needs number switch            
+                                         ;6044  ;               TEMP6<9>        0 if current command needs X switch                 
+                                         ;6045  ;               TEMP6<7.4>      O - EXAMINE                                         
+                                         ;6046  ;                               1 - DEPOSIT                                         
+                                         ;6047  ;                               2 - HALT                                            
+                                         ;6048  ;                               3 - NEXT                                            
+                                         ;6049  ;                               4 - CONTINUE                                        
+                                         ;6050  ;                               5 - START                                           
+                                         ;6051  ;                               7 - BOOT                                            
+                                         ;6052  ;                               8 - EXAMINE PSL                                     
+                                         ;6053  ;                               9 - DEPOSIT PSL                                     
+                                         ;6054  ;                               A - X BINARY TRANSFER                               
+                                         ;6055  ;                               B - INIIIALIZE                                      
+                                         ;6056  ;                               D - TEST                                            
+                                         ;6057  ;               TEMP7           Checksum of characters read from console            
+                                         ;6058  ;               MTEMP8          Current space switch value                          
+                                         ;6059  ;               RTEMP8          Saved space switch for delete                       
+                                         ;6060  ;               MTEMP9          Current size switch value                           
+                                         ;6061  ;               RTEMP9          saved size switch for delete                        
+                                         ;6062  ;               RTEMP10         Default next address                                
+                                         ;6063  ;               RTEMP12         Save PSL                                            
+                                         ;6064  ;               RTEMP13         Save initial MME value                              
+                                         ;6065  ;               RTMPGPR         Copy of PC for examine/deposit via RNUM 15          
+                                         ;6066  ;               Q               Save adiustment to RTEMP10 for '*' as address       
+                                         ;6067  ;               STEPC           # of times for CN.TYPE.CHAR to type the             
+                                         ;6068  ;                               character in TEMP5                                  
+                                         ;6069  ;                                                                                   
+                                         ;6070  ;               FLAG0           0 if current number buffer is BUF0                  
+                                         ;6071  ;                               1 if current number buffer is BUF1                  
+                                         ;6072  ;               FLAG1           0 normal                                            
+                                         ;6073  ;                               1 signal to CN.GET.NUMBER that next                 
+                                         ;6074  ;                                  character has already been read                  
+                                         ;6075  ;               FLAG2           0 normal (no+ APT)                                  
+                                         ;6076  ;                               1 binary transfer mode                              
+                                         ;6077  ;               FLAG3           0 normal (not BOOT command)                         
+                                         ;6078  ;                               1 BOOT command needs device type                    
+                                         ;6079  ;               MM.NOINT        0 normal                                            
+                                         ;6080  ;                               1 Iast character typed was <rubout>                 
+                                         ;6081  ;*****************************************************************************      
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

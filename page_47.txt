@@ -1,57 +1,57 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   47
+;    CHARTS.MIC              Micro Level Charts         : BUT/UVCTR Chart                                                           
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+;1413   .TOC "  Micro Level Charts              : BUT/UVCTR Chart"                                                                  
+;1414                                                                                                                               
+;1415                                                                                                                               
+;1416   ; BUT/UVCTR is not valid During any micro cycle that follows an IRD1.                                                       
+;1417   ; Because of this, it cannot be used in any of the micro instructions that are pointed to by the IRD1 rom.                  
+;1418                                                                                                                               
+;1419   ;                      +---------------------------+--------------------------+------------------+------------------+       
+;1420   ;                      |                           |                          |                  |                  |       
+;1421   ;                      |         UVCTR<3>          |         UVCTR<2>         |     UVCTR<1>     |     UVCTR<0>     |       
+;1422   ;                      |                           |                          |                  |                  |       
+;1423   ;  +-------------------+---------------------------+--------------------------+------------------+------------------+       
+;1424   ;  |                   |                           |                          |                  |                  |       
+;1425   ;  | BUS/PRB.RD        |                           |                          |                  |                  |       
+;1426   ;  | BUS/PRB.RD.MODE   |                           |                          |                  |                  |       
+;1427   ;  | BUS/PRB.WR        |  PBOK.AND.V.AND.AC).OR.PA | M.AND. (V.AND.AC).OR.PA) |     V.OR.PA      | (AC.AND.V).OR.PA |       
+;1428   ;  | BUS/PRB.WR.MODE   |                           |                          |                  |                  |       
+;1429   ;  |                   |                           |                          |                  |                  |       
+;1430   ;  +-------------------+---------------------------+--------------------------+------------------+------------------+       
+;1431   ;  |                   |                           |                          |                  |                  |       
+;1432   ;  | BUS/PRB.RD.PTE    |                           |                          |                  |                  |       
+;1433   ;  | BUS/PRB.RD.PTE.K  |             0             |      M.AND.V.AND.AC      |     V.AND.AC     |        AC        |       
+;1434   ;  | BUS/PRB.WR.PTE    |                           |                          |                  |                  |       
+;1435   ;  |                   |                           |                          |                  |                  |       
+;1436   ;  +-------------------+---------------------------+--------------------------+------------------+------------------+       
+;1437   ;  |                   |                           |                          |                                     |       
+;1438   ;  | WCTRL/UVCTR_CM.IS |             1             |         PSL<IS>          |               PSL<CUR>              |       
+;1439   ;  |                   |                           |                          |                                     |       
+;1440   ;  +-------------------+---------------------------+--------------------------+-------------------------------------+       
+;1441   ;  |                   |                           |                          |                                     |       
+;1442   ;  |                   |                           |                          |   0 = REI Check Ok                  |       
+;1443   ;  | WCTRL/REICHK and  |             1             |           0              |   1 = REI Check Ok & AST Pending    |       
+;1444   ;  | Wbus = Saved Psl  |                           |                          |   2 = REI Check is not Ok           |       
+;1445   ;  |                   |                           |                          |   3 = REI Check is not Ok           |       
+;1446   ;  |                   |                           |                          |                                     |       
+;1447   ;  +-------------------+---------------------------+--------------------------+-------------------------------------+       
+;1448   ;  |                   |                           |                                                                |       
+;1449   ;  | WCTRL is not      |                           |                     0 = Soft Interrupt                         |       
+;1450   ;  | UVCTR_CM.IS or    |                           |                     1 = Console Interrupt                      |       
+;1451   ;  | REICHK(see above) |                           |                     2 = Unibus Interrupt                       |       
+;1452   ;  |                   |             1             |                     3 = Interval Timer Interrupt               |       
+;1453   ;  | BUS is not one    |                           |                     4 = Corrected Memory Interrupt             |       
+;1454   ;  | the Probe Micro   |                           |                     6 = Write Bus Error Interrupt              |       
+;1455   ;  | Orders(see above) |                           |                     7 = Power Fail Interrupt                   |       
+;1456   ;  |                   |                           |                                                                |       
+;1457   ;  +-------------------+---------------------------+----------------------------------------------------------------+       
+;1458   ;                                                                                                                           
+;1459   ;  Legend : M    = PTE Modify Bit                                                                                           
+;1460   ;           V    = 1 if valid PTE                                                                                           
+;1461   ;           AC   = 1 if Access Allowed                                                                                      
+;1462   ;           PBOK = 1 if Not Crossing a Page Boundry                                                                         
+;1463   ;           PA   = 1 if Memory Mapp1ng is not Enabled                                                                       
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

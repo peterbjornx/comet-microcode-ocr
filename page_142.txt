@@ -1,60 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  144
+;      INIT.MIC              Boot                                 Find RPB Sub                                                      
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;5766  =0                                                                                  
+                                         ;5767  BO.CHECK_RESTART_ADDRESS:                                                           
+                                         ;5768          ;0------------------------------;                                           
+U 085E, 0080,0036,4030,0047,0085,A       ;5769          NEXT/BO.BAD_RPB                 ; TRY AGAIN                                 
+                                         ;5770                                                                                      
+                                         ;5771          ;1------------------------------;                                           
+U 085F, 0480,0036,4030,0047,0086,2       ;5772          NEXT/BO.READ_RESTART_ROUTINE    ; ADDRESS OK                                
+                                         ;5773  =0                                                                                  
+                                         ;5774  BO.CSUM_RESTART_ROUTINE:                                                            
+                                         ;5775          ;0------------------------------;                                           
+                                         ;5776          R[TEMPO]_M[MDR]+RB,             ; DO CHECKSUM                               
+U 0860, 0085,2001.0030,0047,0087,6       ;5777          NEXT/BO.DEC_CSUM_COUNTER        ;                                           
+                                         ;5778                                                                                      
+                                         ;5779          ;1------------------------------;                                           
+U 0861. 0080,0036,4030,0047,0087,8       ;5780          NEXT/BO.BAD_RPB1                ; CATCH THE MACHINE CHECK                   
+                                         ;5781                                                                                      
+                                         ;5782  BO.DEC_CSUM_COUNTER:                                                                
+                                         ;5783          ;-------------------------------;                                           
+                                         ;5784          M[TEMP1]_MB-ZLIT0[1],           ; DEC NUMBER 0F WORDS TO CHECKSUM           
+U 0876, 0586,1010,0A30,0847,0886,2 384*  ;5785          WX.EQ.0?                        ; ALL DONE                                  
+                                         ;5786  =0                                                                                  
+                                         ;5787  BO.READ_RESTART_ROUTINE:                                                            
+                                         ;5788          ;0------------------------------;                                           
+                                         ;5789          READ,SIZE[LONG],                ; START READING RESTART ROUTINE             
+                                         ;5790          VA_VA+4,                        ; POINT TO NEXT WORD                        
+U 0862, 0080,0036,4020,0450,0086,0       ;5791          NEXT/BO.CSUM_RESTART_ROUTINE    ; IF THIS READ FAILS CONTROL WILL BE        
+                                         ;5792                                          ; PASSED THROUGH SLOT 5 OF MACH CHECK       
+                                         ;5793                                          ; DISPATCH TABLE                            
+                                         ;5794                                                                                      
+                                         ;5795          ;1------------------------------; ALL DONE READING RESTART ROUTINE          
+U 0863, 0180,0C31,0030,44A7,0087,7       ;5796          VA_D+ZLIT0[8]                   ; GET ADDRESS OF CHECKSUM WORD              
+                                         ;5797                                                                                      
+                                         ;5798          ;-------------------------------;                                           
+                                         ;5799          READ,SIZE[LONG],                ; READ CHECKSUM WORD                        
+U 0877, 0880,0036,4020,0450,0086,4       ;5800          VA_VA+4                         ; POINT VA TO WARM START BIT                
+                                         ;5801                                          ; IF THIS READ FAILS CONTROL WILL BE        
+                                         ;5802                                          ; PASSED THROUGH SLOT 5 OF MACH CHECK       
+                                         ;5803                                          ; DISPATCH TABLE                            
+                                         ;5804                                                                                      
+                                         ;5805  =0      ;0------------------------------;                                           
+                                         ;5806          WB_M[MDR]-R[TEMP0],             ; CHECK CHECKSUM                            
+U 0864, 0081,2000,0A30,0047,0886,6 345*  ;5807          WX.EQ.0?,NEXT/BO.CHECK_CHECKSUM ;                                           
+                                         ;5808                                                                                      
+                                         ;5809          ;1-----------------------------;                                            
+U 0865, 0C80,0036,4030,0047,0087,8       ;5810          NEXT/BO.BAD_RPB1                ; CATCH THE MACHINE CHECK                   
+                                         ;5811  =0                                                                                  
+                                         ;5812  BO.CHECK_CHECKSUM:                                                                  
+                                         ;5813          ;0------------------------------;                                           
+U 0866, CC80,0036,4030,0047,0085,A       ;5814          NEXT/B0.BAD_RPB                 ; CONTINUE LOOKING                          
+                                         ;5815                                                                                      
+                                         ;5816          ;1------------------------------;                                           
+                                         ;5817          READ,SIZE[LONG],                ; CEI WARM START BIT                        
+U 0867, 0C80,0036,40A0,0050,0000,4       ;5818          RETURN [+4]                     ; IF THIS READ FAILS CONTROL WILL BE        
+                                         ;5819                                          ; PASSED THROUGH SLOT 5 OF MACH CHECK       
+                                         ;5820                                          ; DISPATCH TABLE                            
                                                                                                                                     
                                                                                                                                     

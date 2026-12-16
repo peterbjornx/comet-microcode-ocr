@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICR02  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page 1129
+;    UVERFY.MIC              MICRO VERIFY                       : R-BUS, W-BUS, D-REG TEST                                          
+                                                                                                                                    
+                                         ;46236 MV.RWBUS.FLOAT1.10:                                                                 
+                                         ;46237         ;-------------------------------;                                           
+                                         ;46238         Q_D.XOR.(M[TEMP8].RL.P),        ; COMPARE ALP AND SUPROT TEST VALUES        
+U 17A2, 0C80,8873,5A30,0047,0964,C 325*  ;46239         WX.EQ.0?                        ;                                           
+                                         ;46240 =0                                                                                  
+                                         ;46241 MV.ERR.605:                                                                         
+                                         ;46242         ;0------------------------------; BAD D-REG OR SUPROT                       
+U 164C, 0D80,0C37,0030,0487,003E,F       ;46243         PC_ZLIT0[000],NEXT/MV.ERROR     ;                                           
+                                         ;46244                                                                                     
+                                         ;46245         ;1------------------------------; COMPARE OK                                
+                                         ;46246         D_Q_D.XOR.R[TEMP8],             ;TEST R&WBUS(RTMP8 WAS WRITTEN VIA WBUS)    
+U 164D, 0C80,0023,7A32,O047,0165,C       ;46247         WX.EQ.0?                        ; QREG=DREG=00000000                        
+                                         ;46248 =0                                                                                  
+                                         ;46249 MV.ERR.606:                                                                         
+                                         ;46250         ;0------------------------------; BAD RBUS OR WBUS                          
+U 165C, 0980,0C37,0030,0C87,0O3E,F       ;46251         PC_ZLIT0[001],NEXT/MV.ERROR     ;                                           
+                                         ;46252                                                                                     
+                                         ;46253         ;1------------------------------; COMPARE OK    STEPCNTR=STEPCNTR-1         
+U 165D, 0C80,0036,4330,0047,0164,8       ;46254         DBZ STEPC?,NEXT/MV.RWBUS.FLOAT1 ;                                           
+                                         ;46255                                                                                     
+                                         ;46256         ;*****END LOOP LP1******;                                                   
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

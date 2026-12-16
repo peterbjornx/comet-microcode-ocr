@@ -7,7 +7,7 @@
 ;5256   .NOCREF                                                                                                                     
 ;5257                                                                                                                               
 ;5258   .ICODE                                                                                                                      
-;5259   FPD [][] [][]           "FOP/@1,FPD/<.SHIFT[<.AND[<NEXT/@2>,3F8]>,-3]>,FFOP/@3,FPD.FPA/<.SHIFT[<.AND[<NEXT/@4>,3F8]>,-3 >,  
+;5259   FPD [][] [][]           "FOP/@1,FPD/<.SHIFT[<.AND[<NEXT/@2>,3F8]>,-3]>,FFOP/@3,FPD.FPA/<.SHIFT[<.AND[<NEXT/@4>,3F8]>,-3]>,  
 ;5260                            VFPD/<.EQL[0,  <.AND[<NEXT/@2>,3C07]>,  <.AND[<NEXT/@4>,3C07]>  ]>"                                
 ;5261                                                                                                                               
 ;5262   IRD1[][] [][]           "IOP/@1,IRD1/<.SHIFT[<.AND[<NEXT/@2>,3F8]>,-3]>,IFOP/@3,IRD1.FPA/<.SHIFT[<.AND[<NEXT/@4>,3F8]>,-3]>,

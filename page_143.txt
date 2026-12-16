@@ -1,17 +1,17 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  145
+;      INIT.MIC              Boot                               : Find RPB Sub                                                      
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;5821  BO.BAD_RPB1:                                                                        
+                                         ;5822          ;-------------------------------;                                           
+                                         ;5823          WB_M[VA].AND.ZLIT16[80],        ; SEE IF BEYOND PHYSICAL MEMORY YET         
+U 0878, 0581,BD12,0A74,0047 0085,6       ;5824          WX.NE.0?,NEXT/BO.READ_RPB_HEADER;                                           
+                                         ;5825                                                                                      
+                                         ;5826  .CHANGE/INIT=0                                                                      
+                                         ;5827  ; *********** THIS WORD GOES INTO MACH CHECK DISPATCH TABLE SLOT #5                 
+                                         ;5828  ;       ;-------------------------------;                                           
+                                         ;5829  ;       VA_Q_D_D+ZLIT8[2],              ; POINT TO NEXT PAGE                        
+                                         ;5830  ;       RETURN [+1]                     ;                                           
+                                         ;5831  ; ***********                                                                       
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

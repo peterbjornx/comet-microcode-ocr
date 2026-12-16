@@ -40,19 +40,19 @@
 ;2688           ANDNOT.OD=0E    ;A.AND.(.NOT.B)         OUTPUT DISABLE                                                              
 ;2689           NOTAND.OD=0F    ;(.NOT.A).AND.B         OUTPUT DISABLE                                                              
 ;2690                                                                                                                               
-;2691   ALUSHF/=<62:60>         ;ALP SHIFT-IN CONTROL_WHEN MUX DOES NOT SELECT S ROT AND P OR S LATCH IS NOT MODIFIED               
+;2691   ALUSHF/=<62:60>         ;ALP SHIFT-IN CONTROL WHEN MUX DOES NOT SELECT S ROT AND P OR S LATCH IS NOT MODIFIED               
 ;2692                           ;ALU      Q                                                                                         
 ;2693           ;HARD DFFAULT   ; 0       0                                                                                         
 ;2694           ZERO=0          ; 0       0                                                                                         
 ;2695           ONE=1           ; 1       1                                                                                         
 ;2696           SHF=2           ;(SHIFT ALU'Q)  (SEF TABLE 1)                                                                       
 ;2697           ROT=3           ;(ROT   ALU'Q)  (SEE TABLE 1)                                                                       
-;2698           ALUO.Q1=4       ; 0       1                                                                                         
+;2698           ALU0.Q1=4       ; 0       1                                                                                         
 ;2699           ALU1.Q0=5       ; 1       0                                                                                         
-;2700           WBUS30=6        ;WBUS<30> WBUS 30>                                                                                  
+;2700           WBUS30=6        ;WBUS<30> WBUS<30>                                                                                  
 ;2701           PSLC=7          ;PSL<C>   PSL<C>                                                                                    
 ;2702                                                                                                                               
-;2703   ALUXM/=<63:63>          ;MBUS SIGN/ZERO FXT_CONTOL                                                                          
+;2703   ALUXM/=<63:63>          ;MBUS SIGN/ZERO EXT CONTOL                                                                          
 ;2704           ZERO=0          ;ZERO EXTEND MBUS                                                                                   
 ;2705           SIGN=1          ;SIGN EXTEND MBUS                                                                                   
                                                                                                                                     

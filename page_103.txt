@@ -26,7 +26,7 @@
 ;3765   SET FPD                         "MISC/SET.FPD"                                                                              
 ;3766   SET GFLOAT(FLAG4)               "MISC/SET.MMNOINT"                                                                          
 ;3767   SET MM.NOINT                    "MISC/SET.MMNOINT"                                                                          
-;3768   SFT MOPZERO(FLAG1)              "MISC/SET.FLAG1"                                                                            
+;3768   SET MOPZERO(FLAG1)              "MISC/SET.FLAG1"                                                                            
 ;3769   SET MUL1(FLAG2)                 "MISC/SET.FLAG2"                                                                            
 ;3770   SET MUL2(FLAG3)                 "MISC/SET.FLAG3"                                                                            
 ;3771   SET OPZERO(FLAG3)               "MISC/SET.FLAG3"                                                                            
@@ -37,10 +37,10 @@
 ;3776   SET SAMESIGN(FlAG4)             "MISC/SET.MMNOINT"                                                                          
 ;3777   SET SIGN(FLAG0)                 "MISC/SET.FLAG0"                                                                            
 ;3778   SET STACK FLAG                  "MISC/SET.STACKFLG"                                                                         
-;3779   SFT SUB(FLAG1)                  "MISC/SET.FLAG1"                                                                            
+;3779   SET SUB(FLAG1)                  "MISC/SET.FLAG1"                                                                            
 ;3780   SET UNDER(FLAG3)                "MISC/SET.FLAG3"                                                                            
 ;3781   SET V                           "CCMISC/SETV.CCBR_SIGND"                                                                    
-;3782   SFT WRITE(FLAG1)                "MISC/SET.FLAG1"                                                                            
+;3782   SET WRITE(FLAG1)                "MISC/SET.FLAG1"                                                                            
 ;3783   SIZE[]                          "VSIZE/1,DTYPE/@1"                                                                          
                                                                                                                                     
                                                                                                                                     

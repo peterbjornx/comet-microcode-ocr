@@ -5,7 +5,7 @@
 ;2843                                                                                                                               
 ;2844                                                                                                                               
 ;2845   CC/=<32:31>,.DEFAULT=0                                          ;CC CONTROL               CCBR CONTROL                      
-;2846           NOP.CCBR SIGND=0,               .VALIDITY=<V071>        ;NOP                      SIGNED COMPARE                    
+;2846           NOP.CCBR_SIGND=0,               .VALIDITY=<V071>        ;NOP                      SIGNED COMPARE                    
 ;2847           NOP.CCBR_ALUS=3                                         ;NOP                      ALU STATE LATCHES                 
 ;2848           CCOP1.CCBR_SIGND=1,             .VALIDITY=<V070>        ;CC OP 1                  SIGNED COMPARE                    
 ;2849           CCOP2.CCBR_SIGND=2,             .VALIDITY=<V070>        ;CC OP 2                  SIGNED COMPARE                    

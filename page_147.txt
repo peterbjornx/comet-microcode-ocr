@@ -1,35 +1,35 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CL0KX Rev 13.00, Clock rate = 160ns                  Page  149
+;      INIT.MIC              Init                               :       IN.CLR.CACHE.ROUT                                           
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;5979  .TOC "  Init                            :       IN.CLR.CACHE.ROUT"                  
+                                         ;5980  ;******************************************************************************     
+                                         ;5981  ;                       IN.CLR.CACHE.ROUT                                           
+                                         ;5982  ;               RESOURCES               DREG                                        
+                                         ;5983  ;                                       VA                                          
+                                         ;5984  ;               OUTPUT                  CLEARED CACHE                               
+                                         ;5985  ;******************************************************************************     
+                                         ;5986  =00                                                                                 
+                                         ;5987  =01                                                                                 
+                                         ;5988  IN.CLR.CACHE.ROUT:                                                                  
+                                         ;5989          ;01-----------------------------;                                           
+                                         ;5990          PUSH,                           ;                                           
+                                         ;5991          D_ZLIT8[4],                     ;TB AT END,CLEAR CACHE                      
+U 084D, 0180,0DB7,2030,2047,0487,B       ;5992          NEXT/IN.VA_0                    ;CALL VA GETS 0 RET+1                       
+                                         ;5993                                          ;D GETS 1O24                                
+                                         ;5994                                                                                      
+                                         ;5995  IN.CLR.CACHE:                                                                       
+                                         ;5996          ;10-----------------------------;                                           
+                                         ;5997          VA_VA+4 CLEAR CACHE,            ;CLEAR CACHE                                
+U 084E, 0181,BC11,0030,25A7,0088,2       ;5998          NEXT/IN.DEC.D                   ;VA GETS VA+4                               
+                                         ;5999                                                                                      
+                                         ;6000          ;11-----------------------------;                                           
+U 084F, 0880,0036,40B0,0047,0000,1       ;6001          RETURN [1]                      ;RETURN+1                                   
+                                         ;6002                                                                                      
+                                         ;6003  IN.DEC.D:                                                                           
+                                         ;6004          ;-------------------------------;                                           
+                                         ;6005          COMPLETE CPU BUS CYCLES,        ;AVOID MACHINE HANG CLEARING CACHE          
+                                         ;6006          D_D-ZLIT0[1],                   ;D GETS D-1                                 
+U 0882, 0180,0C30,2A30,0857,0884,E 384*  ;6007          WX.EQ.0?,NEXT/IN.CLR.CACHE      ;                                           
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

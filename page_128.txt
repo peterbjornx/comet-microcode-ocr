@@ -5,15 +5,15 @@
 ;5066   WB_SEXT(XB) PC_PC+2             "MSRC/XB.PC_PC+I,RSRC/ZERO,ALUXM/SIGN,ALU/OR,ISTRM/ISIZE_DSIZE,VSIZE/1,DTYPE/WORD"          
 ;5067   WB_SEXT(XB)-R[] PC_PC+1         "MSRC/XB.PC_PC+I,RSRC/@1,ALU/A-B-CI,MUX/XM.R,ALUXM/SIGN,VSIZE/1,                            
 ;5068                                                   DTYPE/BYTE,ISTRM/ISIZE_DSIZE"                                               
-;5069   WB_SEXT(XB).X0R.MINUS1 PC_PC+1  "MSRC/XB.PC_PC+I,ROT/MINUS1,MUX/XM.S,ALUXM/SIGN,ALU/XOR,DTYPE/BYTE,VSIZE/1,                 
+;5069   WB_SEXT(XB).XOR.MINUS1 PC_PC+1  "MSRC/XB.PC_PC+I,ROT/MINUS1,MUX/XM.S,ALUXM/SIGN,ALU/XOR,DTYPE/BYTE,VSIZE/1,                 
 ;5070                                                   ISTRM/ISIZE_DSIZE"                                                          
-;5071   WB_SEXT(XB).X0R.MINUS1 PC_PC+2  "MSRC/XB.PC_PC+I,ROT/MINUS1,MUX/XM.S,ALUXM/SIGN,ALU/XOR,DTYPE/WORD,VSIZE/1,                 
+;5071   WB_SEXT(XB).XOR.MINUS1 PC_PC+2  "MSRC/XB.PC_PC+I,ROT/MINUS1,MUX/XM.S,ALUXM/SIGN,ALU/XOR,DTYPE/WORD,VSIZE/1,                 
 ;5072                                                   ISTRM/ISIZE_DSIZE"                                                          
 ;5073   WB_XB-R[] PC_PC+4               "MSRC/XB.PC_PC+I,RSRC/@1,MUX/M.R1,ALU/A-B-CI,VSIZE/1,                                       
 ;5074                                                   DTYPE/LONG,ISTRM/ISIZE_DSIZE"                                               
-;5075   WB_ZEXT M[])                    "MSRC/@1,MUX/XM.S,ROT/ZERO,ALU/OR,ALUXM/ZERO"                                               
-;5076   WB_ZEXT M[])-R[]                "MSRC/@1,RSRC/@2.MUX/XM.R,ALUXM/ZERO,ALU/A-B-CI"                                            
-;5077   W8_ZEXT M[]).AND.R[]            "MSRC/@1,RSRC/@2,MUX/XM.R,ALUXM/ZER0,ALU/AND"                                               
+;5075   WB_ZEXT(M[])                    "MSRC/@1,MUX/XM.S,ROT/ZERO,ALU/OR,ALUXM/ZERO"                                               
+;5076   WB_ZEXT(M[])-R[]                "MSRC/@1,RSRC/@2,MUX/XM.R,ALUXM/ZERO,ALU/A-B-CI"                                            
+;5077   WB_ZEXT(M[]).AND.R[]            "MSRC/@1,RSRC/@2,MUX/XM.R,ALUXM/ZERO,ALU/AND"                                               
 ;5078   WB_ZEXT(XB) PC_PC+1             "ALU/OR,ALUXM/ZERO,MUX/XM.R,MSRC/XB.PC_PC+I,RSRC/ZERO,VSIZE/1,DTYPE/BYTE,ISTRM/ISIZE_DSIZE" 
 ;5079   WB_ZEXT(XB)-(R[].RR.16) PC_PC+2 "MSRC/XB.PC_PC+I,RSRC/@1,MUX/XM.S,ROT/RR.RR.SIZ,ALU/A-B-CI,VSIZE/1,                         
 ;5080                                                   DTYPE/WORD,ISTRM/ISIZE_DSIZE"                                               

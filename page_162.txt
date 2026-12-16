@@ -20,8 +20,8 @@
                                          ;6577  =000                                                                                
                                          ;6578  CN.GET.BOOT.DEV:                                                                    
                                          ;6579          ;O00----------------------------;                                           
-                                         ;658O         _M[TEMP1]_MB.RL.8,               ; PREPARE FOR NEXT BYTE.                    
-U 08E8, 0086,13B7,0O20,0047,049E,A       ;6581          PUSH,NEX /CN.GET.NEXT           ;                                           
+                                         ;658O          M[TEMP1]_MB.RL.8,               ; PREPARE FOR NEXT BYTE.                    
+U 08E8, 0086,13B7,0O20,0047,049E,A       ;6581          PUSH,NEXT/CN.GET.NEXT           ;                                           
                                          ;6582                                                                                      
                                          ;6583  CN.GET.BOOT.DEV.05:                                                                 
                                          ;6584          ;001----------------------------;                                           

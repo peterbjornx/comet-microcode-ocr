@@ -1,60 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   41
+;    CHARTS.MIC              Macro Level Charts         : Operand Specifier Addressing  odes                                        
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+;1107   .TOC "  Macro Level Charts              : Operand Specifier Addressing Modes"                                               
+;1108                                                                                                                               
+;1109   ; General Register Addressing                                                                                               
+;1110   ;                                                                                                                           
+;1111   ;          7     4 3     0                                                                                                  
+;1112   ;         +-------+-------+                                                                                                 
+;1113   ;           mode  |  reg  |                                                                                                 
+;1114   ;         +-------+-------+                                                                                                 
+;1115   ;                                                                                                                           
+;1116   ; Hex  Dec  Name                        Assembler   r m w a v   PC SP  Indexable?                                           
+;1117   ;                                                                                                                           
+;1118   ; 0-3  0 3  literal                     S^#literal  y f f f f   -   -       f                                               
+;1119   ;  4    4   indexed                     i[Rx]       y y y y y   f   y       f                                               
+;1120   ;  5    5   register                    Rn          y y y f y   u   uq      f                                               
+;1121   ;  6    6   register deferred           (Rn)        y y y y y   u   y       y                                               
+;1122   ;  7    7   autodecrement               -(Rn)       y y y y y   u   y       ux                                              
+;1123   ;  8    8   autoincrement               (Rn)+       y y y y y   p   y       ux                                              
+;1124   ;  9    9   autoincrement deferred      @(R)+       y y y y y   p   y       ux                                              
+;1125   ;  A   10   byte displacement           B^D(Rn)     y y y y y   p   y       y                                               
+;1126   ;  B   11   byte displacement deferred  @B^D(Rn)    y y y y y   p   y       y                                               
+;1127   ;  C   12   word displacement           W^D(Rn)     y y y y y   p   y       y                                               
+;1128   ;  D   13   word displacement deferred  @W^D(Rn)    y y y y y   p   y       y                                               
+;1129   ;  F   14   longword displacement       L^D(Rn)     y y y y y   p   y       y                                               
+;1130   ;  F   15   longword displacement                                                                                           
+;1131   ;           deferred                    @L^D(Rn)    y y y y y   p   y       y                                               
+;1132   ;                                                                                                                           
+;1133   ; Program Counter Addressing (reg=15)                                                                                       
+;1134   ;                                                                                                                           
+;1135   ;          7     4 3 2 1 0                                                                                                  
+;1136   ;         +-------+-+-+-+-+                                                                                                 
+;1137   ;         | mode  |1 1 1 1|                                                                                                 
+;1138   ;         +-------+-+-+-+-+                                                                                                 
+;1139   ;                                                                                                                           
+;1140   ; Hex  Dec  Name                        Assembler   r m w a v   PC SP  Indexable?                                           
+;1141   ;                                                                                                                           
+;1142   ;  8    8   immediate                   I^#constant y u u y y   -   -       y                                               
+;1143   ;  9    9   absolute                    @#address   y y y y y   -   -       y                                               
+;1144   ;  A   10   byte relative               B^address   y y y y y   -   -       y                                               
+;1145   ;  B   11   byte relative deferred      @B^address  y y y y y   -   -       y                                               
+;1146   ;  C   12   word relative               W^address   y y y y y   -   -       y                                               
+;1147   ;  D   13   word relative deferred      @W^address  y y y y y   -   -       y                                               
+;1148   ;  F   14   long word relative          L^address   y y y y y   -   -       y                                               
+;1149   ;  F   15   long word relative                                                                                              
+;1150   ;           deferred                    @L^address  y y y y y   -   -       y                                               
+;1151   ;                                                                                                                           
+;1152   ;    D -  displacement                    r -  read access                                                                  
+;1153   ;    i -  any indexable addressing mode   m -  modify access                                                                
+;1154   ;    - -  Iogically impossible            w -  write access                                                                 
+;1155   ;    f -  reserved addressing mode fault  a -  address access                                                               
+;1156   ;    p -  Program Counter addressing      v -  field access                                                                 
+;1157   ;    u -  UNPREDICTABLE                                                                                                     
+;1158   ;    uq - UNPREDICTABLE for guad and double (and field if position + size                                                   
+;1159   ;         greater than 32)                                                                                                  
+;1160   ;    ux - UNPREDICTABLE for index register same as base register                                                            
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

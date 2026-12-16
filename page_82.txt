@@ -21,7 +21,7 @@
 ;2936                                                                                                                               
 ;2937   LONLIT/=<62:31>                                 ;LONG LITERAL                                                               
 ;2938                                                                                                                               
-;2939   MISC/=<75:71>,.DEFAULT=1O                       ;DEFINE MISC FUNCTIONS                                                      
+;2939   MISC/=<75:71>,.DEFAULT=10                       ;DEFINE MISC FUNCTIONS                                                      
 ;2940           NOP=10                                                                                                              
 ;2941                                                                                                                               
 ;2942           CLR.FLAG0=0                             ;CLEAR FLAG 0                                                               
@@ -31,7 +31,7 @@
 ;2946           CLR.MMNOINT=4                           ;CLEAR FLAG 4                                                               
 ;2947           CLR.STACKFlG=5                          ;CLEAR FLAG 5                                                               
 ;2948                                                                                                                               
-;2949           SET.FLAGO=8                             ;SET FLAG 0                                                                 
+;2949           SET.FLAG0=8                             ;SET FLAG 0                                                                 
 ;2950           SET.FLAG1=9                             ;SET FLAG 1                                                                 
 ;2951           SET.FLAG2=0A                            ;SET FLAG 2                                                                 
 ;2952           SFT.FLAG3=0B                            ;SET FLAG 3                                                                 
@@ -43,7 +43,7 @@
 ;2958           CLR.TP=12                               ;PSL<TP> <- 0                                                               
 ;2959           CLR.FPD=1C                              ;PSL<FPD> <- 0                                                              
 ;2960           SET.FPD=1D                              ;PSL<FPD> <- 1                                                              
-;2961           FORCE.TB=1F                             ;FORCE TB PARITY ERROR                                                      
+;2961           FORCE.TB=1E                             ;FORCE TB PARITY ERROR                                                      
 ;2962           FORCE.CACHE=1F                          ;FORCE CACHE PARITY ERROR                                                   
 ;2963                                                                                                                               
 ;2964           DEC.SC=13                               ;STEP CNT <- STEP CNT - 1                                                   

@@ -1,60 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CL0KX Rev 13.00, Clock rate = 160ns                  Page    8
+;                            Table of Contents                                                                                      
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+; 33707         Edit Packed to Character string :       EO$END                                                                      
+; 33713         Edit Packed to Character string :       EO$END FLOAT                                                                
+; 33718         Edit Packed to Character string :       EO$CLEAR SIGNIF                                                             
+; 33724         Edit Packed to Character string :       EO$SET SIGNIF                                                               
+; 33729         Edit Packed to Character string :       EO$STORE SIGN                                                               
+; 33743         Edit Packed to Character string : PATTERNS 4O - 47                                                                  
+; 33779         Edit Packed to Character string :       EO$LOAD FIlL                                                                
+; 33785         Edit Packed to Character string :       EO$LOAD SIGN                                                                
+; 33789         Edit Packed to Character string :       EO$LOAD PLUS                                                                
+; 33795         Edit Packed to Character string :       EO$LOAD MINUS                                                               
+; 33837         Edit Packed to Character string :       EO$INSERT                                                                   
+; 33864         Edit Packed to Character string :       EO$BLANK ZERO                                                               
+; 33918         Edit Packed to Character string :       EO$REPLACE SIGN                                                             
+; 33961         Edit Packed to Character string :       EO$ADJUST INPUT                                                             
+; 34039         Edit Packed to Character strirg : PATTERNS  81 - AF                                                                 
+; 34040         Edit Packed to Character string :       EO$FILL                                                                     
+; 34094         Edit Packed to Chararter string :       EO$MOVE                                                                     
+; 34199         Edit Packed to Character string :       EO$FLOAT                                                                    
+; 34320         Edit Packed to Character string : SOURCE READ ROUTINE                                                               
+; 34410         Edit Packed to Character string : STORE STRING OF CHARACTERS                                                        
+; 34465         Edit Packed to Character string : STORE SINGLE CHARACTER                                                            
+; 34511         Edit Packed to Character string : EXIT                                                                              
+; 34571         Edit Packed to Character string : FPD PACK ROUTINE                                                                  
+; 34625         Edit Packed to Character string : FPD UNPACK ROUTINE                                                                
+; 34764         Edit Packed to Character string : Ird & Dsize Rom Definition                                                        
+; 34786 MPRCHM.MIC                                                                                                                  
+; 34787 REVISION 38.0                                                                                                               
+; 34792         Revision History                                                                                                    
+; 34808         MTPR, MFPR, CHMX                : SELECT IPR                                                                        
+; 34917         MTPR, MFPR, CHMX                : MTPR                                                                              
+; 35671         MTPR, MFPR, CHMX                : MP.INVALIDATE.TB                                                                  
+; 357 8         MTPR, MFPR, CHMX                : MFPR                                                                              
+; 36185         MTPR, MFPR, CHMX                : CHMK, CHME, CHMS, CHMU                                                            
+; 36362         MTPR, MFPR, CHMX                : Ird Rom Definition                                                                
+; 36406         MTPR, MFPR, CHMX                : Dsize Rom Definition                                                              
+; 36423 PRIDSV.MIC                                                                                                                  
+; 36424 REVISION 19.0                                                                                                               
+; 36429         Revision History                                                                                                    
+; 36444         PROBE, LDPCTX, SVPCTX           : PROBER                                                                            
+; 36528         PROBE, LDPCTX, SVPCTX           : PROBEW                                                                            
+; 36589         PROBE, LDPCTX, SVPCTX           : PR.PROBEX.SUB                                                                     
+; 36644         PROBE, LDPCTX, SVPCTX           : LDPCTX                                                                            
+; 36819         PROBE, LDPCTX, SVPCTX           : SVPCTX                                                                            
+; 36943         PROBE, LDPCTX, SVPCTX           :       LS.MODE.CHECK                                                               
+; 36979         PROBE, LDPCTX, SVPCTX           : Ird Rom Definitfon                                                                
+; 37018         PROBE, LDPCTX, SVPCTX           : Dsize Rom Definition                                                              
+; 37031 IANDE.MIC                                                                                                                   
+; 37032 REVISION 45.0                                                                                                               
+; 37037         Revision History                                                                                                    
+; 37081         Interrupts and Exceptions       : INTERRUPT WIDE BRANCH                                                             
+; 37145         Interrupts and Exceptions       : Initiate Exception or Interrupt                                                   
+; 37442         Interrupts and Exceptions       : SOFTWARE INTERRUPTS                                                               
+; 37494         Interrupts and Except ons       :       IF.SOFT.IPL                                                                 
+; 37514         Interrupts and Exceptions       : POWER FAIL                                                                        
+; 37538          nterrupts and Exceptions       : WRITE BUS ERROR                                                                   
                                                                                                                                     
                                                                                                                                     

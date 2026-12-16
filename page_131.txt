@@ -2,12 +2,12 @@
 ;     MACRO.MIC              Branching Macros                                                                                       
                                                                                                                                     
 ;5200   Q IS NEG?                       "BUT/CCBR,RSRC/ZERO,MUX/R.Q,ALU/OR,CC/NOP.CCBR_SIGND"                                       
-;5201   Q IS ZER0?                      "BUT/WX.EQ.0,MUX/R.Q,RSRC/ZERO,ALU/OR,DQ1/Q_WX"                                             
+;5201   Q IS ZERO?                      "BUT/WX.EQ.0,MUX/R.Q,RSRC/ZERO,ALU/OR,DQ1/Q_WX"                                             
 ;5202   Q.NOT IS POS?                   "BUT/WBUS31TO30,RSRC/ZERO,MUX/R.Q,ALU/A-B-CI,ALUCI/ONE"                                     
 ;5203                                                                                                                               
 ;5204   R6_RB+CONX(2) RNUM.EQ.7?        "BUT/SPASTA,RSRC/R6,SPW/RLONG,ROT/CONX.SIZ,MUX/R.S,ALU/A+B+CI,VSIZE/1,DTYPE/WORD"           
 ;5205   R7_M[] RNUM.EQ.7?               "BUT/SPASTA,RSRC/R7,SPW/RLONG,MSRC/@1,ALU/OR,MUX/M.S,ROT/ZERO"                              
-;5206   RBS + 0R - ?                    "BUT/SPASTA"                                                                                
+;5206   RBS + OR - ?                    "BUT/SPASTA"                                                                                
 ;5207   RBSP.EQ.0?                      "BUT/SPASTA"                                                                                
 ;5208   READ(FLAG1) FPA(FLAG0)?         "BUT/FLAG1TO0"                                                                              
 ;5209   READ(FLAG1)?                    "BUT/FLAG1"                                                                                 

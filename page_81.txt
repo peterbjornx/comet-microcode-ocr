@@ -40,7 +40,7 @@
 ;2914           WBUS_FPA.CC=5,          .VALIDITY=<V080>        ;WBUS<3:0> <- CC'S FROM FPA                                         
 ;2915                                                                                                                               
 ;2916   ; Note : The presence of either micro-order(6 or 1) instructs the FPA to accept data. The FPA does not distinguish          
-;2917   ;        between the two  icro-orders and automaticly accepts data from the correct buss. The different micro-orders        
+;2917   ;        between the two micro-orders and automaticly accepts data from the correct buss. The different micro-orders        
 ;2918   ;        exist to enable the CLOKX post processor to determine from which buss the FPA is recieving data.                   
                                                                                                                                     
                                                                                                                                     

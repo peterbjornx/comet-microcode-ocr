@@ -51,7 +51,7 @@
 ;5137   FPA PRESENT?                    "BUT/NO.FPA"                                                                                
 ;5138   FPA(FLAG0)?                     "BUT/FLAG0"                                                                                 
 ;5139   FPD?                            "BUT/FPD"                                                                                   
-;5140   FPS1?                           "BUT/FPST"                                                                                  
+;5140   FPS1?                           "BUT/FPS1"                                                                                  
 ;5141   FPS2?                           "BUT/FPS2"                                                                                  
 ;5142   FPS3?                           "BUT/FPS3"                                                                                  
 ;5143   FRO.FLTZ?                       "BUT/FRO.FLTZ"                                                                              

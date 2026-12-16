@@ -11,7 +11,7 @@
 ;5295   ; 25    Fix the 2 changes made in Rev 24                                                                                    
 ;5296   ;       REassign locations to get return -19 working                                                                        
 ;5297   ;       Change BO.INIT_UBA_MAPS to be a subroutine that is called on                                                        
-;5298   ;       both cold and  arm boots.                                                                                           
+;5298   ;       both cold and warm boots.                                                                                           
 ;5299   ; 24    Change boot code to init the last 16 unibus addresses as not valid.                                                 
 ;5300   ;       Change boot code to make B/number work without specifying the device.                                               
 ;5301   ; 23    29-MAY-1980                                                                                                         

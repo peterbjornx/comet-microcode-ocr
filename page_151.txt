@@ -1,53 +1,53 @@
+;    CMT098.MCX              MICR02  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  153
+;    CONSOL.MIC              Console Command Parser             :  Console Initialization                                           
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6082  .TOC "  Console Command Parser          ;  Console Initialization"                  
+                                         ;6083                                                                                      
+                                         ;6084  ;*****************************************************************************      
+                                         ;6085  ;       Entry Points    16(HEX)         ^P and HALT bit set.                        
+                                         ;6086  ;                       CN.TYPE.PC      Micro code detected halts.                  
+                                         ;6087  ;                                                                                   
+                                         ;6088  ;       Input           FPDOFFSET       Low byte is used for halt code.             
+                                         ;6089  ;                       PC              If CN.TYPE.PC entry is used PC should       
+                                         ;6090  ;                                       contain the address of the next OPCOD       
+                                         ;6091  ;                                       to execute plus two (ie the PC typed on     
+                                         ;6092  ;                                       the console will be PC-2).                  
+                                         ;6093  ;                       STACK FLAG      If set front panel switches are checked     
+                                         ;6094  ;                                       for RE5TART/BOOT (cleared after check).     
+                                         ;6095  ;                                                                                   
+                                         ;6096  ;       Output          FLAGS           Clear                                       
+                                         ;6097  ;                       TEMP0-TEMP7     Zero                                        
+                                         ;6098  ;                       MTEMP8,RTEMP8   Zero, default space is P                    
+                                         ;6099  ;                       MTEMP9,RTEMP9   8, default size is long  # of digits)       
+                                         ;6100  ;                       MTEMP10,RTEMP1O Zero, default address is zero               
+                                         ;6101  ;                                                                                   
+                                         ;6102  ;       Resources       RNUM            Used for clearing temps .                   
+                                         ;6103  ;                       TEMP7           Pass number to type to CN.TYPE.NUMBER.      
+                                         ;6104  ;                       MTEMP10         Pass # of digits to CN.TYPE.NUMBER.         
+                                         ;6105  ;                       (for the following see resource usage at top of console)    
+                                         ;61O6  ;                       STEPC, TEMP5, RTEMP13, RTMPGPR                              
+                                         ;6107  ;                                                                                   
+                                         ;6108  ;       Subroutines/External Labels                                                 
+                                         ;6109  ;                       CN.TYPE.NUMBER                                              
+                                         ;6110  ;                       CN.TYPE.CHAR                                                
+                                         ;6111  ;                       CN.PROMPT                                                   
+                                         ;6112  ;                       CN.CLEAR.TEMPS                                              
+                                         ;6113  ;                       MS.HALT.MICRO                                               
+                                         ;6114  ;                       BO.COLD_START_FLAG                                          
+                                         ;6115  ;                                    -                                              
+                                         ;6116  ;       This section types the PC and 1 byte error code (from FPDOFFSET) on         
+                                         ;6117  ;       the console terminal, sets the HALT bit and initializes the console         
+                                         ;6118  ;       scratch pad registers.                                                      
+                                         ;6119  ;*****************************************************************************      
+                                         ;6120                                                                                      
+                                         ;6121  16:     ;-------------------------------;                                           
+U 0016, 0C81.9002,403D,8487,0088,3       ;6122          PC_M[PCBACK]                    ; USE PCBACK IF FROM DO SERVICE             
+                                         ;6123                                                                                      
+                                         ;6124  .REGION/CONSOL.R1L,CONSOL.R1H                                                       
+                                         ;6125  CN.CNTRL.P.HALT:                                                                    
+                                         ;6126          ;-------------------------------;                                           
+                                         ;6127          M[FPDOFFSET]_ZLIT0[02]          ; SEI HALT CODE                             
+U 0883, 0186,CC37,0030,1047,0000,1       ;6128          NEXT/MS.HALT.MICRO              ; G0 SET HALT, WILL BRANCH TO CN CONSOLE    
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

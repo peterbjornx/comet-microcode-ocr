@@ -1,57 +1,57 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  140
+;      INIT.MIC              Boot                               : Boot Sub                                                          
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;5558  =000    ;000----------------------------;                                           
+                                         ;5559          Q_ZLIT0[1],                     ; GET INITIAL 1 TO WALK                     
+U 0828, 0580,0C37,1030,0847,0083,A       ;5560          NEXT/BO.WRITE_WALK1             ;                                           
+                                         ;5561                                                                                      
+                                         ;5562  =010    ;010----------------------------;                                           
+                                         ;5563          Q_-1,WRITE,SIZE[LONG],          ; WRITE -1 AND LEAVE IN Q FOR READ SUB      
+U 082A, 048O,0E77,1020,05D8,0487,1       ;5564          PUSH,NEXT/BO.READ_SUB           ; CALL READ SUB  (RETURN -2)                
+                                         ;5565  =100                                                                                
+                                         ;5566  BO.WRITE_ZERO:                                                                      
+                                         ;5567          ;100----------------------------;                                           
+                                         ;5568          Q_R[ZERO],WRITE,SIZE[L0NG],     ; WRITE O AND LEAVE IN Q FOR READ SUB       
+U 082C, 0480,05BE,502D,85D8,0487,1       ;5569          PUSH,NEXT/BO.READ_SUB           ; CALL READ SUB  (RETURN -2)                
+                                         ;5570  =                                                                                   
+                                         ;5571  =00                                                                                 
+                                         ;5572          ;00-----------------------------;                                           
+                                         ;5573          Q_(R[ZERO]+Q).SL.1,             ; WALK THE ONE                              
+U 0838, 0480,0039,DA3D,8047,0883,A 362*  ;5574          WX.EQ.0?                        ; LOOK FOR 1 WALKING OFF HIGH END           
+                                         ;5575  =10                                                                                 
+                                         ;5576  BO.WRITE_WALK1:                                                                     
+                                         ;5577          ;10-----------------------------;                                           
+                                         ;5578          WRITE Q,SIZE[LONG],             ; WRITE THE WALKING 1                       
+U 083A, 0080,003A,402D,85D8,0487,1       ;5579          PUSH,NEXT/BO.READ_SUB           ; CHECK THE WRITE (RETURN -2)               
+                                         ;5580                                                                                      
+                                         ;5581          ;11-----------------------------;                                           
+                                         ;5582          Q_OLIT0[1FE],                   ; GET STARTING 0 TO WALK  Q<-FFFFFFFE       
+U 083B, 0980,0E37,103F,F047,0083,F       ;5583          NEXT/BO.WRITE_WALK0             ; GO WALK 0                                 
+                                         ;5584  =00                                                                                 
+                                         ;5585  =01     ;01-----------------------------;                                           
+                                         ;5586          Q_(R[ZERO]+Q).RR.1,             ; WALK THE ZERO ONE NOTCH                   
+U 083D, 0880,0339,92BD,8047,0883,E 355*  ;5587          WB<0>?                          ; TEST FOR COMPLETE WALK                    
+                                         ;5588                                                                                      
+                                         ;5589          ;10-----------------------------;                                           
+                                         ;5590          M[TEMP5]_D+ZLIT8[2],PUSH,       ; POINT SP TO BOTTOM OF 2ND GOOD PAGE       
+U 083E, 0986,5DB1,0030,1O47,0483,9       ;5591          NEXT/BO.INIT_UBA_MAPS           ; INIT UNIBUS MAPS (RET -19)                
+                                         ;5592                                                                                      
+                                         ;5593  BO.WRITE_WALK0:                                                                     
+                                         ;5594          ;11-----------------------------;                                           
+                                         ;5595          WRITE Q,SIZE[LONG],             ; WRITE THE WALKING 0                       
+U 083F, 0080,003A,402D,85D8,0487,1       ;5596          PUSH,NEXT/BO.READ_SUB           ; CHECK THE WRITE (RETURN -2)               
+                                         ;5597                                                                                      
+                                         ;5598  BO.INIT_UBA_MAPS:                                                                   
+                                         ;5599          ;-------------------------------;                                           
+                                         ;5600          M[FPDOFFSET]_ZLIT28[48],        ; (LAIM DISPATCH SLOT 4 ON MACH CHECK       
+U 0839, 0906,CC77,0032,4047,007D,E       ;5601          CLEAR FLAG0                     ; FLAG TO CONTROL LOOP EXECUTI0N            
+                                         ;5602                                                                                      
+                                         ;5603  7DE:    ;*********FORCE ADDRESS*********;                                           
+                                         ;5604          ;-------------------------------;                                           
+U 07DF, 0980,0CB7,0030,0607,0083,C       ;5605          MEMSCR_ZLIT24[0]                ; RE-ENABLE THE CACHE AFIER MEMORY TEST.    
+                                         ;5606                                                                                      
+                                         ;5607          ;-------------------------------;                                           
+U 083C, 0B80,07F8,67BF,F847,0084,3       ;5608          LONLIT_[0F30800]                ; ADDRESS OF FIRST UBA                      
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

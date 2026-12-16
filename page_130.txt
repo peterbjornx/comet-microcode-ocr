@@ -13,8 +13,8 @@
 ;5154   LOD BRA?                        "BUT/LOD.BRA"                                                                               
 ;5155   LOD INC BRA?                    "BUT/LOD.INC.BRA"                                                                           
 ;5156                                                                                                                               
-;5157   MDR GPR.R RNUM.EQ.7?            "BUT/SPASTA,WCTRL/MDR_WB,RSRC/GPR.R,ROT/ZERO,MUX/R.S,ALU/OR"                                
-;5158   MDR ZEXT(OSR) BRATST?           "BUT/CCBR,CCPSL/MDR_0SR.CCBR_BRATST"                                                        
+;5157   MDR_GPR.R RNUM.EQ.7?            "BUT/SPASTA,WCTRL/MDR_WB,RSRC/GPR.R,ROT/ZERO,MUX/R.S,ALU/OR"                                
+;5158   MDR_ZEXT(OSR) BRATST?           "BUT/CCBR,CCPSL/MDR_0SR.CCBR_BRATST"                                                        
 ;5159                                                                                                                               
 ;5160   MICRO VECTOR?                   "BUT/UVCTR,CLKX/XTND"                                                                       
 ;5161                                                                                                                               
@@ -46,7 +46,7 @@
 ;5187   PROBE READ MODE ON WB?          "BUT/UVCTR,CLKX/XTND,BUS/PRB.RD.MODE"                                                       
 ;5188   PROBE READ?                     "BUT/UVCTR,CLKX/XTND,BUS/PRB.RD"                                                            
 ;5189   PROBE WRITE MODE 0N WB?         "BUT/UVCTR,CLKX/XTND,BUS/PRB.WR.M0DE"                                                       
-;5190   PROBE WRITE?                    "BUT/UVCTR.CLKX/XTND,BUS/PRB.WR"                                                            
+;5190   PROBE WRITE?                    "BUT/UVCTR,CLKX/XTND,BUS/PRB.WR"                                                            
 ;5191                                                                                                                               
 ;5192   PSL<C>?                         "BUT/PSLC"                                                                                  
 ;5193   PSL<IS.CURM>?                   "BUT/UVCTR,CLKX/XTND,WCTRL/UVCTR_CM.IS"                                                     

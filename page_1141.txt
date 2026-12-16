@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page 1134
+;    UVERFY.MIC              MICRO VERIFY                       : SCRATCH PAD TEST                                                  
+                                                                                                                                    
+                                         ;46420 =0                                                                                  
+                                         ;46421 MV.SP.CHECK.GPRS:                                                                   
+                                         ;46422         ;0------------------------------;                                           
+                                         ;46423         WB_R[GPR.R].XOR.Q,WX.EQ.0?,     ; COMPARE GPR AND Q                         
+U 16C4, 0880,003B,4A3C.C047,016C,6       ;46424         NEXT/MV.SP.GPR.ERROR            ;                                           
+                                         ;46425                                                                                     
+                                         ;46426         ;1------------------------------;                                           
+                                         ;46427         D_RNUM_D+ZLIT0[1],WB<5-0>?,     ; INCREMENT GPR ADDRESS AND CHECK           
+U 16C5, 0181.DC31.2230,0847,0958,F 377*  ;46428         NEXT/MV.SP.TEST.RTEMPS          ; IF DONE WITH GPRS                         
+                                         ;46429 =0                                                                                  
+                                         ;46430 MV.SP.GPR.ERROR:                                                                    
+                                         ;46431         ;0------------------------------; ERR0R FILLING GPR WITH 0NES,              
+U 16C6, 0580,0C37,0O32,BC87,003E,F       ;46432         PC_ZLIT0[057],NEXT/MV.ERROR     ; SET ERROR CODE AND EXIT.                  
+                                         ;46433                                                                                     
+                                         ;46434         ;1------------------------------;                                           
+                                         ;46435         R[GPR.R]_Q_((M[MDR]+Q).SL.1).OR.1, ; SET ANOTHER BIT IN GPR                 
+                                         ;46436         DBZ STEPC?,                     ; LOOP UNTIL ALL ONES                       
+U 16C7, 0485,2109,D33C,CO47,016C,4       ;46437         NEXT/MV.SP.CHECK.GPRS           ;                                           
+                                         ;46438 =0                                                                                  
+                                         ;46439 MV.SP.IPR.ADR.ERR:                                                                  
+                                         ;46440         ;0------------------------------; IPR NOT ALL ZERO,                         
+U 16C8, 0980,0C37,0032,C487,O03E,F       ;46441         PC_ZLIT0[058],NEXT/MV.ERROR     ; SET ERROR CODE AND EXIT.                  
+                                         ;46442                                                                                     
+                                         ;46443         ;1------------------------------;                                           
+l 16C9, 0C84,0737,100C,8047,O16C,A       ;46444         R[IPR.R]_Q_CONX(1)              ; PREPARE TO FILL IPR WITH ONES             
+                                         ;46445 =0                                                                                  
+                                         ;46446 MV.SP.CHECK.IPRS:                                                                   
+                                         ;46447         ;0------------------------------;                                           
+                                         ;46448         WB_R[IPR.R].XOR.Q,WX.EQ.0?,     ; COMPARE IPR AND Q                         
+U 16CA, 0480,003B,4A3C 8047,016D,0       ;46449         NEXT/MV.SP.IPR.ERROR            ;                                           
+                                         ;46450                                                                                     
+                                         ;46451         ;1------------------------------;                                           
+                                         ;46452         D_RNUM_D+ZLIT0[1],WB<5-0>?,     ; INCREMENT IPR ADDRESS AND CHECK           
+U 16CB, 0181,DC31,2230,0847,0958,F 377*  ;46453         NEXT/MV.SP.TEST.RTEMPS          ; IF DONE WITH IPRS                         
+                                         ;46454 =0                                                                                  
+                                         ;46455 MV.SP.IPR.ERROR:                                                                    
+                                         ;46456         ;0------------------------------; ERROR FILLING IPR WITH ONES,              
+U 16D0, 0980,0C37,0032,DC87,003E,F       ;46457         PC_ZLIT0[05B],NEXT/MV.ERROR     ; SET ERROR CODE AND EXIT.                  
+                                         ;46458                                                                                     
+                                         ;46459         ;1------------------------------;                                           
+                                         ;46460         R[IPR.R]_Q_((M[MDR]+Q).SL.1).OR.1, ; SET ANOTHER BIT IN IPR                 
+                                         ;46461         DBZ STEPC?,                     ; LOOP UNTIL ALL ONES                       
+U 16D1, 0885,2109,D33C.8047,016C,A       ;46462         NEXT/MV.SP.CHECK.IPRS           ;                                           
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

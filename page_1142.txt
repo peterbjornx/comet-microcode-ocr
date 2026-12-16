@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page 1135
+;    UVERFY.MIC              MICRO VERIFY                       : SCRATCH PAD TEST                                                  
+                                                                                                                                    
+                                         ;46463 =011111                                                                             
+                                         ;46464 MV.SP.MTEMP.LOOP:                                                                   
+                                         ;46465         ;011111-------------------------; BEGIN SP FXPLICIT ADDRESS TEST.           
+                                         ;46466         R[MM.TEMP1]_D_Q_-1,             ; TEST VALUE(8 NIBBLES OF ADDRESS)          
+                                         ;46467         CLEAR FLAG0,                    ;                                           
+U 15DF, 0004,0E77,3033,C047,O17A,D       ;46468         NEXT/MV.SP.EXPLICIT.ADR         ;                                           
+                                         ;46469                                                                                     
+                                         ;46470 MV.SP.TEST.MTEMPS:                                                                  
+                                         ;46471         ;111111-------------------------;                                           
+U 15FF, 0080,0592,5A30,0047,096D,2 322*  ;46472         Q_M[TEMP.R],WX.EQ.0?            ; CHECK IF MTEMP IS ZEPO                    
+                                         ;46473                                                                                     
+                                         ;46474 =0      ;0------------------------------; MTEMP IS NOT ALL ZERO,                    
+U 16D2, 0580,0C37,0032,EC87,003E,F       ;46475         PC_ZLIT0[05D],NEXT/MV.ERROR     ; SET ERROR CODE AND EXIT.                  
+                                         ;46476                                                                                     
+                                         ;46477         ;1------------------------------;                                           
+U 16D3, 0187,0C37,1030,0847,016D,4       ;46478         M[TEMP.R]_Q_ZLIT0[1]            ; PREPARE TO FILL M; WITH ONES              
+                                         ;46479 =0                                                                                  
+                                         ;46480 MV.SP.CHECK.MTEMPS:                                                                 
+                                         ;46481         ;0------------------------------;                                           
+                                         ;46482         WB_M[TEMP.R].XOR.Q Q_(Q.SL.1).OR.1, ; SHIFT IN ANOTHER ONE                  
+                                         ;46483         WX.EQ.0?,                       ; COMPARE MTEMP AND Q                       
+U 16D4, 0481,010F,4A30,0047,016D,6       ;46484         NEXT/MV.SP.MTEMP.ERROR          ;                                           
+                                         ;46485                                                                                     
+                                         ;46486         ;1------------------------------;                                           
+                                         ;46487         D_RNUM_D.ZLIT0[1],WB<5-0>?,     ; INCREMENT MTEMP ADDRESS AND CHECK         
+U 16D5, 0181,DC31,2230,0847,095D,F 377*  ;46488         NEXT/MV.SP.MTEMP.LOOP           ; IF DONE WITH MTEMPS                       
+                                         ;46489 =0                                                                                  
+                                         ;46490 MV.SP.MTEMP.ERROR:                                                                  
+                                         ;46491         ;0------------------------------; ERROR FILLING MTEMP WITH ONES,            
+U 16D6, 0580,0C37,0032,F487,003F,F       ;46492         PC_ZLIT0[05F],NEXT/MV.ERROR     ; SET FRROR CODE AND EXIT.                  
+                                         ;46493                                                                                     
+                                         ;46494         ;1------------------------------;                                           
+                                         ;46495         M[TEMP.R]_Q,DBZ STEPC?,         ; SET ANOTHER BIT IN MTEMP                  
+U 16D7, 0887,003A,433D,8047,016D,4       ;46496         NEXT/MV.SP.CHECK.MTEMPS         ;                                           
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

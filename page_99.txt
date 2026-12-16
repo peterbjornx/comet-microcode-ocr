@@ -15,8 +15,8 @@
 ;3644                                                                                                                               
 ;3645   .TOC    "       Validity Checks                 : DSIZE Checks"                                                             
 ;3646           .SET/V070=<VSIZE/>                                                                                                  
-;3647           .SET/V071=<.OR[ <VSIZE/> , <.NEQ[<BUT/>,<BUT/CCBR>,<BUT/CCBR1.CCBR0.IR0>,<BUT/CCBR0.SRKSTAO>,<BUT/CCBR1.INT-TS>]>]> 
-;3648           .SET/V072=<.OR[ <VSIZE/> , <.NEQ[<BUT/>,<BUT/SRKSTA>,<BUT/CCBR0.SRKSTAO>]>]>                                        
+;3647           .SET/V071=<.OR[ <VSIZE/> , <.NEQ[<BUT/>,<BUT/CCBR>,<BUT/CCBR1.CCBR0.IR0>,<BUT/CCBR0.SRKSTA0>,<BUT/CCBR1.INT-TS>]>]> 
+;3648           .SET/V072=<.OR[ <VSIZE/> , <.NEQ[<BUT/>,<BUT/SRKSTA>,<BUT/CCBR0.SRKSTA0>]>]>                                        
 ;3649                                                                                                                               
 ;3650   .TOC    "       Validity Checks                 : Multiple WBUS Drive Checks"   ;SEE CHARTS TO DECIPHER                     
 ;3651           .SET/V080=<.CASE[<WBUS.DRIVE>]OF[1,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0]>                                                  
@@ -26,7 +26,7 @@
 ;3655           .SET/ALU.GROUP=<.OR[  <.EQL[<LIT/>,<LIT/LONLIT>]>  ,  <WMUX>]>                                                      
 ;3656           .SET/WMUX =<.CASE[<MUX/>]OF[1,1,1,1,1,1,1,1,1,<MUX.09>,1,1,1,<MUX.0D>,1,1]>                                         
 ;3657           .SET/MUX.09=<.CASE[<ALU/>]OF[1,1,1,1,1,1,1,1,0,0,<DQ.0>,<DQ.1>,0,0,<DQ.0>,<DQ.1>]>                                  
-;3658           .SET/MUX.OD=<.CASE[<ALU/>]OF[1,1,1,1,1,1,1,1,1,0,00000,00000,1,0,00001,00001]>                                      
+;3658           .SET/MUX.0D=<.CASE[<ALU/>]OF[1,1,1,1,1,1,1,1,1,0,00000,00000,1,0,00001,00001]>                                      
 ;3659           .SET/DQ.0=  <.CASE[<DQ1/>]OF[0,1,1,1]>                                                                              
 ;3660           .SET/DQ.1=  <.CASE[<DQ1/>]OF[1,0,1,1]>                                                                              
 ;3661                                                                                                                               

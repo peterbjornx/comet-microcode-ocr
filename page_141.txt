@@ -1,55 +1,55 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  143
+;      INIT.MIC              Boot                               : Find RPB Sub                                                      
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;5717  .TOC    "       Boot                            : Find RPB Sub"                     
+                                         ;5718                                                                                      
+                                         ;5719  ;*****************************************************************************      
+                                         ;5720  ;*****************************************************************************      
+                                         ;5721  BO.FIND_RPB_SUB:                                                                    
+                                         ;5722          ;-------------------------------;                                           
+U 0874, 0D86,CC77,0032,C047,0087,5       ;5723          M[FPDOFFSET]_ZLIT28[58]         ; CLAIM DISPATCH SLOT 5 ON MACH CHECK       
+                                         ;5724                                                                                      
+                                         ;5725          ;-------------------------------;                                           
+U 0875, 0C80,05BE,703D,84A7,0085,6       ;5726          VA_Q_D_R[ZERO]                  ; STARTING ADDRESS FOR RPB SEARCH           
+                                         ;5727  =0                                                                                  
+                                         ;5728  BO.READ_RPB_HEADER:                                                                 
+                                         ;5729          ;0------------------------------;                                           
+                                         ;5730          READ,SIZE[LONG],                ; GET FIRST WORD OF RPB (MAYBE)             
+                                         ;5731          M[TEMP1]_ZLIT0[1F],             ; GET CHECKSUM COUNTER                      
+                                         ;5732          VA_VA+4,                        ; IF THIS READ FAILS CONTROL WILL BE        
+U 0856, 0D86,1C37,0020,FC50,0085,8       ;5733          NEXT/BO.CHECK_RPB               ; PASSED THROUGH SLOT 5 OF MACH CHECK       
+                                         ;5734                                          ; DISPATCH TABLE                            
+                                         ;5735                                                                                      
+                                         ;5736          ;1------------------------------;                                           
+U 0857, 0880,0036,40B0,0047,03FF.F       ;5737          RETURN [-2]                     ; RETURN WITH FAILURE                       
+                                         ;5738  =0                                                                                  
+                                         ;5739  BO.CHECK_RPB:                                                                       
+                                         ;5740          ;0------------------------------;                                           
+                                         ;5741          WB_M[MDR]-Q,                    ; CHECK FOR START OF RPB                    
+U 0858, 0481 2008,0A30,0047,0885,A 344*  ;5742          WX.EQ.0?,NEXT/BO.BAD_RPB        ;                                           
+                                         ;5743                                                                                      
+                                         ;5744          ;1------------------------------;                                           
+U 0859, 0080,0036,4030,0047,0087,8       ;5745          NEXT/BO.BAD_RPB1                ; CATCH THE MACHINE CHECK                   
+                                         ;5746  =0                                                                                  
+                                         ;5747  BO.BAD_RPB:                                                                         
+                                         ;5748          ;0------------------------------; BAD RPB (TRY AGAIN)                       
+                                         ;5749          VA_Q_D_D+ZLIT8[2],              ; POINT TO NEXT PAGE                        
+U O85A, 0180,0DB1,3030,14A7,0087,8       ;5750          NEXT/BO.BAD_RPB1                ;                                           
+                                         ;5751                                                                                      
+                                         ;5752          ;1------------------------------;                                           
+                                         ;5753          READ,SIZE[LONG],                ; GET STARTING ADD OF RESTART ROUTINE       
+U 085B, 0886,05BE,402D,8050,0085,C       ;5754          M[TEMP0]_R[ZERO]                ; INIT RPB CHECKSUM ACC                     
+                                         ;5755                                          ; IF THIS READ FAILS CONTROL WILL BE        
+                                         ;5756                                          ; PASSED THROUGH SLOT 5 OF MACHLCHECK       
+                                         ;5757                                          ; DISPATCH TABLE                            
+                                         ;5758  =0                                                                                  
+                                         ;5759          ;0------------------------------;                                           
+                                         ;5760          VA_R[TEMP2]_M[MDR],             ; SAVE STARTING ADD OF RESTART ROUTINE      
+                                         ;5761          WX.NE.0?,                       ; MAKE SURE IT'S NOT 0                      
+U O85C, 0485,2592,4A70,84A7,0085,F       ;5762          NEXT/BO.CHECK_RESTART_ADDRESS   ;                                           
+                                         ;5763                                                                                      
+                                         ;5764          ;1------------------------------;                                           
+U 085D, 0C80,0036,4030,0047,0087,8       ;5765          NEXT/BO.BAD_RPB1                ; CATCH THE MACHINE CHECK                   
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

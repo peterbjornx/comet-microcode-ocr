@@ -1,58 +1,58 @@
-                                                                                                                                    
-                                                                                                                                    
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   42
+;    CHARTS.MIC              Macro Level Charts         : Console Commands                                                          
                                                                                                                                     
 ;1161   .TOC "  Macro Level Charts              : Console Commands"                                                                 
 ;1162                                                                                                                               
 ;1163   ;    E [<QUALIFIER-LIST>] [<SP> <ADDRESS>] <CR>              ; Examine                                                      
-;1164   ;    D [<QUALIFIER-LIST>] <SP> <ADDRESS>                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+;1164   ;    D [<QUALIFIER-LIST>] <SP> <ADDRESS> <SP> <DATA> <CR>    ; Deposit                                                      
+;1165   ;        Qualifiers :    /B       ; Size IS Byte                                                                            
+;1166   ;                        /W       ; Size IS Word                                                                            
+;1167   ;                        /L       ; Size IS Long                                                                            
+;1165   ;                        /V       ; Virtual Address                                                                         
+;1166   ;                        /P       ; Physical Address                                                                        
+;1170   ;                        /I       ; IPR                                                                                     
+;1171   ;                        /G       ; GPR                                                                                     
+;1172   ;        Address    : Hex Number                                                                                            
+;1173   ;                         *       ; Last location                                                                           
+;1174   ;                         P       ; The PSL                                                                                 
+;1175   ;                                                                                                                           
+;1176   ;    E<CR>                                                   ; Examine Next Location                                        
+;1177   ;                                                                                                                           
+;1178   ;    D<SP> + <SP> <DATA> <SP> <CR>                           ; Deposit Next Location                                        
+;1179   ;                                                                                                                           
+;1180   ;    H <CR>                                                  ; HALT (No-op)                                                 
+;1181   ;                                                                                                                           
+;1182   ;    I <CR>                                                  ; Initialize                                                   
+;1183   ;                                                                                                                           
+;1184   ;    T <CR>                                                  ; Execute Micro Verify Sequence                                
+;1185   ;                                                                                                                           
+;1186   ;    C <CR>                                                  ; Continue the Processor                                       
+;1187   ;                                                                                                                           
+;1188   ;    N <CR>                                                  ; Single Step                                                  
+;1189   ;                                                                                                                           
+;1190   ;    B l<QUALIFIFR-LIST>] [<SP> ddcu ] <CR>                  . Boot                                                         
+;1191   ;        Qualifiers : /X          ; Inhibit Execution of Microverify Seguence                                               
+;1192   ;                   : /Hex Number ; Boot Control Flags (R5)                                                                 
+;1193   ;        dd                       ; Device                                                                                  
+;1194   ;        c                        ; Adapter                                                                                 
+;1195   ;        u                        ; Unit number                                                                             
+;1196   ;                                                                                                                           
+;1197   ;    S <SP> <ADDRESS> <CR>                                   ; Start                                                        
+;1198   ;                                ; Initialize the Processor                                                                 
+;1199   ;                                ; PC <- Address                                                                            
+;1200   ;                                ; Start the processor                                                                      
+;1201   ;                                                                                                                           
+;1202   ;    X <SP><ADDRESS><SP><0'COUNT><CR><CKSUM1><DATA><CKSUM2>  ; Binary Load                                                  
+;1203   ;        Address    ; Start Address of Load                                                                                 
+;1204   ;        (ount      ; No. of Bytes (Unsigned 30 bit number)                                                                 
+;1205   ;        (ksum1     ; 2's Comp rheCksum of Command String                                                                   
+;1206   ;        Data       ; Count Bytes of Binary Data                                                                            
+;1207   ;        Cksum2     ; 2's Comp Checksum of Data                                                                             
+;1208   ;                                                                                                                           
+;1209   ;    X <SP> <ADDRESS> <SP> <1'COUNT> <CR> <CKSUM>            ; Binary Read                                                  
+;1210   ;        Address    ; Start Address of Load                                                                                 
+;1211   ;        Count      ; No. of Bytes (Unsigned 30 bit number)                                                                 
+;1212   ;        Cksum      ; 2's Comp CheCksum of (ommand String                                                                   
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

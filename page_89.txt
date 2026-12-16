@@ -3,7 +3,7 @@
                                                                                                                                     
 ;3216   .TOC "  Machine Definition              : RSRC, SPW"                                                                        
 ;3217                                                                                                                               
-;3218   RSRC/=<39:34>,.DEFAULT=0;R SCRATCH_PAD ADD CTRL RTMP=0-15,GPR=16-31,IPR=32-47                                               
+;3218   RSRC/=<39:34>,.DEFAULT=0;R SCRATCH PAD ADD CTRL RTMP=0-15,GPR=16-31,IPR=32-47                                               
 ;3219                           ;DEFAULT TO RTMP7 FOR LIT/(LITRL,LONLIT)                                                            
 ;3220                                                                                                                               
 ;3221           TEMP0=00        ;RTMP - DUAL PORT TEMP 0                                                                            
@@ -53,8 +53,8 @@
 ;3265           P1BR=2A         ;IPR  - P1 BASE REGISTER                                                                            
 ;3266           P1LR=2B         ;IPR  - P1 LENGTH REGISTER                                                                          
 ;3267           SBR=2C          ;IPR  - SYSTEM BASE REGISTER                                                                        
-;3268           SlR=2D          ;IPR  - SYSTEM LENGTH REGISTER                                                                      
-;3269           SPNICR.SPICR=2E ;IPR  - N XT INTERVAL REGISTER                                                                      
+;3268           SLR=2D          ;IPR  - SYSTEM LENGTH REGISTER                                                                      
+;3269           SPNICR.SPICR=2E ;IPR  - NEXT INTERVAL REGISTER                                                                      
 ;3270           MM.TEMP4=2F     ;MEMORY MANAGEMENT TEMP 4                                                                           
                                                                                                                                     
                                                                                                                                     

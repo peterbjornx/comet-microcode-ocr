@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page 1126
+;    UVERFY.MIC              MICRO VERIFY                       : TEST INITIALIZATION                                               
+                                                                                                                                    
+                                         ;46101 .TOC "  MICRO VERIFY                    : TEST INITIALIZATION"                      
+                                         ;46102                                                                                     
+                                         ;46103 ;*****************************************************************************      
+                                         ;46104 ;       The micro verify routines are invoked by doing a PUSH,NEXT/MV.TEST and      
+                                         ;46105 ;       upon successful completion a RETURN [+1] is done.                           
+                                         ;46106 ;                                                                                   
+                                         ;46107 ;       At the start of micro verify, a '%' is typed at the console.  If            
+                                         ;46108 ;       all tests run successfully, a second '%' is typed.  If an error is          
+                                         ;46109 ;       detected, a single error character (see list below) is typed at the         
+                                         ;46110 ;       console and then the CPU is halted in console mode.  When the CPU           
+                                         ;46111 ;       halts an error code will be typed in place of the PC (see list below)       
+                                         ;46112 ;       and a halt code of /tbs/ which will indicate this halt is due to an         
+                                         ;46113 ;       error condition in micro verify.                                            
+                                         ;46114 ;                                                                                   
+                                         ;46115 ;       The following is a list or the test sections and their associated           
+                                         ;46116 ;       error codes (for a complete error list see CHARTS):                         
+                                         ;46117 ;                                                                                   
+                                         ;46118 ;               PC+2(see below) CHAR            TEST NAME                           
+                                         ;46119 ;               0000000X        @               R-BUS, W-BUS, D-REG TEST            
+                                         ;46120 ;               0000003X        (               M-BUS, Q-REG TEST                   
+                                         ;46121 ;               0000005X        E               SCRATCH PAD TEST                    
+                                         ;46122 ;               0000006X        F               SCRATCH PAD EXPLICIT ADDR MTEMPS    
+                                         ;46123 ;               0000009X        I               SCRATCH PAD FXPLICIT ADDR RTEMPS    
+                                         ;46124 ;               000000AX        J               SCRATCH PAD EXPLICIT ADDR IPRS      
+                                         ;46125 ;               000000CX        L               SCRATCH PAD EXPLICIT ADDR GPRS      
+                                         ;46126 ;               000000CE        L               SCRATCH PAD DUAL PORT ADDRESS       
+                                         ;46127 ;               000000FX        O               XB, IR, OSR TEST                    
+                                         ;46128 ;               0000011X        Q               XB, PC_PC+ISIZE TEST                
+                                         ;46129 ;               0000012X        R               DSIZE TEST                          
+                                         ;46130 ;               0000014X        T               DSIZE TEST                          
+                                         ;46131 ;               0000018X        X               CACHE PARITY CHECKER                
+                                         ;46132 ;               000001BX        [               TB PARITY CHECKER                   
+                                         ;46133 ;               000001DX        ]               CONTROL STORE PARITY CHECKER        
+                                         ;46134 ;               000001FX        ^               CACHE TEST                          
+                                         ;46135 ; *****NOTE*****                                                                    
+                                         ;46136 ;       The PC that is typed out on the console is 2 less than the value that       
+                                         ;46137 ;       micro verify loads into the PC.  To find the exact point of the error       
+                                         ;46138 ;       you should first add 2 to the PC then look in the listing for               
+                                         ;46139 ;       PC_ZLIT0[nnn] where nnn is the value of the typed out PC + 2.               
+                                         ;46140 ;*****************************************************************************      
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

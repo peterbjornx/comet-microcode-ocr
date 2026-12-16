@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICR02  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page 1133
+;    UVERFY.MIC              MICRO VERIFY                       ; SCRATCH PAD TEST                                                  
+                                                                                                                                    
+                                         ;46369 =001111                                                                             
+                                         ;46370 MV.SP.TEST.RTEMPS:                                                                  
+                                         ;46371         ;001111-------------------------;                                           
+                                         ;46372         Q_R[TEMP.R],WX.EQ.0?,           ; CHECK IF RTEMP IS ZERO                    
+U 158F, 0080,05BE.5A3C,0047,096B,8 322*  ;46373         NEXT/MV.SP.RTEMP.ADR.ERR        ;                                           
+                                         ;46374                                                                                     
+                                         ;46375 MV.SP.TEST.GPRS:                                                                    
+                                         ;46376         ;011111-------------------------;                                           
+                                         ;46377         Q_R[GPR.R],WX.EQ.0?,            ; CHECK IF GPR IS ZERO                      
+U 159F, 0880,05BE,5A3C,C047,096C,2 322*  ;46378         NEXT/MV.SP.GPR.ADR.ERR          ;                                           
+                                         ;46379                                                                                     
+                                         ;46380 MV.SP.TEST.IPRS:                                                                    
+                                         ;46381         ;101111-------------------------;                                           
+                                         ;46382         Q_R[IPR.R],WX.EQ.0?,            ; CHECK IF IPR IS ZERO                      
+U 15AF, 0C80,05BE,5A3C,8047,096C,8 322*  ;46383         NEXT/MV.SP.IPR.ADR.ERR          ;                                           
+                                         ;46384                                                                                     
+                                         ;46385         ;111111-------------------------;                                           
+                                         ;46386         D_RNUM_D+ZLIT0[8],              ; SKIP DUAL PORTS                           
+U 15BF, 0581,DC31,2030,4047,015F,F       ;46387         NEXT/MV.SP.TEST.MTEMPS          ;                                           
+                                         ;46388 =0                                                                                  
+                                         ;46389 MV.SP.RTEMP.ADR.ERR:                                                                
+                                         ;46390         ;0------------------------------; RTEMP WAS NOT ALL ZERO                    
+U 16B8, 0980,0C37,0032,8C87,003E,F       ;46391         PC_ZLIT0[051],NEXT/MV.ERROR     ; SET ERROR CODE.                           
+                                         ;46392                                                                                     
+                                         ;46393         ;1------------------------------;                                           
+U 16B9, 0084,0737,100C,0047,016B,A       ;46394         R[TEMP.R]_Q_CONX(1)             ; PREPARE TO FILL RTEMP WITH ONES           
+                                         ;46395 =0                                                                                  
+                                         ;46396 MV.SP.CHECK.RTEMPS:                                                                 
+                                         ;46397         ;0------------------------------;                                           
+                                         ;46398         WB_R[TEMP.R].XOR.Q,WX.EQ.0?,    ; COMPARE RTEMP AND Q                       
+U 16BA, 0880,003B,4A3C.0047,016C,0       ;46399         NEXT/MV.SP.RTEMP.ERROR          ;                                           
+                                         ;46400                                                                                     
+                                         ;46401         ;1------------------------------;                                           
+                                         ;46402         D_RNUM_D+ZLIT0[1],WB<5-0>?,     ; INCREMENT RTEMP ADDRESS AND CHECK         
+U 16BB, 0181,DC31,2230,0847,0958,F 377*  ;46403         NEXT/MV.SP.TEST.RTEMPS          ; IF DONE WITH RTEMPS                       
+                                         ;46404 =0                                                                                  
+                                         ;46405 MV.SP.RTEMP.ERROR:                                                                  
+                                         ;46406         ;0------------------------------; ERROR FILLING RTEMP WITH ONES             
+U 16C0, 0980,0C37,0032,9487,003E,F       ;46407         PC_ZLIT0[052],NEXT/MV.ERROR     ; SET ERROR CODE AND EXIT.                  
+                                         ;46408                                                                                     
+                                         ;46409         ;1------------------------------;                                           
+                                         ;46410         R[TEMP.R]_Q_((M[MDR]+Q).SL.1).OR.1, ; SET ANOTHER BIT IN RTEMP              
+                                         ;46411         DBZ STEPC?,                     ; LOOP UNTIL ALL ONES                       
+U 16C1, 0485,2109,D33C.0047,016B,A       ;46412         NEXT/MV.SP.CHECK.RTEMPS         ;                                           
+                                         ;46413 =0                                                                                  
+                                         ;46414 MV.SP.GPR.ADR.ERR:                                                                  
+                                         ;46415         ;0------------------------------; GPR NOT ALL ZEROS                         
+U 16C2, 0580,0C37,0032,A487,003E.F       ;46416         PC_ZLIT0[054],NEXT/MV.ERROR     ; SET ERROR CODE AND EXIT.                  
+                                         ;46417                                                                                     
+                                         ;46418         ;1------------------------------;                                           
+U 16C3, 0084,0737,100C,C047,016C,4       ;46419         R[GPR.R]_Q_CONX(1)              ; PREPARE T0 FILL GPR WITH ONES             
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

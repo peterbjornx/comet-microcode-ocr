@@ -27,7 +27,7 @@
 ; 39296         Interrupts and Exceptions       : REI                                                                               
 ; 39509         Interrupts and Exceptions       : Ird Rom Definition                                                                
 ; 39573         Interrupts and Exceptions       : Dsize Rom Definition                                                              
-; 3959  MM.MIC                                                                                                                      
+; 39596 MM.MIC                                                                                                                      
 ; 39597 REVISION 30.0                                                                                                               
 ; 39602         Revision history                                                                                                    
 ; 39625         Memory Management               : UNALIGNED READ                                                                    

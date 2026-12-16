@@ -36,7 +36,7 @@
 ; 47869         GH FLOAT Subroutines in ROM     : Generalized routines                                                              
 ; 47910         GH FLOAT Subroutines in ROM     : HFLOAT to Integer FX.CVTFI.HSUB.20                                                
 ; 47964         GH FLOAT Subroutines in ROM     : HFLOAT to Integer FX.CVTFI.HSUB.20                                                
-; 48002         GH FL AT Subroutines in ROM     : HFLOAT to Integer FX.CVTFI.HSUB.20                                                
+; 48002         GH FLOAT Subroutines in ROM     : HFLOAT to Integer FX.CVTFI.HSUB.20                                                
 ; 48054 FILLER.MIC                                                                                                                  
 ; 48055 REVISION 16.0                                                                                                               
 ; 48060         Revision history                                                                                                    

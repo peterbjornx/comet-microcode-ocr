@@ -1,60 +1,60 @@
+;    CMT098.MCX              MICR02  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  155
+;    CONSOL.MIC              Console Command Parser             :  Type Console Prompt, Decode Command Character                    
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6179  .TOC "  Console Command Parser          :  Type Console Prompt, Decode Command Chara
+                                         ;6180                                                                                      
+                                         ;6181  ;*****************************************************************************      
+                                         ;6182  ;       Entry Points    CN.PROMPT                                                   
+                                         ;6183  ;                                                                                   
+                                         ;6184  ;       Input           FPDOFFSET       Halt code                                   
+                                         ;6185  ;                                                                                   
+                                         ;6186  ;       Output          TEMP7           Cleared at start of new command line.       
+                                         ;6187  ;                                       Used to build checksum for X command.       
+                                         ;6188  ;                       TEMPO-TEMP3     Cleared                                     
+                                         ;6189  ;                       FPDOFFSET       80000000                                    
+                                         ;6190  ;                                                                                   
+                                         ;6191  ;       Resources       RNUM            If booting 1 means do micro verify          
+                                         ;6192  ;                                       also used in clearing temps                 
+                                         ;6193  ;                       (see Console Resource Usage)                                
+                                         ;6194  ;                       TEMP5, TEMP6                                                
+                                         ;6195  ;                                                                                   
+                                         ;6196  ;       Subroutines/External Labels                                                 
+                                         ;6197  ;                       CN.TYPE.CHAR                                                
+                                         ;6198  ;                       CN.PARSE.COMMAND                                            
+                                         ;6199  ;                       CN.GET.NEXT                                                 
+                                         ;6200  ;                       CN.CLEAR.TEMPS                                              
+                                         ;6201  ;                       CN.TYPE.PC                                                  
+                                         ;6202  ;                       CN.DO.COMMAND                                               
+                                         ;6203  ;                       BO.BOOT1                                                    
+                                         ;6204  ;                       BO.ACTION_SWITCH                                            
+                                         ;6205  ;                       BO.RESTART_HALT                                             
+                                         ;6206  ;                                                                                   
+                                         ;6207  ;       This sect on types the console input prompt <CR><LF>'>>>' and               
+                                         ;6208  ;       then checks the first character of the command line.                        
+                                         ;6209  ;       If a legal command character is typed TEMP6 is setup for that command       
+                                         ;6210  ;       and control is passed to CN.PARSE.COMMAND which finishes parsing the        
+                                         ;6211  ;       command line.  <CR> and ^P are also recognized and the proper action is     
+                                         ;6212  ;       taken (a new prompt or re-initialization of the console respectively).      
+                                         ;6213  ;       If the entire command line is rubbed out, LN.PARSE.COMMAND will return      
+                                         ;6214  ;       and processing continues at CN.NEW.LINE as if a prompt had iust been        
+                                         ;6215  ;       typed.                                                                      
+                                         ;6216  ;*****************************************************************************      
+                                         ;6217                                                                                      
+                                         ;6218  8AF:    ;*********FORCE ADDRESS*********;                                           
+                                         ;6219  CN.PROMPT:                                                                          
+                                         ;6220          ;-------------------------------; SHUT OUT ALL INTERRUPTS AND GIVE          
+U 08AF, 0120,0D37,0030,F807,008C,0       ;6221          PSL_ZLIT16[1F],CLEAR MM.NOINT   ; KERNAL PRIVILEDGE FOR MEMORY ACCESS       
+                                         ;6222                                                                                      
+                                         ;6223  =0      ;0------------------------------;                                           
+                                         ;6224          M[TEMP5]_ZLIT0[0D],             ; TYPE <CR><LF>                             
+U 08C0, 0586,5C37,0030,6847,049F,4       ;6225          PUSH,NEXT/CN.TYPE.CHAR          ; CHANGE ACCESS MODE TO KERNAL              
+                                         ;6226                                                                                      
+                                         ;6227          ;1------------------------------;                                           
+                                         ;6228          WB_M[FPDOFFSET].XOR.ZLIT0[6],   ;******NOP LEFT TO AVOID ROM CHANGE**       
+U 08C1, 0580,CC13,4A30,3047,00FF,7       ;6229          WX.EQ.0?                        ;                                           
+                                         ;6230                                                                                      
+                                         ;6231  0FF7:   ;*********FORCE ADDRESS*********;CONSTRAIN TO BLOCK PREVI0US BRANCH         
+                                         ;6232          CRAR_ZLIT16[0C0],               ;LOAD CRAR F0R CLEARING HALT PENDING        
+U 0FF7, 0580,0D37,06B6,0247,008D,0       ;6233          STACK FLAG?                     ;CHECK IF ATTEMPT RESTART/BOOT              
                                                                                                                                     
                                                                                                                                     

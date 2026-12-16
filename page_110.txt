@@ -8,7 +8,7 @@
 ;4079   MTEMP0_MDR.OR.ZLIT0[]           "SPW/MLONG,MSRC/MDR,LIT/LITRL,LITRL/@1,ROT/ZLIT0,MUX/M.S,ALU/OR"                            
 ;4080   MTEMP0_MDR.OR.ZLIT16[]          "SPW/MLONG,MSRC/MDR,LIT/LITRL,LITRL/@1,ROT/ZLIT16,MUX/M.S,ALU/OR"                           
 ;4081   MTEMP0_MDR.OR.ZLIT8[]           "SPW/MLONG,MSRC/MDR,LIT/LITRL,LITRL/@1,ROT/ZLIT8,MUX/M.S,ALU/OR"                            
-;4082   MTEMP0_MDR_(MDR+ZLIT0[]).SL.1   "SPW/MLONG.MSRC/MDR,WCTRL/MDR_WB,ALU/A+B+CI.SL,MUX/M.S,ROT/ZLIT0,LIT/LITRL,LITRL/@1"        
+;4082   MTEMP0_MDR_(MDR+ZLIT0[]).SL.1   "SPW/MLONG,MSRC/MDR,WCTRL/MDR_WB,ALU/A+B+CI.SL,MUX/M.S,ROT/ZLIT0,LIT/LITRL,LITRL/@1"        
 ;4083   MTEMP0_PC-R[]                   "SPW/MLONG,MSRC/PC,RSRC/@1,MUX/M.R1,ALU/A-B-CI"                                             
 ;4084   MTEMP0_PC.ANDNOT.R[]            "SPW/MLONG,MSRC/PC,RSRC/@1,MUX/M.R1,ALU/ANDNOT"                                             
 ;4085   MTEMP0_PC.OR.R[]                "SPW/MLONG,MSRC/PC,RSRC/@1,MUX/M.R1,ALU/OR"                                                 
@@ -17,20 +17,20 @@
 ;4088   MTEMP0_R[].RR.24 Q_PCBACK       "SPW/MLONG,RSRC/@1,ROT/RR.RR.SIZ,MSRC/PCBACK,ALPCTL/WX_S.Q_XM,VSIZE/1,DTYPE/LONG"           
 ;4089   MTEMP0 RBSP                     "MSRC/WB_RBSP,SPW/MLONG"                                                                    
 ;4090   MTEMP0_SEXT(MDR).XOR.Q          "SPW/MLONG,MSRC/MDR,MUX/XM.Q,ALUXM/SIGN,ALU/XOR"                                            
-;4091   MTEMP0 SEXT(XB)+RL] PC_PC+2     "SPW/MLONG,MSRC/XB.PC_PC+I,RSRC/@1,MUX/XM.R,ALUXM/SIGN,ALU/A+B+CI,                          
-;4092                         _                    ISTRM/ISIZE DSIZE,VSIZE/1,DTYPE/WORD"                                            
+;4091   MTEMP0 SEXT(XB)+R[] PC_PC+2     "SPW/MLONG,MSRC/XB.PC_PC+I,RSRC/@1,MUX/XM.R,ALUXM/SIGN,ALU/A+B+CI,                          
+;4092                                              ISTRM/ISIZE DSIZE,VSIZE/1,DTYPE/WORD"                                            
 ;4093   MTEMP0_SEXT(XB)+R[] PC_PC+4     "SPW/MLONG,MSRC/XB.PC_PC+I,RSRC/@1,MUX/XM.R,ALUXM/SIGN,ALU/A+B+CI,                          
-;4094                         _                    ISTRM/ISIZE_DSIZE,VSIZE/1,DTYPE/LONG"                                            
+;4094                                              ISTRM/ISIZE_DSIZE,VSIZE/1,DTYPE/LONG"                                            
 ;4095   MTEMP0 SEXT(XB)+R[] PC_PC+I     "SPW/MLONG,MSRC/XB.PC_PC+I,RSRC/@1,MUX/XM.R,ALUXM/SIGN,ALU/A+B+CI"                          
 ;4096   MTEMP0_UNPACK(MDR R[])          "SPW/MLONG,MSRC/MDR,ROT/GETFPF,RSRC/@1,ALPCTL/WX_S"                                         
-;4097   MTEMP0_VA+ZLITO[]               "SPW/MLONG,MSRC/VA,LIT/LITRL,LITRL/@1,ROT/ZLIT0,MUX/M.S,ALU/A+B+CI"                         
+;4097   MTEMP0_VA+ZLIT0[]               "SPW/MLONG,MSRC/VA,LIT/LITRL,LITRL/@1,ROT/ZLIT0,MUX/M.S,ALU/A+B+CI"                         
 ;4098   MTEMP0_VA-R[]                   "SPW/MLONG,ALU/A-B-CI,MUX/M.R1,MSRC/VA,RSRC/@1"                                             
-;4099   MTEMP0 XB PC_PC+4               "SPW/MLONG,ALU/OR,MUX/M.S,MSRC/XB.PC_PC+I,ROT/ZERO,ISTRM/ISIZE_DSIZE,VSIZE/1,DTYPE/LONG"    
+;4099   MTEMP0_XB PC_PC+4               "SPW/MLONG,ALU/OR,MUX/M.S,MSRC/XB.PC_PC+I,ROT/ZERO,ISTRM/ISIZE_DSIZE,VSIZE/1,DTYPE/LONG"    
 ;4100   MTEMP0_ZEXT(M[])                "MSRC/@1,SPW/MLONG,ROT/ZERO,MUX/XM.S,ALU/OR,ALUXM/ZERO"                                     
-;4101   MTEMP0 ZEXT(XB) PC_PC+1         "SPW/MLONG,ALU/OR,MUX/XM.S,MSRC/XB.PC_PC+I,ROT/ZERO,ISTRM/ISIZE_DSIZE,                      
+;4101   MTEMP0_ZEXT(XB) PC_PC+1         "SPW/MLONG,ALU/OR,MUX/XM.S,MSRC/XB.PC_PC+I,ROT/ZERO,ISTRM/ISIZE_DSIZE,                      
 ;4102                                                   VSIZE/1,DTYPE/BYTE,ALUXM/ZERO"                                              
 ;4103                                                                                                                               
-;4104   M[]_(MB Q).RL.1                 "MSRC/@1,SPW/MLONG,RSRC/ZERO,ALU/A+B+CI.SL,MUX/M.R2,ALUSHF/ROT,ALUCI/ZERO DQ2/SQL"          
+;4104   M[]_(MB Q).RL.1                 "MSRC/@1,SPW/MLONG,RSRC/ZERO,ALU/A+B+CI.SL,MUX/M.R2,ALUSHF/ROT,ALUCI/ZERO,DQ2/SQL"          
 ;4105   M[]_(MB Q).SL.1                 "MSRC/@1,SPW/MLONG,RSRC/ZERO,ALU/A+B+CI.SL,MUX/M.R2,ALUSHF/SHF,ALUCI/ZERO,DQ2/SQL"          
 ;4106   M[]_(MB R[]).RR.4               "MSRC/@1,SPW/MLONG,RSRC/@2,ROT/RR.MR.4,ALPCTL/WX_S"                                         
 ;4107   M[]_(MB R[]).RR.9               "MSRC/@1,SPW/MLONG,RSRC/@2,ROT/RR.MR.9,ALPCTL/WX_S"                                         

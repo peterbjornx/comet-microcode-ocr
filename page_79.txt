@@ -26,7 +26,7 @@
 ;2810           SPASTA=2E         ;        |        |          |          | SPASTA<1>    | SPASTA<0>                (NOTE 5)|       
 ;2811           CCBR=2D           ;        |        |          |          | CCBR<1>      | CCBR<0>                  (NOTE 7)|       
 ;2812           CCBR1.CCBR0.IR0=35;        |        |          | CCBR<1>  | CCBR<0>      | .NOT.IR<0>               (NOTE 8)|       
-;2813           CCBRO.SRKSTA0=36  ;        |        |          |          | CCBR<0>      | SRKSTA<0>                        |       
+;2813           CCBR0.SRKSTA0=36  ;        |        |          |          | CCBR<0>      | SRKSTA<0>                        |       
 ;2814           DSIZE=31          ;        |        |          |          | DSIZE<1>     | DSIZE<0>                (LATCHES)|       
 ;2815           DBZ.SC=0C         ;        |        |          |          |              | SC.EQ.0                          |       
 ;2816           NO.FPA=30         ;        |        |          |          |              | 0=FPA PRESENT, T=NO FPA          |       
@@ -34,15 +34,15 @@
 ;2818                             ;        |        |          |          |              | 1=WCS NOT PRESENT OR WCS DISABLED|       
 ;2819                             ;        |        |          |          |              |                                  |       
 ;2820           BR.SC-4.INT-TS=0D ;        |        |          | NOTE 3   | NOTE 3       | NOTE 3                           |       
-;2821           MM.ALL0W.INT=0B   ;        |        |          |          | NOTE 4       |                                  |       
+;2821           MM.ALLOW.INT=0B   ;        |        |          |          | NOTE 4       |                                  |       
 ;2822           INT-TIMSERV=2B    ;        |        |          |          | .NOT.INT     | TIMSERV                          |       
 ;2823           CCBR1.INT-TS=20   ;        |        |          |          | CCBR<1>      | (INT.OR.TIMSERV).AND.NOT.CCBR<1> |       
 ;2824                             ;        |        |          |          |              |                                  |       
 ;2825           FPD=0F            ;        |        |          |          |              | PSL<27>                          |       
 ;2826           PSLC=25           ;        |        |          |          |              | PSL<C>                           |       
 ;2827           PSLTP=2F          ;        |        |          |          |              | PSL<TP>                          |       
-;2828           UVCTR=1F          ;        |        | UVCTR<3> | UVCTR<2> | UVCTR<1>     | UVCTR<0>                 (NOTF 9)|       
-;2829           FPS1=34           ;        |        |          | NOT.HALT | START<1>     | START<0>                (NOTF 10)|       
+;2828           UVCTR=1F          ;        |        | UVCTR<3> | UVCTR<2> | UVCTR<1>     | UVCTR<0>                 (NOTE 9)|       
+;2829           FPS1=34           ;        |        |          | NOT.HALT | START<1>     | START<0>                (NOTE 10)|       
 ;2830           FPS2=33           ;        |        |          |          | BOOT<1>      | BOOT<0>                 (NOTE 11)|       
 ;2831           FPS3=32           ;        |        |          |          | ACLO         | FPLOCK                           |       
 ;2832           FLAG0=10          ;        |        |          |          |              | FLAG0                            |       

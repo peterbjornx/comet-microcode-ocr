@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page 1127
+;    UVERFY.MIC              MICRO VERIFY                       : TEST INITIALIZATION                                               
+                                                                                                                                    
+                                         ;46141 .REGION/MV.R1L,MV.R1H/MV.R2L,MV.R2H/MV.R3L,MV.R3H                                   
+                                         ;46142 162C:   ;*********FORCE ADDRESS*********;                                           
+                                         ;46143 MV.TEST:                                                                            
+                                         ;46144         ;0------------------------------;                                           
+U 162C, 0C80,0036,4030,0047,0487,9       ;46145         PUSH,NEXT/IN.INIT               ; DO INIT BEFORE TESTING                    
+                                         ;46146                                                                                     
+                                         ;46147 162D:   ;1------------------------------;                                           
+U 162D, 01A0,0CB7,0030,7687,0163,0       ;46148         MEMSCAR_ZLIT24[0E],STEPC_2      ; LOAD ADDRESS OF CMI DISABLE REGISTER      
+                                         ;46149                                                                                     
+                                         ;46150 =00     ;00-----------------------------;                                           
+                                         ;46151         M[TEMP5]_ZLIT0[0D],DEC STEPC,   ; TYPE <CR><LF>                             
+U 1630, 059E.5C37,0030,6847,049F,4       ;46152         PUSH,NEXT/CN.TYPE.CHAR          ; STEPC MUST BE 1.  RETURNED AS 1 ALSO)     
+                                         ;46153                                                                                     
+                                         ;46154         ;01-----------------------------;                                           
+                                         ;46155         M[TEMP5]_ZLIT0[25],             ; TYPE % TO INDICATE START OF TEST.         
+U 1631, 0586,5C37,0031.2847,049F,4       ;46156         PUSH,NEXT/CN.TYPE.CHAR          ;                                           
+                                         ;46157                                                                                     
+                                         ;46158         ;10-----------------------------;                                           
+U 1632, 0C80,0E77,0030,0607,0179,5       ;46159         MEMSCR_-1                       ; DISABLE THE CMI                           
+                                         ;46160 =                                                                                   
+                                         ;46161         ;-------------------------------;                                           
+U 1795, 0D81,DC37,2030,7847,0179,7       ;46162         D_RNUM_ZLIT0[0F]                ; PREPARE TO SAVE GPRS                      
+                                         ;46163                                                                                     
+                                         ;46164         ;-------------------------------;                                           
+                                         ;46165         VA_ZLIT0[13C],                  ;                                           
+U 1797, OD8O,0C37,0039,E4A7,0163,9       ;46166         NEXT/MV.SAVE.GPRS.01            ; SAVE THEM IN CACHE 100-13C                
+                                         ;46167 =00                                                                                 
+                                         ;46168 MV.SAVE.GPRS:                                                                       
+                                         ;46169         ;00-----------------------------;                                           
+                                         ;46170         WRITE R[GPR.R],SIZE[LONG],      ;                                           
+U 1638, 0080,05BE.402C,C5D8,0179,C       ;46171         NEXT/MV.FINISH.SETUP            ;                                           
+                                         ;46172                                                                                     
+                                         ;46173 MV.SAVE.GPRS.01:                                                                    
+                                         ;46174         ;01-----------------------------;                                           
+                                         ;46175         WRITE R[GPR.R],SIZE[LONG],      ;                                           
+U 1639, 0880,05BE,402C,C5D8,057D,D       ;46176         PUSH,NEXT/MV.STALL.FOR.CACHE    ;                                           
+                                         ;46177                                                                                     
+                                         ;46178         ;10-----------------------------;                                           
+U 163A, 0581,BC10,0030,24A7,0179,9       ;46179         VA_M[VA]-ZLIT0[4]               ;                                           
+                                         ;46180 =                                                                                   
+                                         ;46181         ;-------------------------------;                                           
+                                         ;46182         D_RNUM_D-ZLIT0[1],              ;                                           
+U 1799, 0581,DC30,2A70,0847,0963,8 378*  ;46183         WX.NE.0?,NEXT/MV.SAVE.GPRS      ;                                           
+                                         ;46184                                                                                     
+                                         ;46185 MV.FINISH.SETUP:                                                                    
+                                         ;46186         ;-------------------------------;                                           
+U 179C, 0484,05B7,O032,44E7.0179,D       ;46187         R[TEMP9]_0,MDR_0                ; MDR_0 TO ALLOW CACHE WRITE TO FINISH.     
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

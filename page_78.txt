@@ -20,7 +20,7 @@
 ;2756                                                                                                                               
 ;2757                           ; NOTE 05 : For Description of BUT/SPASTA Operation See Tables and Charts                           
 ;2758                                                                                                                               
-;2759                           ; NOTE 06 : For Description of BUT/SRKSTA 0peration See ROT & ROTSRK Micro field Definitions        
+;2759                           ; NOTE 06 : For Description of BUT/SRKSTA Operation See ROT & ROTSRK Micro field Definitions        
 ;2760                                                                                                                               
 ;2761                           ; NOTE 07 : For Description of BUT/CCBR Operation See Tables and Charts                             
 ;2762                                                                                                                               
@@ -43,7 +43,7 @@
 ;2779           NOP=0           ;NO BRANCH                                                                                          
 ;2780           IRD1=4          ;EVALUATE OPCODE AND 1ST OPERAND OF NEXT INSTRUCTION                                                
 ;2781           IRD1TST=5       ;SAME AS IRD1 EXCEPT NEXT ADDRESS IS FROM 'NEXT'                                                    
-;2782           IRDX=1          ;RE1URN FRCM OPERAND EVALUATION                                                                     
+;2782           IRDX=1          ;RETURN FROM OPERAND EVALUATION                                                                     
 ;2783           RETURN=2        ;POP U-STK AND RET TO 'STK + NEXT'(MOD64)                                                           
 ;2784           RET.DINH=3      ;POP U-STK AND RET TO 'STK + NEXT'(MOD64),DEST INH                                                  
 ;2785           LOD.INC.BRA=6   ;LOAD OSR, INC IRDCNT, BRANCH ON ADD MODE                                                           

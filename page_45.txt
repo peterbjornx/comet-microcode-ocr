@@ -1,60 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   45
+;    CHARTS.MIC              Micro Level Charts         : Micro Code Label Prefixes                                                 
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+;1312   .TOC "  Micro Level Charts              : Micro Code Label Prefixes"                                                        
+;1313                                                                                                                               
+;1314   ;   Label ID    Micro Code Description                                                                                      
+;1315                                                                                                                               
+;1316   ;       BO      Bootstrap                                                                                                   
+;1317                                                                                                                               
+;1318   ;       CH      Change Mode                                                                                                 
+;1319                                                                                                                               
+;1320   ;       CM      Compatability Mode                                                                                          
+;1321                                                                                                                               
+;1322   ;       CN      Console Command Parser                                                                                      
+;1333                                                                                                                               
+;1334   ;       CO      Contro|                                                                                                     
+;1325                                                                                                                               
+;1326   ;       CR      Cyclic Redundancy Check                                                                                     
+;1327                                                                                                                               
+;1328   ;       CS      Character String                                                                                            
+;1329                                                                                                                               
+;1330   ;       DS      Decimal String                                                                                              
+;1331                                                                                                                               
+;1332   ;       FD      Edit                                                                                                        
+;1333                                                                                                                               
+;1334   ;       FI      FPA Interface                                                                                               
+;1335                                                                                                                               
+;1336   ;       FP      Floating Point                                                                                              
+;1337                                                                                                                               
+;1338   ;       FX      Floating Point Extension For G and H Data Types                                                             
+;1339                                                                                                                               
+;1340   ;       GL      Global Code                                                                                                 
+;1341                                                                                                                               
+;1342   ;       IF      Interrupts and Exceptions                                                                                   
+;1343                                                                                                                               
+;1344   ;       IL      Integer, Logical, & Address                                                                                 
+;1345                                                                                                                               
+;1346   ;       IN      Initialize                                                                                                  
+;1347                                                                                                                               
+;1348   ;       LS      Load and Save Processor Context                                                                             
+;1349                                                                                                                               
+;1350   ;       MM      Memory Management                                                                                           
+;1351                                                                                                                               
+;1352   ;       MP      Move To and From Processor Register                                                                         
+;1353                                                                                                                               
+;1354   ;       MS      Miscellaneous                                                                                               
+;1355                                                                                                                               
+;1356   ;       MV      Micro Verify                                                                                                
+;1357                                                                                                                               
+;1358   ;       OS      Native Mode Operand Specifier                                                                               
+;1359                                                                                                                               
+;136O   ;       PC      Procedure Call                                                                                              
+;1361                                                                                                                               
+;1362   ;       PR      Probe                                                                                                       
+;1363                                                                                                                               
+;1364   ;       QU      Queue                                                                                                       
+;1365                                                                                                                               
+;1366   ;       VF      Variable length Bit Field                                                                                   
                                                                                                                                     
                                                                                                                                     

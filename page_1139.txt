@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-N0V-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page 1132
+;    UVERFY.MIC              MICRO VERIFY                       : SCRATCH PAD TEST                                                  
+                                                                                                                                    
+                                         ;46318 .TOC "  MICRO VERIFY                    : SCRATCH PAD TEST"                         
+                                         ;46319                                                                                     
+                                         ;46320 ;***********************************************************************            
+                                         ;46321 ;                                                                                   
+                                         ;46322 ;       Resources       DREG            Hold register number for loading RNUM.      
+                                         ;46323 ;                       RNUM            Used for addressing scratch pads.           
+                                         ;46324 ;                       STEPC           Used to loop on filling s.p. with ones.     
+                                         ;46325 ;                       QREG            Temp used to fill s.p. with ones.           
+                                         ;46326 ;                       FLAG1           Set to flag end of s.p. test.               
+                                         ;46327 ;                                                                                   
+                                         ;46328 ;       Output          PC              Error code if error exit.                   
+                                         ;46329 ;                                                                                   
+                                         ;46330 ;       This section does a memory test of the 48 scratch pads that are             
+                                         ;46331 ;       driven onto the R-bus (16 RTEMPs, 16 GPRs, and 16 IPRs) and the             
+                                         ;46332 ;       16 scratch pads that are driven onto the M-bus (the 8 dual ports are        
+                                         ;46333 ;       tested twice).                                                              
+                                         ;46334 ;       First all 56 (not 64 since 8 are dual port) scratch pads are zeroed.        
+                                         ;46335 ;       Then starting with RTEMPO to RTEMP15(MM.TEMP1) each scratch pad is          
+                                         ;46336 ;       checked for zero and then filled with ones, one bit at a time.              
+                                         ;46337 ;       This is repeated for GPRO to GPR15(RTEMPGPR), IPR0(KSP) to                  
+                                         ;46338 ;       IPR15(MM.TEMP4) and MTEMP8 to MTEMP15(SISR).                                
+                                         ;46339 ;                                                                                   
+                                         ;46340 ;***********************************************************************            
+                                         ;46341                                                                                     
+                                         ;46342 MV.SP.TEST:                                                                         
+                                         ;46343         ;-------------------------------; LOAD RNUM TO ZERO ALL 16 SCRATCH          
+U 17A8, 0581,DC37,2030,7847,0161,5       ;46344         D_RNUM_ZLIT0[0F]                ; PADS IN EACH OF THE 4 GROUPS              
+                                         ;46345 =01                                                                                 
+                                         ;46346 MV.SP.ZERO:                                                                         
+                                         ;46347         ;01-----------------------------;                                           
+                                         ;46348         R[TEMP.R]_0,MDR_0,              ; ZERO RTEMPO RTEMP15(MM TEMP1)             
+U 1615, 0C84,05B7,003C,04E7,017A,9       ;46349         NEXT/MV.SP.ZERO.GPR             ;                                           
+                                         ;46350                                                                                     
+                                         ;46351         ;11-----------------------------;                                           
+                                         ;46352         STEPC_D_RNUM_ZLIT0[0],          ; INIT RNUM FOR START OF TEST               
+U 1617, 0981,DC37,2030,0107,0158,F       ;46353         NEXT/MV.SP.TEST.RTEMPS          ;                                           
+                                         ;46354                                                                                     
+                                         ;46355 MV.SP.ZERO.GPR:                                                                     
+                                         ;46356         ;-------------------------------;                                           
+U 17A9, 0484,05B7,003C,C047,017A,A       ;46357         R[GPR.R]_0                      ; ZERO GPR0 GPR15(RTMPGPR)                  
+                                         ;46358                                                                                     
+                                         ;46359         ;-------------------------------;                                           
+U 17AA, 0884,05B7,003C,8047,017A,B       ;46360         R[IPR.R]_0                      ; ZERO IPR0(KSP)-IPR15(MM.TEMP4)            
+                                         ;46361                                                                                     
+                                         ;46362         ;-------------------------------;                                           
+                                         ;46363         CLEAR FLAG1,                    ; CLEAR TO INDICATE BEGINNING OF TEST       
+U 17AB, 000F,05BE,403D,8047,017A,C       ;46364         M[TEMP.R]_R[ZERO]               ; ZERO MTEMP0-MTEMP15(SISR)                 
+                                         ;46365                                                                                     
+                                         ;46366         ;-------------------------------;                                           
+                                         ;46367         D_RNUM_D-ZLIT0[1],SIZE[LONG],   ; LOOP TO ZERO ALL 16 TEMPS                 
+U 17AC, 0581,DC30,2B60,0847,0961,5 413*  ;46368         SIGND CMP DEF?,NEXT/MV.SP.ZERO  ;                                           
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

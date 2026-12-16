@@ -1,57 +1,57 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  148
+;      INIT.MIC              Initialize Microcode for the Console and Power up                                                      
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;5928          ;-------------------------------;                                           
+U 087D, 0880,05B7,0030,0167,0086,A       ;5929          TCSR_0                          ;TCSR_0                                     
+                                         ;5930                                                                                      
+                                         ;5931  =0      ;0------------------------------;                                           
+                                         ;5932          PUSH,                           ;JSR                                        
+                                         ;5933          ASTLVL_[4],                     ;DONE WITH CACHE                            
+U 086A, 0980,0CB7,0030,2707,0487,A       ;5934          NEXT/IN.PC_0                    ;ASTLVL GETS 4                              
+                                         ;5935                                          ;CALL PC GETS 0                             
+                                         ;5936                                          ;THIS FLUSHES OUT XB                        
+                                         ;5937                                                                                      
+                                         ;5938          ;1------------------------------;                                           
+                                         ;5939          PME_0 FPDOFFSET_3,              ; SET POWER UP CODE FOR VMS RESTART         
+U 086B, 0586,CC37,0030,1A81,007D,F       ;5940          PROCESS INIT                    ;PROCESS INIT                               
+                                         ;5941                                                                                      
+                                         ;5942  7DF:    ;*********FORCE ADDRESS*********;                                           
+U 07DF, 0980,0DB7,2030,1847,007E,0       ;5943          D_ZLIT8[3]                      ; LOAD COUNT FOR HOLDING IO RESET           
+                                         ;5944  7E0:                                                                                
+                                         ;5945  IN.IORESET:                                                                         
+                                         ;5946          ;*********FORCE ADDRESS*********;                                           
+                                         ;5947          IO RESET,D_D-1,WX.EQ.0?,        ; INITIALIZE THE UNIBUS                     
+U 07E0, 0080,0E71,2A30,0043,087E,0 378*  ;5948          NEXT/IN.IORESET                 ; FOR 200 MICRO SECONDS.                    
+                                         ;5949                                                                                      
+                                         ;5950  7E1:    ;*********FORCE ADDRESS*********;                                           
+U 07E1, 0580,0D37,0034,0267,007E,2       ;5951          TRAR_ZLIT16[80]                 ; LOAD ADDRESS OF RECEIVER DONE AND IE      
+                                         ;5952                                                                                      
+                                         ;5953  7E2:    ;*********FORCE ADDRESS*********.                                           
+U 07E2, 0180,0D37,0030,02E7,007E,3       ;5954          TU58REGS_ZLIT16[0]              ; CLEAR DONE AND IE                         
+                                         ;5955                                                                                      
+                                         ;5956  7E3:    ;*********F0RCE ADDRESS*********;                                           
+U 07E3, 0580,0D37,0032,0267,007E,4       ;5957          TRAR_ZLIT16[40]                 ; LOAD ADDRESS OF TRANS READY AND IE        
+                                         ;5958                                                                                      
+                                         ;5959  7E4:    ;*********FORCE ADDRESS*********;                                           
+U 07E4, 0084,05B7,0033,42E7,0087,E       ;5960          TU58REGS_R[TEMP13]_0            ; CLEAR READY, IE AND CONSOLE SAVED MME     
+                                         ;5961                                                                                      
+                                         ;5962          ;-------------------------------;                                           
+U 087E, 0180,0D37,0036,0247,0087,F       ;5963          CRAR_ZLIT16[0C0]                ; ADDRESS TXCSR                             
+                                         ;5964                                                                                      
+                                         ;5965          ;-------------------------------;                                           
+                                         ;5966          CONREGS_ZLIT16[40],             ; CLEAR CON HALT                            
+                                         ;5967          FLAG2?,                         ;FLAG2 SAYS NOT POWER UP OR POWER UP        
+U 087F, 0D80,0D37,04B2,02C7,0082,9       ;5968          NEXT/IN.FLAG2.NOT.SET           ;FLAG2 SAYS WHICH WAY USER ENTERED          
+                                         ;5969                                                                                      
+                                         ;5970  =0**                                                                                
+                                         ;5971  IN.FLAG2.NOT.SET:                                                                   
+                                         ;5972          ;0**----------------------------;                                           
+                                         ;5973          M[SCBB]_-1,                     ;SCBB GETS -1                               
+U 0829, 0C86,EE77,00B0,0047,0000,1       ;5974          RETURN [1]                      ;POWER UP                                   
+                                         ;5975                                                                                      
+                                         ;5976          ;1**----------------------------;                                           
+                                         ;5977          M[TEMP6]_ZLIT0[0D],             ;TEMP6 GETS A <CR>                          
+U 082D, 0986,6C37,00B0,6847,0000,1       ;5978          RETURN [1]                      ;BOOTSUB OR START OR INIT OR BOOT?          
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     
