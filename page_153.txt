@@ -1,4 +1,4 @@
-;    CMT098.MCX              MICR02  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  155
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  155
 ;    CONSOL.MIC              Console Command Parser             :  Type Console Prompt, Decode Command Character                    
                                                                                                                                     
                                          ;6179  .TOC "  Console Command Parser          :  Type Console Prompt, Decode Command Chara
@@ -54,7 +54,7 @@ U 08C0, 0586,5C37,0030,6847,049F,4       ;6225          PUSH,NEXT/CN.TYPE.CHAR  
 U 08C1, 0580,CC13,4A30,3047,00FF,7       ;6229          WX.EQ.0?                        ;                                           
                                          ;6230                                                                                      
                                          ;6231  0FF7:   ;*********FORCE ADDRESS*********;CONSTRAIN TO BLOCK PREVI0US BRANCH         
-                                         ;6232          CRAR_ZLIT16[0C0],               ;LOAD CRAR F0R CLEARING HALT PENDING.       
+                                         ;6232          CRAR_ZLIT16[0C0],               ;LOAD CRAR FOR CLEARING HALT PENDING.       
 U 0FF7, 0580,0D37,06B6,0247,008D,0       ;6233          STACK FLAG?                     ;CHECK IF ATTEMPT RESTART/BOOT              
                                                                                                                                     
                                                                                                                                     

@@ -36,7 +36,7 @@ U 08DF, 0884,9592,4232,4047,008C,0       ;6773          WB<5-0>?,NEXT/CN.EXAMINE
 U 08C2, 0084,0731,0002,8050,008C,3       ;6779          R[TEMP10]_D+CONX(1)             ; UPDATE NEW DEFAULT ADDRESS                
                                          ;6780                                                                                      
                                          ;6781          ;0011---------------------------;                                           
-                                         ;6782          MDR_M[MDR].RL.24,               ; LEFT JUSTIFY 2 DIGITS TO TYPE             
+                                         ;6782          MDR_M[MDR].RL.24,               ; LEFT JUSTIFY 2 DIGITS TO TYPE.            
 U 08C3, 0081,23B7,0000,0467,008F.8       ;6783          NEXT/CN.TYPE.RESULT             ;                                           
                                          ;6784                                                                                      
                                          ;6785          ;0100---------------------------;                                           

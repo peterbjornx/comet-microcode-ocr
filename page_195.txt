@@ -1,4 +1,4 @@
-;    CMT098.MCX              MICR02  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00  Clock rate = 160ns                  Page  197
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00  Clock rate = 160ns                  Page  197
 ;    CONSOL.MIC              Console Command Parser             :       CN.TYPE.NUMBER                                              
                                                                                                                                     
                                          ;7879  .TOC "  Console Command Parser          :       CN.TYPE.NUMBER"                     
