@@ -1,42 +1,42 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  168
+;    CONSOL.MIC              Console CommandLParser             :        EXAMINE ROUTINE                                            
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6711  .TOC "  Console Command Parser          :        EXAMINE ROUTINE"                   
+                                         ;6712                                                                                      
+                                         ;6713  ;*****************************************************************************      
+                                         ;6714  ;       Entry Point     CN.DO.EXAMINE                                               
+                                         ;6715  ;                                                                                   
+                                         ;6716  ;       Output          TEMP7           Address to be typed by CN.TYPE.RESULT       
+                                         ;6717  ;                       RTEMP9          # of digits to type in CN.TYPE.RESULT       
+                                         ;6718  ;                       MTEMP10         Space char to type in CN.TYPE.RESULT        
+                                         ;6719  ;                       MDR             Input IPR # to MP.MFPR and hold result      
+                                         ;6720  ;                                       data to be typed by CN.TYPE.RESULT          
+                                         ;6721  ;                                                                                   
+                                         ;6722  ;       Resources       MM.TEMP2        Save MDR when converting virtual to phy     
+                                         ;6723  ;                       DREG            Temporary                                   
+                                         ;6724  ;                       RNUM            Address GPR to be examined                  
+                                         ;6725  ;                       LONLIT          Mask undefined bits from PSL                
+                                         ;6726  ;                       TEMP1. TEMP6, MTEMP8, RTEMP8, MTEMP9, RTEMP10               
+                                         ;6727  ;                                                                                   
+                                         ;6728  ;       Subroutines/External Labels                                                 
+                                         ;6729  ;                       CN.TYPE.RESULT                                              
+                                         ;6730  ;                       CN.TYPE.CHAR                                                
+                                         ;6731  ;                       CN.TYPE.DATA                                                
+                                         ;6732  ;                       MP.MFPR                                                     
+                                         ;6733  ;                                                                                   
+                                         ;6734  ;       This section processes all examines. MDR is either Ioaded from memory       
+                                         ;6735  ;       or from a GPR, for IPR's MP.MFPR is called to get the data into MDR.        
+                                         ;6736  ;       If a default address is to be used it is detected here and the new          
+                                         ;6737  ;       default address for the next examine/deposit is also calculated here.       
+                                         ;6738  ;*****************************************************************************      
+                                         ;6739                                                                                      
+                                         ;6740  =0                                                                                  
+                                         ;6741  CN.DO.EXAMINE                                                                       
+                                         ;6742          ;0------------------------------;                                           
+U 0982, 0886,15BE,4032,8047,0098,3       ;6743          M[TEMP1]_R[TEMP10]              ; USE ADDRESS FROM PREVIOUS COMMAND.        
+                                         ;6744                                                                                      
+                                         ;6745          ;1------------------------------;                                           
+U 0983, 0886,75BE,6030,44A7,008C,F       ;6746          VA_D_M[TEMP7]_R[TEMP1]          ; LOAD ADDRESS TO EXAMINE AND SAVE IT       
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

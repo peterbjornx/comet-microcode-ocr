@@ -1,57 +1,57 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  169
+;    CONSOL.MIC              Console Command Parser             :        EXAMINE ROUTINE                                            
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6747          ;-------------------------------; MOVE NEW SPACE SWITCH TO                  
+                                         ;6748          R[TEMP8]_M[TEMP8],              ; SAVED SPACE SWITCH.                       
+U 08CF, 0C84,8592,4272,0047,0093,8       ;6749          WB<1-0>?                        ; BRANCH ON SPACE SWITCH.                   
+                                         ;6750                                                                                      
+                                         ;6751  =00     ;00-----------------------------;                                           
+                                         ;6752          M[TFMP10]_ZLIT0[50],            ; LOAD 'P' FOR CN.TYPE.RESULT               
+U 0938, 0D86,AC37,0032,8047,008D,A       ;6753          NEXT/CN.EXAMINE                 ;                                           
+                                         ;6754                                                                                      
+                                         ;6755          ;01-----------------------------;                                           
+                                         ;6756          R[MM.TEMP2]_M[MDR],             ; SAVE MDR                                  
+U 0939, 0885,2592,4039,8047,0491,8       ;6757          PUSH,NEXT/CN.VIRT.TO.PHY        ; GET VIRTUAL ADDRESS INTO TEMP7            
+                                         ;6758                                                                                      
+                                         ;6759          ;10-----------------------------;                                           
+                                         ;6760          RNUM_R[TEMP1],                  ; LOAD GPR ADDRESS                          
+U 093A, 0081,D5BE,4030,4047,008E,5       ;6761          NEXT/CN.E.GPR                   ; DO EXAMINE OF GPR                         
+                                         ;6762                                                                                      
+                                         ;6763          ;11-----------------------------;                                           
+                                         ;6764          MDR_M[TEMP1],                   ; MOVE IPR # TO MDR FOR MP.MFPR             
+U 093B, 0480,1002,403D,8467,0090,3       ;6765          NEXT/CN.E.IPR                   ; DO EXAMINE OF IPR                         
+                                         ;6766                                                                                      
+                                         ;6767  CN.EXAMINE:                                                                         
+                                         ;6768          ;-------------------------------;                                           
+U 08DA, 0C80,83B7,0000,0607,008D,F       ;6769          MEMSCR_M[TEMP8].RL.24           ; SET MME ACCORDING TO SPACE SWITCH         
+                                         ;6770                                                                                      
+                                         ;6771          ;-------------------------------; MOVE NEW SIZE SWITCH TO                   
+                                         ;6772          R[TEMP9]_M[TEMP9],              ; SAVED SIZE SWITCH,                        
+U 08DF, 0884,9592,4232,4047,008C,0       ;6773          WB<5-0>?,NEXT/CN.EXAMINE.10     ; BRANCH ON SIZE.                           
+                                         ;6774                                                                                      
+                                         ;6775  =0000                                                                               
+                                         ;6776  CN.EXAMINE.10:                                                                      
+                                         ;6777  =0010   ;0010---------------------------.                                           
+                                         ;6778          READ,SIZE[BYTE],                ;                                           
+U 08C2, 0084,0731,0002,8050,008C,3       ;6779          R[TEMP10]_D+CONX(1)             ; UPDATE NEW DEFAULT ADDRESS                
+                                         ;6780                                                                                      
+                                         ;6781          ;0011---------------------------;                                           
+                                         ;6782          MDR_M[MDR].RL.24,               ; LEFT JUSTIFY 2 DIGITS TO TYPE             
+U 08C3, 0081,23B7,0000,0467,008F.8       ;6783          NEXT/CN.TYPE.RESULT             ;                                           
+                                         ;6784                                                                                      
+                                         ;6785          ;0100---------------------------;                                           
+                                         ;6786          READ,SIZE[WORD],                ;                                           
+U 08C4, 0884,0731,0012,8050,008C,5       ;6787          R[TEMP10]_D+CONX(2)             ; UPDATE NEW DEFAULT ADDRESS                
+                                         ;6788                                                                                      
+                                         ;6789          ;0101---------------------------;                                           
+                                         ;6790          MDR_M[MDR].RL.16,               ; LFFT JUSTIFY 4 DIGITS TO TYPE.            
+U 08C5, 0481,23B7,0010,0467,008F,8       ;6791          NEXT/CN.TYPE.RESULT             ;                                           
+                                         ;6792                                                                                      
+                                         ;6793  =1000   ;1000---------------------------;                                           
+                                         ;6794          RFAD,SIZE[LONG],                ;                                           
+                                         ;6795          R[TEMP10]_D+C0NX(4),            ; UPDATE NEW DEFAULT ADDRESS                
+U 08C8, 0084,0731,0022,8050,008F,8       ;6796          NEXT/CN.TYPE.RESULT             ;                                           
+                                         ;6797  =                                                                                   
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

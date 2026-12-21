@@ -1,7 +1,7 @@
 ;    CMT098.MCX              MICR02  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  153
 ;    CONSOL.MIC              Console Command Parser             :  Console Initialization                                           
                                                                                                                                     
-                                         ;6082  .TOC "  Console Command Parser          ;  Console Initialization"                  
+                                         ;6082  .TOC "  Console Command Parser          :  Console Initialization"                  
                                          ;6083                                                                                      
                                          ;6084  ;*****************************************************************************      
                                          ;6085  ;       Entry Points    16(HEX)         ^P and HALT bit set.                        
@@ -25,7 +25,7 @@
                                          ;6103  ;                       TEMP7           Pass number to type to CN.TYPE.NUMBER.      
                                          ;6104  ;                       MTEMP10         Pass # of digits to CN.TYPE.NUMBER.         
                                          ;6105  ;                       (for the following see resource usage at top of console)    
-                                         ;61O6  ;                       STEPC, TEMP5, RTEMP13, RTMPGPR                              
+                                         ;6106  ;                       STEPC, TEMP5, RTEMP13, RTMPGPR                              
                                          ;6107  ;                                                                                   
                                          ;6108  ;       Subroutines/External Labels                                                 
                                          ;6109  ;                       CN.TYPE.NUMBER                                              

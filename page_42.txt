@@ -8,8 +8,8 @@
 ;1165   ;        Qualifiers :    /B       ; Size IS Byte                                                                            
 ;1166   ;                        /W       ; Size IS Word                                                                            
 ;1167   ;                        /L       ; Size IS Long                                                                            
-;1165   ;                        /V       ; Virtual Address                                                                         
-;1166   ;                        /P       ; Physical Address                                                                        
+;1168   ;                        /V       ; Virtual Address                                                                         
+;1169   ;                        /P       ; Physical Address                                                                        
 ;1170   ;                        /I       ; IPR                                                                                     
 ;1171   ;                        /G       ; GPR                                                                                     
 ;1172   ;        Address    : Hex Number                                                                                            
@@ -52,7 +52,7 @@
 ;1209   ;    X <SP> <ADDRESS> <SP> <1'COUNT> <CR> <CKSUM>            ; Binary Read                                                  
 ;1210   ;        Address    ; Start Address of Load                                                                                 
 ;1211   ;        Count      ; No. of Bytes (Unsigned 30 bit number)                                                                 
-;1212   ;        Cksum      ; 2's Comp CheCksum of (ommand String                                                                   
+;1212   ;        Cksum      ; 2's Comp CheCksum of Command String                                                                   
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

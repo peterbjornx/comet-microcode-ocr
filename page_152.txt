@@ -1,10 +1,10 @@
 ;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  154
-;    C0NSOL.MIC              Console Command Parser                Console Initialization                                           
+;    CONSOL.MIC              Console Command Parser             :  Console Initialization                                           
                                                                                                                                     
                                          ;6129  884:    ;*********FORCE ADDRESS*********;                                           
                                          ;6130  CN.TYPE.PC:                                                                         
                                          ;6131          ;-------------------------------;                                           
-U 0884, 0900,0D37,0030,0247,0088,5       ;6132          CRAR_ZLIT16[0],CLEAR FLAGO      ; LOAD ADDRESS OF CONSOLE RECEIVER BUF      
+U 0884, 0900,0D37,0030,0247,0088,5       ;6132          CRAR_ZLIT16[0],CLEAR FLAG0      ; LOAD ADDRESS OF CONSOLE RECEIVER BUF      
                                          ;6133                                                                                      
                                          ;6134          ;-------------------------------;                                           
 U 0885, 040E,5036,4030,03C7,0089,3       ;6135          M[TEMP5]_CONREGS,CLEAR FLAG1    ; READ BUFFER TO CLEAR READY BIT            
@@ -27,29 +27,29 @@ U 08AC, 059E 5C37,0030.6847,049F.4       ;6149          PUSH,NEXT/CN.TYPE.CHAR  
 U 08AD, 0425,A592,4O31.C047,0088,C       ;6152          R[TEMP7]_M[PC],CLEAR MM.NOINT   ; CN.TYPE.NUM WANTS # IN TEMP7              
                                          ;6153                                                                                      
                                          ;6154  =00     ;00-----------------------------;                                           
-                                         ;6155          M[TFMP10T_ZLITO[8],             ; SETUP # OF DIGITS TO TYPE.                
+                                         ;6155          M[TEMP10]_ZLIT0[8],             ; SETUP # OF DIGITS TO TYPE.                
 U 088C, 0986,AC37,0030,4047,04A2,9       ;6156          PUSH,NEXT/CN.TYPE.NUMBER        ;                                           
                                          ;6157                                                                                      
                                          ;6158          ;01-----------------------------;                                           
-                                         ;6159          M[TEMP5]_ZLIT0[20],STEPC_2,     ; TYPE 2 SPACES                             
-U 088D, 01A6,5C37,0031.0047,049F,4       ;6160          PUSH,NEXT/CN.TYPE.CHAR  -       ;                                           
+                                         ;6159          M[TEMP5]_ZLIT0[20],STEPC_2,     ; TYPE 2 SPACES.                            
+U 088D, 01A6,5C37,0031.0047,049F,4       ;6160          PUSH,NEXT/CN.TYPE.CHAR          ;                                           
                                          ;6161                                                                                      
-                                         ;6162          ;10-----------------------------; SETUP TO TYPE HALT CODE                   
+                                         ;6162          ;10-----------------------------; SETUP TO TYPE HALT CODE.                  
 U 088E, 0884,C3B7,0001.C047,0088,8       ;6163          R[TEMP7]_M[FPDOFFSET].RR.8      ; CN.TYPE.NUM WANTS # IN TEMP7              
                                          ;6164  =                                                                                   
                                          ;6165  =000    ;000----------------------------;                                           
-                                         ;6166          M[TEMP1O] CONX(2),              ; SETUP # OF DIGITS TO TYPE.                
-U 0888, 0486,A737,0010,0047,04A2,9       ;6167          PUSH,NEXT7CN.TYPE.NUMBER        ;                                           
+                                         ;6166          M[TEMP10]_CONX(2),              ; SETUP # OF DIGITS TO TYPE.                
+U 0888, 0486,A737,0010,0047,04A2,9       ;6167          PUSH,NEXT/CN.TYPE.NUMBER        ;                                           
                                          ;6168                                                                                      
                                          ;6169          ;001----------------------------;                                           
                                          ;6170          RNUM_D_ZLIT0[0A],               ; CLEAR THE TEMPS                           
-U 0889, 0581,DC35,2030,5047,O497,1       ;6171          PUSH,NEXT/CN.CLEAR.TEMPS        ;                                           
+U 0889, 0581,DC35,2030,5047,0497,1       ;6171          PUSH,NEXT/CN.CLEAR.TEMPS        ;                                           
                                          ;6172                                                                                      
                                          ;6173          ;001----------------------------;                                           
-U O88A, 0986,9C37,0030,4047,008A,B       ;6T74          M[TEMP9]_ZLIT0[8T               ; SETUP DEFAULT SIZE 1O LONG                
+U 088A, 0986,9C37,0030,4047,008A,B       ;6174          M[TEMP9]_ZLIT0[8]               ; SETUP DEFAULT SIZE TO LONG                
                                          ;6175  =                                                                                   
                                          ;6176          ;-------------------------------;                                           
-                                         ;6177          R[TEMP9]_M[TEMP9],              ; SETUP SAVED SIZE 10 LONG                  
+                                         ;6177          R[TEMP9]_M[TEMP9],              ; SETUP SAVED SIZE TO LONG                  
 U 08AB, 0484,9592,4032,4047,008B,C       ;6178          NEXT/CN.SAVE.PSL                ;                                           
                                                                                                                                     
                                                                                                                                     

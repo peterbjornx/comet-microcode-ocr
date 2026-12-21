@@ -51,7 +51,7 @@
 ; 9845          Integer, Logical, & Address     : Ird Rom Definition                                                                
 ; 10514         Integer, Logical, & Address     :  Dsize Rom Definition                                                             
 ; 10617 FLOAT.MIC                                                                                                                   
-; 10618 Revision 26.O                                                                                                               
+; 10618 Revision 26.0                                                                                                               
 ; 10621         Revision History                                                                                                    
 ; 10655         Floating point and CRC          : MOVF                                                                              
 ; 10705         Floating point and CRC          : MOVD                                                                              

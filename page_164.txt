@@ -1,56 +1,56 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-N0V-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  166
+;    CONSOL.MIC              Console Command Parser             : Console Command Dispatch Table                                    
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6622  .TOC "  Console Command Parser          : Console Command Dispatch Table"'          
+                                         ;6623                                                                                      
+                                         ;6624  ;*****************************************************************************      
+                                         ;6625  ;       Entry Point     CN.DO.COMMAND                                               
+                                         ;6626  ;                                                                                   
+                                         ;6627  ;       Resources       TEMP1           Temporary for examine PSL                   
+                                         ;6628  ;                       TEMP3           Temporary for NEXT and CONTINUE             
+                                         ;6629  ;                       TEMP0, MTEMP8, RTMPGPR, FLAG0, FLAG2, STEPC                 
+                                         ;6630  ;       Subroutines/External Labels                                                 
+                                         ;6631  ;               CN.DO.EXAMINE                                                       
+                                         ;6632  ;                       CN.DO.DEPOSIT                                               
+                                         ;6633  ;                       CN.TYPE.PC                                                  
+                                         ;6634  ;                       CN.DO.CONTINUE                                              
+                                         ;6635  ;                       CN.DO.START                                                 
+                                         ;6636  ;                       CN.DO.BOOT                                                  
+                                         ;6637  ;                       CN.E.PSL                                                    
+                                         ;6638  ;                       CN.PROMPT                                                   
+                                         ;6639  ;                       CN.DO.X                                                     
+                                         ;6640  ;                       IN.INIT                                                     
+                                         ;6641  ;                       MV.TEST                                                     
+                                         ;6642  ;*****************************************************************************      
+                                         ;6643                                                                                      
+                                         ;6644  =110000                                                                             
+                                         ;6645  CN.DO.COMMAND:                                                                      
+                                         ;6646          ;110000-------------------------; EXAMINE                                   
+                                         ;6647          WB_M[TEMPO],WX.NE.0?,           ; CHECK IF NEW ADDRESS WAS TYPED            
+U 08B0, 0480,0592,4A70,0047,0098,2       ;6648          NEXT/CN.DO.EXAMINE              ;                                           
+                                         ;6649                                                                                      
+                                         ;6650          .11OOO1-------------------------; DEPOSIT                                   
+                                         ;6651          MEMSCR_M[TEMP8].RL.24,          ; SET MME ACCORDING TO SPACE SWITCH         
+                                         ;6652          FLAG0?,                         ; CHECK IF DATA HAS BEEN SPECIFIED.         
+U 08B1, C080,83B7,0400,0607,0098,6       ;6653          NEXT/CN.DO.DEPOSIT              ;                                           
+                                         ;6654                                                                                      
+                                         ;6655          .110010-------------------------; HALT                                      
+                                         ;6656          PC_R[RTMPGPR]+CONX(2),          ; RESTORE PC FOR TYPE OUT .                 
+U 08B2, 0080,073D,0017,C487,008A,F       ;6657          NEXT/CN.PROMPT                  ;                                           
+                                         ;6658                                                                                      
+                                         ;6659          .110011-------------------------; NEXT                                      
+                                         ;6660          M[TEMP3]_ZLIT16[0C0],           ; SETUP TO CLEAR HALT AND SET HALT PEND     
+                                         ;6661          CLEAR FLAG2,                    ; CLEAR FLAG2 TO AVOID CONFLICT WITH APT    
+U 08B3, 0116,3D37,0036,0047,0094,F       ;6662          NEXT/CN.DO.CONTINUE             ; JOIN C0NTINUE                             
+                                         ;6663                                                                                      
+                                         ;6664          .110100-------------------------; CONTINUE                                  
+                                         ;6665          MFTEMP3]_ZLIT16[40],            ; SETUP TO CLEAR HALT AND HALT PENDING      
+                                         ;6666          CLEAR FLAG2,                    ; CLFAR FLAG2 T0 AVOID CONFLICT WITH APT    
+U 08B4, 0516,3D37,0032,0047,0094,F       ;6667          NEXT/CN.DO.CONTINUE             ;                                           
+                                         ;6668                                                                                      
+                                         ;6669          .110101-------------------------; START                                     
+                                         ;6670          FLAG0?,SET FLAG0,               ; CHECK IF START ADDRESS HAS BEEN           
+U 08B5, 0840,0036,4430,0047,0094,0       ;6671          NEXT/CN.DO.START                ; SPECIFIFD. SET FLAG0 TO CLEAR MME.        
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

@@ -26,7 +26,7 @@
 ;1486   ;  if a TB miss occurs and the flag MM.NOINT is clear).                                                                     
 ;1487   ;                                                                                                                           
 ;1488   ;  The micro code pack routine  loaded at IE.FPD.PACK + FPDOFFSET observe                                                   
-;1489   ;  the foLlowing rules for packing:                                                                                         
+;1489   ;  the following rules for packing:                                                                                         
 ;1490   ;                                                                                                                           
 ;1491   ;       1) Wnen packing is complete the pack routine will branch                                                            
 ;1492   ;          to IE.PACK.DONE.                                                                                                 
@@ -40,7 +40,7 @@
 ;1500   ;                                                                                                                           
 ;1501   ;       4) Micro temp FPDOFFSET<16:8> is modified by IANDE before going to the                                              
 ;1502   ;          pack routine and must not be modified by the pack routine                                                        
-;1503   ;          (FPDOFFSET<7:O> will be preserved).                                                                              
+;1503   ;          (FPDOFFSET<7:0> will be preserved).                                                                              
 ;1504   ;                                                                                                                           
 ;1505   ;       5) In some cases the pack routine may need to return to the instruction                                             
 ;1506   ;          flows before branching to IE.PACK.DONE, if so the address at the                                                 

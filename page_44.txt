@@ -10,7 +10,7 @@
 ;1263   ; +-----+-----+---------------------------- --+-----+-----+-----------------------------------------------------------+     
 ;1264   ; | '@' |     | RBUS, WBUS TEST               | 'O' |     | XB/IR/OSR BIT TEST                                        |     
 ;1265   ; |     | 000 | BAD BIT IN DREG OR SUPROT     |     | 0F1 | ERROR IN XB<31:O>                                         |     
-;1266   ; |     | 001 | BAD BIT IN RBUS 0R WBUS       |     | 0F2 | ERROR IN XB<63:32>                                        |     
+;1266   ; |     | 001 | BAD BIT IN RBUS OR WBUS       |     | 0F2 | ERROR IN XB<63:32>                                        |     
 ;1267   ; |     |     |                               ;     | 0F4 | ERROR IN IR                                               |     
 ;1268   ; ; 'C' |     | MBUS TEST                     |     | 0F7 | ERROR IN OSR                                              |     
 ;1269   ; |     | 031 | BAD BIT INLQREG               |     |     |                                                           |     
@@ -46,7 +46,7 @@
 ;1299   ; |     | 0A4 | ERROR ADDRESSING IPR2         |     | 1B4 | BAD MACHINE CHECK FRROR SUMMARY REGISTER                  |     
 ;1300   ; |     | 0A7 | ERROR ADDRESSING IPR4         |     | 1B7 | FAILED TO GET GROUP 1 TB PARITY ERROR                     |     
 ;1301   ; |     | 0A8 | ERROR ADDRESSING IPR8         |     | 1B8 | BAD TB GROUP PARITY ERROR REGISTER                        |     
-;1302   ; |     |     |                               |     | 1BB | BAD MACHINE CHECK FRROR SUMMARY REGISTER                  |     
+;1302   ; |     |     |                               |     | 1BB | BAD MACHINE CHECK ERROR SUMMARY REGISTER                  |     
 ;1303   ;   'L' |     | GPR EXPLICIT ADDRESS TEST     |     |     |                                                           |     
 ;1304   ; |     | 0C1 | ERROR ADDRESSING RO           | ']' |     | CONTROL STORE PARITY ERROR TEST                           |     
 ;1305   ; |     | 0C2 | ERROR ADDRESSING R]           |     | 1D1 | FAILED TO GET CONTROL STORE PARITY ERROR                  |     

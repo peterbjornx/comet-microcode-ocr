@@ -12,8 +12,8 @@
 ;1320   ;       CM      Compatability Mode                                                                                          
 ;1321                                                                                                                               
 ;1322   ;       CN      Console Command Parser                                                                                      
-;1333                                                                                                                               
-;1334   ;       CO      Contro|                                                                                                     
+;1323                                                                                                                               
+;1324   ;       CO      Contro|                                                                                                     
 ;1325                                                                                                                               
 ;1326   ;       CR      Cyclic Redundancy Check                                                                                     
 ;1327                                                                                                                               
@@ -49,7 +49,7 @@
 ;1357                                                                                                                               
 ;1358   ;       OS      Native Mode Operand Specifier                                                                               
 ;1359                                                                                                                               
-;136O   ;       PC      Procedure Call                                                                                              
+;1360   ;       PC      Procedure Call                                                                                              
 ;1361                                                                                                                               
 ;1362   ;       PR      Probe                                                                                                       
 ;1363                                                                                                                               

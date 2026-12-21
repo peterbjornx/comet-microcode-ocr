@@ -25,26 +25,26 @@
 ;899    ;  ADDP6  21       BISW3  A9       CMPF   51       DECW   B7       MCOMB  92       MULL3  C5       SUBD2  62                
 ;900    ;  ADDW2  A0       BITB   93       CMPL   D1       DIVB2  86       MCOML  D2       MULP   25       SUBD3  63                
 ;901    ;  ADDW3  A1       BITL   D3       CMPP3  35       DIVB3  87       MCOMW  B2       MULW2  A4       SUBF2  42                
-;902    ;  ADWC   D8       BITW   B3       CMPP4  37       DIVD2  G6       MFPR   DB       MULW3  A5       SUBF3  43                
-;903    ;  AOBLEQ F3       BLBC   F9       CMPV   EC       DIVD3  67       MNEGB  8E       NOP    01       SUBL2  C2                
-;904    ;  AOBLSS F2       BLBS   F8       CMPW   B1       DIVF2  46       MNEGD  72       POlYD  75       SUBL3  C3                
+;902    ;  ADWC   D8       BITW   B3       CMPP4  37       DIVD2  66       MFPR   DB       MULW3  A5       SUBF3  43                
+;903    ;  AOBLEQ F3       BLBC   E9       CMPV   EC       DIVD3  67       MNEGB  8E       NOP    01       SUBL2  C2                
+;904    ;  AOBLSS F2       BLBS   E8       CMPW   B1       DIVF2  46       MNEGD  72       POlYD  75       SUBL3  C3                
 ;905    ;  ASHL   78       BLEQ   15       CMPZV  ED       DIVF3  47       MNEGF  52       POLYF  55       SUBP4  22                
-;906    ;  ASHR   F8       BLFQU  1B       CRC    0B       DIVL2  C6       MNEGL  CF       POPR   BA       SUBP6  23                
+;906    ;  ASHR   F8       BLFQU  1B       CRC    0B       DIVL2  C6       MNEGL  CE       POPR   BA       SUBP6  23                
 ;907    ;  ASHQ   79       BLSS   19       CVTBD  6C       DIVL3  C7       MNEGW  AE       PROBER 0C       SUBW2  A2                
 ;908    ;  BB     E1       BLSSU  1F       CVTBF  4C       DIVP   27       MOVAB  9E       PROBEW 0D       SUBW3  A3                
 ;909    ;  BBCC   E5       BNEQ   12       CVTBL  98       DIVW2  A6       MOVAD  7E       PUSHAB 9F       SVPCTX 07                
 ;910    ;  BBCCI  E7       BNEQU  12       CVTBW  99       DIVW3  A7       MOVAF  DE       PUSHAD 7F       TSTB   95                
-;911    ;  BBCS   E3       BPT    03       CVTDB  68       FDITPC 38       M vAL  DE       PUSHAF DF       TSTD   73                
+;911    ;  BBCS   E3       BPT    03       CVTDB  68       FDITPC 38       MOVAL  DE       PUSHAF DF       TSTD   73                
 ;912    ;  BBS     0       BRB    11       CVTDF  76       FDIV   7B       MOVAQ  7E       PUSHAL DF       TSTF   53                
 ;913    ;  BBSC   F4       BRW    31       CVTDL  6A       EMODD  74       MOVAW  3E       PUSHAQ 7F       TSTL   D5                
 ;914    ;  BBSS   E2       BSBB   10       CVTDW  69       FMODF  54       MOVB   90       PUSHAW 3F       TSTW   B5                
 ;915    ;  BBSSI  E6       BSBW   30       CVTFB  48       EMUL   7A       MOVC3  28       PUSHL  DD       XFC    FC                
 ;916    ;  BCC    1E       BVC    1C       CVTFD  56       FSCD   FD       MOVC5  2C       PUSHR  BB       XORB2  8C                
 ;917    ;  BCS    1F       BVS    1D       CVTFL  4A       FSCE   FF       MOVD   70       REI    02       XORB3  8D                
-;918    ;  BEQL   13       CALlG  FA       CVTFW  49       ESCF   FF       MOVF   50       REMQHI 5E       XORL2  CC                
+;918    ;  BEQL   13       CALLG  FA       CVTFW  49       ESCF   FF       MOVF   50       REMQHI 5E       XORL2  CC                
 ;919    ;  BLQLU  13       CALLS  FB       CVTLB  F6       FXTV   EE       MOVL   D0       REMQTI 5F       XORL3  CD                
 ;920    ;  BGEQ   18       CASE   8F       CVTLD  6E       FXTZV  EF       MOVP   34       REMQUE 0F       XORW2  AC                
-;921    ;  BGEQU  1E       CASEL  CF       CVTLF  4E       FFC    FB       MOVPSL DC       resvrd 57       XORW3  AD                
+;921    ;  BGEQU  1E       CASEL  CF       CVTLF  4E       FFC    EB       MOVPSL DC       resvrd 57       XORW3  AD                
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

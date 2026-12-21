@@ -1,50 +1,50 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page  157
+;    CONSOL.MIC              Console Command Parser             :  Type Console Prompt, Decode Command Character                    
                                                                                                                                     
-                                 ole Command Parser             ;  Type Console Prompt, Decode Command Character                    
-                                                                                                                                    
-                                         ;6279          ;------------ --- -             ;                                           
-                                         ;6280          WB M[TEMP5 .XOR.ZLIT0[45 ,      ; CHECK FOR +EXAMINE' COMMAND               
-  08AF. 0980,5C13,4A32,2847,0089,0       ;6281          WX.EQ.O?                        ;                                           
+                                         ;6279          ;-------------------------------;                                           
+                                         ;6280          WB_M[TEMP5].XOR.ZLIT0[45],      ; CHECK FOR 'EXAMINE' COMMAND               
+U 08AF, 0980,5C13,4A32,2847,0089,0       ;6281          WX.EQ.0?                        ;                                           
                                          ;6282                                                                                      
-                                         ;6283  =00     ;O0-----------------            ;                                           
-                                         ;6284          WB M[TEMP5 .XOR.ZLITOE44 ,      ; CHECK FOR  DEPOSIT' COMMAND               
-   890, 058O,5C13,4A32,2047,008A,8       ;6285          WX.EQ.O?,NEXT/CN.TRY.D          ;                                           
+                                         ;6283  =00     ;00-----------------------------;                                           
+                                         ;6284          WB_M[TEMP5].XOR.ZLIT0[44],      ; CHECK FOR 'DEPOSIT' COMMAND               
+U 0890, 0580,5C13,4A32,2047,008A,8       ;6285          WX.EQ.0?,NEXT/CN.TRY.D          ;                                           
                                          ;6286                                                                                      
-                                         ;6287          ;O1                             ;                                           
-                                         ;6288          M[TEMP6] OLIT0[108],            ; SETUP SWITCH FLAGS FOR F COMMAND.         
-u O891. 0986,6E37,OO38,4O47,0493,4       ;6289          PUSH,NEX /CN.PARSE.COMMAND        PROCESS AN EXAMINE.                       
+                                         ;6287          ;01-----------------------------;                                           
+                                         ;6288          M[TEMP6]_OLIT0[108],            ; SETUP SWITCH FLAGS FOR F COMMAND.         
+U 0891, 0986,6E37,0038,4047,0493,4       ;6289          PUSH,NEXT/CN.PARSE.COMMAND      ; PROCESS AN EXAMINE.                       
                                          ;6290                                                                                      
-                                         ;6291          ;1O                             ;                                           
-                                         ;6292          M[TEMP5  ZLIfO[45 ,             ; SETUP TO ECHO RUBOUT OF +E'.              
-  O892, O586,5C37,0O32,2847,0089,8       ;6293          NEXT/CN.NEW.LINE                ;                                           
+                                         ;6291          ;10-----------------------------;                                           
+                                         ;6292          M[TEMP5]_ZLIT0[45],             ; SETUP TO ECHO RUBOUT OF 'E'.              
+U 0892, 0586,5C37,0032,2847,0089,8       ;6293          NEXT/CN.NEW.LINE                ;                                           
                                          ;6294  =                                                                                   
-                                         ;6295  =OO                                                                                 
+                                         ;6295  =00                                                                                 
                                          ;6296  CN.TRY.D:                                                                           
-                                         ;6297          ;OO                             ;                                           
-                                         ;6298          WB M[TFMP5 .XOR.ZLITOE48],      ; CHECK FOR  HALT+ COMMAND                  
-  O8A8, 0180,5C13,4A32,4047,008C.C       ;6299          WX EQ.O?,NEXT/CN.TRY.H          ;                                           
-                                         ;63O0                                                                                      
-                                         ;6301          ;01                             ;                                           
-                                         ;63O2          M[TEMP6] OLIT0[1 O],            ; SEfUP SWITCH FLAGS FOR D COMMAND.         
-  O8A9, 0986,6F37,O038,8O47,0493,4       ;63O3          PUSH,NEXT/CN.PARSE.COMMAND      ; PROCESS A DEPOSIT.                        
-                                         ;63O4                                                                                      
-                                         ;63O5          ;1O                 ..          ;                                           
-                                         ;63O6          M[TFMP5T ZLfTO[44T,             ; SETUP TO FCHO RUBOUT OF +D+               
-u O8AA, 0186,5C37,0O32,2O47,0089,8       ;6307          NEXT/CN.NEW.LINE                ;                                           
-                                         ;63O8                                                                                      
-                                         ;6309   OO                                                                                 
+                                         ;6297          ;00-----------------------------;                                           
+                                         ;6298          WB_M[TEMP5].XOR.ZLIT0[48],      ; CHECK FOR 'HALT' COMMAND                  
+U 08A8, 0180,5C13,4A32,4047,008C,C       ;6299          WX.EQ.0?,NEXT/CN.TRY.H          ;                                           
+                                         ;6300                                                                                      
+                                         ;6301          ;01-----------------------------;                                           
+                                         ;6302          M[TEMP6]_OLIT0[110],            ; SETUP SWITCH FLAGS FOR D COMMAND.         
+U 08A9, 0986,6E37,0038,8047,0493,4       ;6303          PUSH,NEXT/CN.PARSE.COMMAND      ; PROCESS A DEPOSIT.                        
+                                         ;6304                                                                                      
+                                         ;6305          ;10-----------------------------;                                           
+                                         ;6306          M[TEMP5]_ZLIT0[44],             ; SETUP TO ECHO RUBOUT OF 'D'.              
+U 08AA, 0186,5C37,0032,2047,0089,8       ;6307          NEXT/CN.NEW.LINE                ;                                           
+                                         ;6308  =                                                                                   
+                                         ;6309  =00                                                                                 
                                          ;6310  CN.TRY.H:                                                                           
-                                         ;6311          ;OO                                                                         
-                                         ;6312          WB M[TFMP5 .XOR ZLIT0[4E ,        CHECK FOR +NEXT+ COMMAND                  
-  O8C(. O58O,5C13,4A32, 047,008D,(       ;6313          WX-EQ.O?,NEXT/CN.TRY.N                                                      
-                                         ;6314                                          "                                           
-                                         ;6315          ;O1                             .                                           
-                                         ;6316          M[TEMP6] OLIT0[12F ,              SETUP SWITCH FLAGS FOR H COMMAND          
-  O8CD, 0586,6E37,0039,784 .0493,4       ;6317          PUSH,NEXT/CN.PARSE.COMMAND        PROCESS A HALT.                           
-                                         ;                                                                                          
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6311          ;00-----------------------------;                                           
+                                         ;6312          WB_M[TFMP5].XOR.ZLIT0[4E],      ; CHECK FOR +NEXT+ COMMAND                  
+U 08CC, 0580,5C13,4A32,7047,008D,C       ;6313          WX.EQ.0?,NEXT/CN.TRY.N          ;                                           
+                                         ;6314                                                                                      
+                                         ;6315          ;01-----------------------------;                                           
+                                         ;6316          M[TEMP6]_OLIT0[12F],            ; SETUP SWITCH FLAGS FOR H COMMAND.         
+U 08CD, 0586,6E37,0039,7847.0493,4       ;6317          PUSH,NEXT/CN.PARSE.COMMAND      ; PROCESS A HALT.                           
+                                         ;6318                                                                                      
+                                         ;6319          ;10-----------------------------;                                           
+                                         ;6320          M[TEMP5]_ZLIT0[48],             ; SETUP TO ECHO RUBOUT OF 'H'.              
+U 08CE, 0D86,5C37,0032,4047,0089,8       ;6321          NEXT/CN.NEW.LINE                ;                                           
+                                         ;6322  =                                                                                   
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

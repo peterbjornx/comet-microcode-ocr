@@ -1,53 +1,53 @@
+;    CMT098.MCX              MICR02  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00  Clock rate = 160ns                  Page  197
+;    CONSOL.MIC              Console Command Parser             :       CN.TYPE.NUMBER                                              
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7879  .TOC "  Console Command Parser          :       CN.TYPE.NUMBER"                     
+                                         ;7880                                                                                      
+                                         ;7881  ;*****************************************************************************      
+                                         ;7882  ;       Input           TEMP7           Number to be typed left justified           
+                                         ;7883  ;                       MTEMP10         Number of digits to type                    
+                                         ;7884  ;                                                                                   
+                                         ;7885  ;       Resources       TEMP5           Pass character to CN.TYPE.CHAR              
+                                         ;7886  ;                                                                                   
+                                         ;7887  ;       Subroutines     CN.TYPE.CHAR                                                
+                                         ;7888  ;                                                                                   
+                                         ;7889  ;       This routine will type 1-8 digits as specified by MTEMP10 starting          
+                                         ;7890  ;       with the leftmost nibble in TEMP7.                                          
+                                         ;7891  ;*****************************************************************************      
+                                         ;7892                                                                                      
+                                         ;7893  CN.TYPE.NUMBER:                                                                     
+                                         ;7894          ;-------------------------------;                                           
+U 0A29, 0086,7237,0031,C047,009F.0       ;7895          M[TEMP7]_(R[TEMP7] MB).RL.4     ; PUT MOST SIGFICANT DIGIT IN LOW NIBBLE    
+                                         ;7896  =0                                                                                  
+                                         ;7897  CN.TYPE.NUMBER.LOOP:                                                                
+                                         ;7898          ;0------------------------------;                                           
+                                         ;7899          R[TEMP5]_M[TEMP7].NIBBLE,       ; EXTRACT DIGIT TO BE TYPED.                
+U 09F0, 0C84,73F7,0031,4047,00A2,A       ;7900          NEXT/CN.TYPE.NUMBER.CONVERT     ;                                           
+                                         ;7901                                                                                      
+                                         ;7902          ;1------------------------------;                                           
+U 09F1, 0880,0036,40B0,0047,0000,1       ;7903          RETURN [+1]                     ; NUMBER HAS BEEN TYPED, N0RMAL RETURN.     
+                                         ;7904                                                                                      
+                                         ;7905  CN.TYPE.NUMBER.CONVERT:                                                             
+                                         ;7906          ;-------------------------------;                                           
+                                         ;7907          WB_M[TEMP5]-ZLIT0[0A],          ; CHECK IF 0-9 0R A-F.                      
+U 0A2A, 0D80,5C10,06F0,5047,0896,1 377*  ;7908          WB<31-30>?                      ;                                           
+                                         ;7909                                                                                      
+                                         ;7910  =01     ;01-----------------------------;                                           
+                                         ;7911          M[TEMP5]_MB+ZLIT0[37],          ; CONVERT A-F TO ASCII A-F.                 
+U 0961. 0986,5C11,0031,B847,009F,2       ;7912          NEXT/CN.TYPE.NUMBER.10          ;                                           
+                                         ;7913                                                                                      
+                                         ;7914          ;11-----------------------------;                                           
+U 0963, 0186,5C11,0031,8047,009F,2       ;7915          M[TEMP5]_MB+ZLIT0[30]           ; CONVERT 0-9 TO ASCII 0-9.                 
+                                         ;7916  =0                                                                                  
+                                         ;7917  CN.TYPE.NUMBER.1O:                                                                  
+                                         ;7918          ;0------------------------------;                                           
+                                         ;7919          M[TEMP7] (R[TEMP7] MB).RL.4,    ; PUT NEXT DIGIT IN LOW NIBBLE.             
+U 09F2, 0086,7237,0031,C047,049F,4       ;7920          PUSH,NEXT/CN.TYPE.CHAR          ; TYPE THE DIGIT IN TEMP5.                  
+                                         ;7921                                                                                      
+                                         ;7922          ;1------------------------------;                                           
+                                         ;7923          M[TEMP10]_MB-CONX(1),           ; DECREMENT COUNT OF DIGITS IN NUMBER.      
+                                         ;7924          WX.EQ.0?,                       ; CHECK IF ANY MORE DIGITS.                 
+U 09F3, 0886,A710,0A00,0047,089F,0 383*  ;7925          NEXT/CN.TYPE.NUMBER.LOOP        ;                                           
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

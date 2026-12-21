@@ -25,7 +25,7 @@
 ;824    ;   SCBB+4C             CHMU                    -               E                                                           
 ;825    ;   SCBB+54             Corrected Read Data     1A              I                                                           
 ;826    ;   SCBB+60             Write Bus Error         1D              I                                                           
-;827    ;   SCBB+84             Snft Interrupt          1               I                                                           
+;827    ;   SCBB+84             Soft Interrupt          1               I                                                           
 ;828    ;   SCBB+88             Soft Interrupt          2               I                                                           
 ;829    ;   SCBB+8C             Soft Interrupt          3               I                                                           
 ;830    ;   SCBB+90             Soft Interrupt          4               I                                                           
@@ -44,7 +44,7 @@
 ;843    ;   SCBB+F0             TU-58   Receive         14              I                                                           
 ;844    ;   SCBB+F4             TU-58 Transmit          14              I                                                           
 ;845    ;   SCBB+F8             Console Receive         14              I                                                           
-;846    ;   SCBB+FC             Con ole Transmit        14              I                                                           
+;846    ;   SCBB+FC             Console Transmit        14              I                                                           
 ;847    ;   SCBB+110-1C8        MASSBUS                 14-17           I                                                           
 ;848    ;   SCBB+200            Unibus                  14-17           I                                                           
 ;849    ;                                                                                                                           

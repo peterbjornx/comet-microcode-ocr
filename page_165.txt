@@ -1,45 +1,45 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page  167
+;    CONSOL.MIC              Console Command Parser             : Console Command Dispatch Table                                    
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6672  =110111                                                                             
+                                         ;6673          ;110111-------------------------; BOOT                                      
+                                         ;6674          FLAG3?,                         ; CHECK IF DEVICE SPECIFIED.                
+U 08B7, 0880,0036,44F0,0047,0098,C       ;6675          NEXT/CN.DO.BOOT                 ; DO BOOT                                   
+                                         ;6676                                                                                      
+                                         ;6677          ;111000-------------------------; EXAMINE SAVED COPY OF PSL                 
+                                         ;6678          M[TEMP1]_R[TEMP12],             ;                                           
+U 08B8, 0886,15BE,4033,0047,0091,A       ;6679          NEXT/CN.E.PSL                   ;                                           
+                                         ;6680                                                                                      
+                                         ;6681          ;111001-------------------------;                                           
+U 08B9, 0080,0036,4430,0047,00BE,C       ;6682          FLAG0?,NEXT/CN.DEPOSIT.PSL      ; CHECK IF DATA HAS BEEN SPECIFIED.         
+                                         ;6683                                                                                      
+                                         ;6684          ;111010-------------------------; X COMMAND FOR APT TRANSFER                
+                                         ;6685          MEMSCAR_M[TEMP0]_0,             ; CLEAR A TEMP TO HOLD THE CHECKSUM.        
+U 08BA, 0086,05B7,0030,0687,0099,C       ;6686          NEXT/CN.DO.X                    ; PREPARE TO CLEAR MME.                     
+                                         ;6687                                                                                      
+                                         ;6688          ;111011-------------------------; INITIALIZE                                
+                                         ;6689          SET FLAG2,                      ; SET FLAG TO SAY NOT POWER UP              
+U 08BB, 0450,0036,4030,0047,0487,9       ;6690          PUSH,NEXT/IN.INIT               ;                                           
+                                         ;6691                                                                                      
+                                         ;6692  CN.SAVE.PSL:                                                                        
+                                         ;6693          ;111100-------------------------; RETURN FROM INITIALIZE                    
+                                         ;6694          R[TEMP12]_PSL,                  ; SAVE PSL FOR NEXT AND CONTINUE            
+U 08BC, 0014,0036,4033,0087,00FF,1       ;6695          CLEAR FLAG2,NEXT/CN.RESET.STEPC ;                                           
+                                         ;6696                                                                                      
+                                         ;6697          ;111101-------------------------; TEST                                      
+U 08BD, 0C80,0036,4030,0047,0562,C       ;6698          PUSH,NEXT/MV.TEST               ; DO MICRO VERIFY                           
+                                         ;6699                                                                                      
+                                         ;6700          ;111110-------------------------;                                           
+                                         ;6701          PC_R[RTMPGPR]+CONX(2),          ; RESTORE PC.                               
+U 08BE, 0080,073D,0017,C487,0000,1       ;6702          NEXT/MS.HALT.MICRO              ; RE INITIALIZE THE CONSOLE.                
+                                         ;6703                                                                                      
+                                         ;6704  0FE1:   ;*********FORCE ADDRESS*********;                                           
+                                         ;6705  CN.RESET.STEPC                                                                      
+                                         ;6706          ;-------------------------------;                                           
+                                         ;6707          CONREGS_ZLIT16[90],             ; SET HALT AND HALT PENDING.                
+                                         ;6708          STEPC_2,                        ;                                           
+U 0FE1, 01A0,0D37,0034,82C7,00E4,F       ;6709          NEXT/MP.MTPR.RESET.STEPC        ;                                           
+                                         ;6710  =                                                                                   
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

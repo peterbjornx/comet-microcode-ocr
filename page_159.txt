@@ -1,56 +1,56 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 16Ons                  Page  161
+;    CONSOL.MIC              Console Command Parser             : Command Parser                                                    
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6438  .TOC "  Console Command Parser          : Command Parser"                           
+                                         ;6439                                                                                      
+                                         ;6440  ;*****************************************************************************      
+                                         ;6441  ;       Entry Points    CN.PARSE.COMMAND                                            
+                                         ;6442  ;                                                                                   
+                                         ;6443  ;       Resources       TEMP0, TEMP1, TEMP5, TEMP6, FLAG0, FLAG3                    
+                                         ;6444  ;                                                                                   
+                                         ;6445  ;       Subroutines/External Labels                                                 
+                                         ;6446  ;                       CN.GET.NEXT                                                 
+                                         ;6447  ;                       CN.DO.COMMAND                                               
+                                         ;6448  ;                       CN.GET.SWITCH                                               
+                                         ;6449  ;                       CN.GET.BOOT.DEV                                             
+                                         ;6450  ;                       CN.GET.NUM.RUBOUT                                           
+                                         ;6451  ;*****************************************************************************      
+                                         ;6452                                                                                      
+                                         ;6453  =00                                                                                 
+                                         ;6454  CN.PARSE.COMMAND:                                                                   
+                                         ;6455          ;00-----------------------------;                                           
+U 0934, 0480,0036,4030,0O47,049E,A       ;6456          PUSH,NEXT/CN.GET NEXT           ; CONTINUE PARSING E COMMAND.               
+                                         ;6457                                                                                      
+                                         ;6458          ;01-----------------------------;                                           
+U 0935, 0880,0036,40B0,0047,0000,1       ;6459          RETURN [+1]                     ;                                           
+                                         ;6460                                                                                      
+                                         ;6461  CN.PARSE.RECURSE                                                                    
+                                         ;6462          ;10-----------------------------;                                           
+                                         ;6463          WB_M[TEMP5].XOR.ZLIT0[2F],      ; IS NEXT CHAR A '/'.                       
+U 0936, 0D80,5C13,4A71.7847,0097,6       ;6464          WX NE.0?                        ;                                           
+                                         ;6465  =                                                                                   
+                                         ;6466  =0      ;0------------------------------;                                           
+U O976, 0C80,0036,4030,0047,0097,C       ;6467          NEXT/CN.PARSE SWITCHES          ; EVAULUATE THE SWITCH                      
+                                         ;6468                                                                                      
+                                         ;6469          ;1------------------------------;                                           
+                                         ;6470          WB_M[TEMP5].XOR.ZLIT0[20],      ; IS NEXT CHAR A ' '.                       
+U 0977, 0980,5C13,4A71,0047,0097,8       ;6471          WX.NE.0?                        ;                                           
+                                         ;6472                                                                                      
+                                         ;6473  =0      ;0------------------------------; NEXT CHAR IS A ' ', CHECK FOR BOOT        
+U 0978, 0080,0036,44F0,0047,0097,F       ;6474          FLAG3?,NEXT/CN.BOOT.DEV         ; BOOT NEEDS SPECIAL HANDLING.              
+                                         ;6475                                                                                      
+                                         ;6476          ;1------------------------------;                                           
+                                         ;6477          WB_M[TEMP5].XOR.ZLIT0[0D],      ; IS NEXT CHAR A '<CR>'.                    
+U 0979, 0D80,5C13,4A70,6847,0097,A       ;6478          WX NE.0?                        ;                                           
+                                         ;6479                                                                                      
+                                         ;6480  =0      ;0------------------------------; <CR> TYPED, END OF LINE                   
+                                         ;6481          SET MM.NOINT,                   ; SET TO BLOCK INTERRUPTS                   
+                                         ;6482          WB_M[TEMP6].RR.4,               ; GO PR0CESS THE COMMAND, TEMP6 HAS         
+U 097A, 0860,6277,0231 8047,008B,0       ;6483          WB<5-0>?,NEXT/CN.DO.COMMAND     ; THE C0MMAND NUMBER                        
+                                         ;6484                                                                                      
+                                         ;6485          ;1------------------------------;                                           
+                                         ;6486          M[TEMP5]_ZLIT0[7],              ; UNRECOGNIZED CHARACTER, RING BELL         
+U 097B, 0D86,5C37,0030,3847,0093,4       ;6487          NEXT/CN.PARSE.COMMAND           ;                                           
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

@@ -1,51 +1,51 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  156
+;    CONSOL.MIC              Console Command Parser             :  Type Console Prompt, Decode Command Character                    
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6234  =0      ;0------------------------------; KEEP MEMSCAR POINTING TO MME FOR          
+                                         ;6235          MEMSCAR_ZLIT24[0],              ; SWITCHING BETWEEN VIRTUAL AND PHYISCAL    
+U 08D0, 0980,0CB7,0O30,0687,0089,7       ;6236          NEXT/CN.PROMPT.10               ; FOR EXAMINES AND DEPOSITS.                
+                                         ;6237                                                                                      
+                                         ;6238          ;1------------------------------; ATTEMPT RESTART/BOOT                      
+                                         ;6239          RNUM_[1],CLEAR STACK FLAG,      ; CHECK BOOT ACTION SWITCH                  
+U 08D1, 0529,DC37,0D30,0847,0089,4       ;6240          FPS1?                           ; DO MICRO VERIFY, IF BOOTING               
+                                         ;6241  =0000                                                                               
+                                         ;6242  =0100   ;0100---------------------------; RESTART/BOOT                              
+                                         ;6243          CONREGS_ZLIT16[40],             ; CLEAR HALT AND HALT PENDING.              
+U 0894, 0D80,0D37,0032,02C7,0080,4       ;6244          NEXT/BO.ACTION_SWITCH           ;                                           
+                                         ;6245                                                                                      
+                                         ;6246          ;0101---------------------------; RESTART/HALT                              
+                                         ;6247          CONREGS_ZLIT16[40],             ; CLEAR HALT AND HALT PENDING.              
+U 0895, 0580,0D37,0032,02C7,0080,5       ;6248          NEXT/BO.RESTART_HALT            ;                                           
+                                         ;6249                                                                                      
+                                         ;6250          ;0110---------------------------; BOOT                                      
+U 0896, 0884,05B7,0035,4047,008O,6       ;6251          R[R5]_0,NEXT/BO.BOOT            ; CLEAR BOOT CONTROL FLAGS                  
+                                         ;6252                                                                                      
+                                         ;6253  CN.PROMPT.10:                                                                       
+                                         ;6254          ;0111---------------------------; HALT                                      
+                                         ;6255          M[TEMP5]_ZLIT0[3E],STEPC_2,     ; TYPE PROMPT, > IS TYPED TWICE BY          
+U 0897, 0DA6,5C37,0031,F047,049F,4       ;6256          PUSH,NEXT/CN.TYPE.CHAR          ; CN.TYPE.CHAR AND ONCE BY CN.GET.NEXT.     
+                                         ;6257                                                                                      
+                                         ;6258  CN.NEW.LINE:                                                                        
+                                         ;6259          ;1000---------------------------; TYPE CHAR IN TEMP5 AND CLEAR CHECKSUM     
+                                         ;6260          M[TEMP7]_Q_R[ZERO],             ; FOR APT AND CLEAR Q FOR DEFAULT ADDR.     
+U 0898, 0486,75BE,503D,8047,049E,A       ;6261          PUSH,NEXT/CN.GET.NEXT           ; GET NEXT CHAR FROM CONSOLE INTO TEMP5.    
+                                         ;6262                                                                                      
+                                         ;6263          ;1001---------------------------;                                           
+                                         ;6264          M[TEMP5]_ZLIT0[7],              ; NOTHING TO RUBOUT, RING BELL              
+U 0899, 0586,5C37,0030,3847,0089,8       ;6265          NEXT/CN.NEW.LINE                ;                                           
+                                         ;6266                                                                                      
+                                         ;6267          ;1010---------------------------;                                           
+                                         ;6268          CLEAR FLAG0,                    ; CLEAR FLAG TO START WITH BUF0             
+                                         ;6269          RNUM_D_ZLIT0[3]                 ; CLEAR BUFFERS AND BUFFER COUNTERS         
+U 089A, 0D01 DC35,2030,1847,0497,1       ;6270          PUSH,NEXT/CN.CLEAR.TEMPS        ;                                           
+                                         ;6271                                                                                      
+                                         ;6272          ;1011---------------------------; CLEAR HALT CODE AND SET BIT TO            
+                                         ;6273          M[FPDOFFSET]_ZLIT28[8],         ; REGAIN CONTROL FROM MM AND IANDE          
+U 089B, 0586,CC77,O03O,4O47,0481,F       ;6274          PUSH,NEXT/BO.COLD_START_FLAG    ; CLEAR COLD START FLAG.                    
+                                         ;6275                                                                                      
+                                         ;6276  =1110   ;1110---------------------------;                                           
+U 089E, 0880,05BE 4033,4607,008A,E       ;6277          MEMSCR_R[TEMP13]                ; REST0RE MME BEFORE EACH COMMAND           
+                                         ;6278  =                                                                                   
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

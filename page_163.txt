@@ -1,23 +1,23 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  165
+;    CONSOL.MIC              Console Command Parser             :       Parse Device for Boot Command                               
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6605  CN.GET.BOOT.DEV.10:                                                                 
+                                         ;6606          ;-------------------------------;                                           
+                                         ;6607          M[TEMP0] MB-CONX(1),            ; DECREMENT COUNT OF CHARACTER TO FETCH     
+U 08BF, 0086,0710,06C0,0047,088E,8 376*  ;6608          WB<31-30>?,NEXT/CN.GET.BOOT.DEV ;                                           
+                                         ;6609  =0                                                                                  
+                                         ;6610  CN.GET.BO0T.DEV.20:                                                                 
+                                         ;6611          ;0------------------------------;                                           
+                                         ;6612          M[TEMP5]_ZLIT0[20],             ; ENTIRE DEVICE NAME RUBBED OUT, PREPARE    
+U 0980, 0186,5C37,0031,0047,0093,4       ;6613          NEXT/CN.PARSE.COMMAND           ; TO RUBOUT ' '.                            
+                                         ;6614                                                                                      
+                                         ;6615  CN.GET.BOOT.DEV.25:                                                                 
+                                         ;6616          ;1------------------------------;                                           
+U 0981, 0886,13B7,0010,0047,008C,A       ;6617          M[TEMP1]_MB.RR.16               ;                                           
+                                         ;6618                                                                                      
+                                         ;6619          ;-------------------------------;                                           
+                                         ;6620          M[TEMP5]_R[TEMP1].RR 24,        ; LOAD CHARACTER TO RUBOUT                  
+U 08CA, 0C86,52B7,0020,4047,008E,8       ;6621          NEXT/CN.GET.BOOT.DEV            ;                                           
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

@@ -1,37 +1,37 @@
+;    CMT098.MCX              MICRO2  1M(O1)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  160
+;    CONSOL.MIC              Console Command Parser             :  Type Console Prompt, Decode Command Character                    
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6407  =00                                                                                 
+                                         ;6408  CN.TRY.I:                                                                           
+                                         ;6409          ;00-----------------------------;                                           
+                                         ;6410          WB_M[TEMP5].XOR.ZLIT0[OD],      ; CHECK FOR <CR>                            
+U 0930, 0180,5C13,4A30,6847,008D,6       ;6411          WX.EQ.0?,NEXT/CN.TRY.CR         ;                                           
+                                         ;6412                                                                                      
+                                         ;6413          ;01-----------------------------;                                           
+                                         ;6414          M[TEMP6]_OLIT0[1BF],            ; SETUP SWITCH FLAGS FOR I COMMAND.         
+U 0931, 0586,6E37,003D,F847,0493,4       ;6415          PUSH,NEXT/CN.PARSE.COMMAND      ; PROCESS AN INITIALIZE.                    
+                                         ;6416                                                                                      
+                                         ;6417          ;10-----------------------------;                                           
+                                         ;6418          M[TEMP5]_ZLIT0[49],             ; SETUP TO ECHO RUBOUT OF 'I'.              
+U 0932, 0986,5C37,0032,4847,0089,8       ;6419          NEXT/CN.NEW.LINE                ;                                           
+                                         ;6420  =                                                                                   
+                                         ;6421  =0                                                                                  
+                                         ;6422  CN.TRY.CR:                                                                          
+                                         ;6423          ;0------------------------------;                                           
+                                         ;6424          WB_M[TEMP5].XOR.ZLIT0[10],      ; CHECK FOR ^P                              
+U 08D6, 0D80,5C13,4A30,8047,0097,4       ;6425          WX.EQ.0?,NEXT/CN.TRY.CNTRL.P    ;                                           
+                                         ;6426                                                                                      
+                                         ;6427          ;1------------------------------;                                           
+U 08D7, 0C80,0036,4030,0047,008A,F       ;6428          NEXT/CN.PROMPT                  ; TYPE PROMPT IN RESPONSE TO A <CR>.        
+                                         ;6429  =0                                                                                  
+                                         ;6430  CN.TRY.CNTRL.P:                                                                     
+                                         ;6431          ;0------------------------------;                                           
+                                         ;6432          M[TEMP5]_ZLIT0[7],              ; UNRECOGNIZED COMMAND RING BELL.           
+U 0974, 0586,5C37,0030,3847,0089,8       ;6433          NEXT/CN.NEW.LINE                ;                                           
+                                         ;6434                                                                                      
+                                         ;6435          ;1------------------------------;                                           
+                                         ;6436          PC_R[RTMPGPR].CONX(2),          ; RESTORE PC                                
+U 0975, 0080,073D,0017,C487,0088,4       ;6437          NEXT/CN.TYPE.PC                 ; RESTART CONSOLE.                          
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

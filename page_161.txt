@@ -1,24 +1,24 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  163
+;    CONSOL.MIC              Console Command Parser             : Command Parser                                                    
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6543          ;010----------------------------;                                           
+                                         ;6544          M[TEMP6]_MB.ANDNOT.ZLIT0[8],    ; ALLOW NEW DATA TO BE TYPED.               
+U 08E2, 0D86,6C13,8030,4047,008E,6       ;6545          NEXT/CN.PARSE.RUBOUT.DATA       ;                                           
+                                         ;6546                                                                                      
+                                         ;6547          ;011----------------------------;                                           
+U 08E3, 0C80,0036,4030,0047,0493,6       ;6548          PUSH,NEXT/CN.PARSE.RECURSE      ; CONTINUE PARSING D RECURSIVELY.           
+                                         ;6549                                                                                      
+                                         ;6550          ;100----------------------------;                                           
+                                         ;6551          FLAG0?,                         ; BRANCH OF BUF0 OR BUF1.                   
+U 08E4, 0080,0036,4430,0047,049E,6       ;6552          PUSH,NEXT/CN.GET.NUM.RUBOUT     ; RUBOUT LAST DIGIT OF DATA                 
+                                         ;6553  =110                                                                                
+                                         ;6554  CN.PARSE.RUBOUT.DATA:                                                               
+                                         ;6555          ;110----------------------------; CLEAR FLAG0 TO INDICATE BUF0              
+                                         ;6556          M[TEMP5]_ZLIT0[20],CLEAR FLAG0, ; SETUP TO ECHO RUBOUT OF ' '.              
+U 08E6, 0906,5C37,0031.0047,0093,4       ;6557          NEXT/CN.PARSE.COMMAND           ; CONTINUE PARSING D COMMAND                
+                                         ;6558                                                                                      
+                                         ;6559          ;111----------------------------;                                           
+U 08E7, 0C80,0036,4030,0047,008E,1       ;6560          NEXT/CN.PARSE.GET.DATA          ; CONTINUE GETTING NUMBER                   
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

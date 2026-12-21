@@ -1,8 +1,8 @@
+;    CMT098.MCX              MICR02  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  164
+;    CONSOL.MIC              Console Command Parser             :       Parse Device for Boot Command                               
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6561  .TOC "  Console Command Parser          :       Parse Device for Boot Command"      
+                                         ;6562                                                                                      
                                          ;6563  ;*****************************************************************************      
                                          ;6564  ;       Entry Point     CN.GET.BOOT.DEV                                             
                                          ;6565  ;                                                                                   
@@ -19,32 +19,32 @@
                                          ;6576  ;*****************************************************************************      
                                          ;6577  =000                                                                                
                                          ;6578  CN.GET.BOOT.DEV:                                                                    
-                                         ;6579          ;O00----------------------------;                                           
-                                         ;658O          M[TEMP1]_MB.RL.8,               ; PREPARE FOR NEXT BYTE.                    
-U 08E8, 0086,13B7,0O20,0047,049E,A       ;6581          PUSH,NEXT/CN.GET.NEXT           ;                                           
+                                         ;6579          ;000----------------------------;                                           
+                                         ;6580          M[TEMP1]_MB.RL.8,               ; PREPARE FOR NEXT BYTE.                    
+U 08E8, 0086,13B7,0020,0047,049E,A       ;6581          PUSH,NEXT/CN.GET.NEXT           ;                                           
                                          ;6582                                                                                      
                                          ;6583  CN.GET.BOOT.DEV.05:                                                                 
                                          ;6584          ;001----------------------------;                                           
                                          ;6585          M[TEMPO]_MB+1,                  ; RUBOUT LAST CHARACTER                     
                                          ;6586          WB<1-0>.NE.0?,                  ; CHECK IF NO CHARACTERS TO RUBOUT          
-U_08E9, 0486,0081,03BD,8O47,0898,0 347*  ;6587          NEXT/CN.GET.BOOT.DEV.20         ;                                           
+U 08E9, 0486,0081,03BD,8047,0898,0 347*  ;6587          NEXT/CN.GET.BOOT.DEV.20         ;                                           
                                          ;6588                                                                                      
                                          ;6589          ;010----------------------------;                                           
                                          ;6590          R[TEMP1].SIZ_M[TEMP5],          ; PUT CHARACTER IN BUFFER.                  
                                          ;6591          SIZE[BYTE],                     ;                        "                  
-U_O8EA, O082,5592,4OOO,4047,008B,F       ;6592          NEXT/CN.GET.BOOT.DEV.10         ;                                           
+U 08EA, 0082,5592,4000,4047,008B,F       ;6592          NEXT/CN.GET.BOOT.DEV.10         ;                                           
                                          ;6593                                                                                      
                                          ;6594          ;011----------------------------;                                           
                                          ;6595          CLEAR FLAG3,                    ; INDICATE BOOT DEVICF HAS BEEN READ        
-U_08EB, 0C18,0036,4030,0047,0493,4       ;6596          PUSH,NEXT/CN.PARSE.COMMAND      ; CONTINUE PARSING_COMMAND.                 
+U 08EB, 0C18,0036,4030,0047,0493,4       ;6596          PUSH,NEXT/CN.PARSE.COMMAND      ; CONTINUE PARSING_COMMAND.                 
                                          ;6597                                                                                      
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6598          ;100----------------------------;                                           
+                                         ;6599          SET FLAG3,                      ; INDICATE STILL READING BOOT DEVICE        
+U 08EC, 005E,13B7,0020,0047,008B,6       ;6600          M[TEMP1]_MB.RL.8                ; PREPARE TO RUBOUT LAST CHARACTER.         
+                                         ;6601  =                                                                                   
+                                         ;6602          ;-------------------------------;                                           
+                                         ;6603          M[TEMPO]_MB+1,                  ; RUBOUT LAST CHARACTER                     
+U 08B6, 0086,0081 003D,8047,0098,1       ;6604          NEXT/CN.GET.BOOT.DEV.25         ;                                           
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

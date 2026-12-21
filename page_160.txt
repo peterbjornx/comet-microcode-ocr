@@ -1,60 +1,60 @@
+;    CMTO98.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  162
+;    CONSOL.MIC              Console Command Parser             : Command Parser                                                    
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                        ;0O1----------------------------;                                           
+                                         ;6488  =0                                                                                  
+                                         ;6489  CN.PARSE.SWITCHES:                                                                  
+                                         ;6490          ;0------------------------------;                                           
+U 097C,                                  ;6491          PUSH,NEXT/CN.GET.SWITCH         ; JUMP TO COMMON SWITCH ROUTINE.            
+                                         ;6492                                                                                      
+                                         ;6493          ;1------------------------------;                                           
+U 097D,                                  ;6494          NEXT/CN.PARSE.COMMAND           ; CATCH RUBOUT RETURN FROM CN.GET.SWITCH    
+                                         ;6495  =0                                                                                  
+                                         ;6496  CN.BOOT.DEV:                                                                        
+                                         ;6497          ;0------------------------------; NOT BOOT COMMAND, INPUT ADDRESS.          
+                                         ;6498          WB_M[TEMP6].AND.CONX(4).        ; CHECK IF ADDRESS HAS ALREADY BEEN SET.    
+U 097E,                                  ;6499          WX.EQ.0?,NEXT/CN.PARSE.ADDRESS  ;                                           
+                                         ;6500                                                                                      
+                                         ;6501          ;1------------------------------;                                           
+                                         ;6502          M[TEMP0]_ZLIT0[3],              ; SETUP TO READ IN DEV NAME                 
+U 097F,                                  ;6503          NEXT/CN.GET.BOOT.DEV            ;                                           
+                                         ;6504  =000                                                                                
+                                         ;6505  CN.PARSE.ADDRESS:                                                                   
+                                         ;6506          ;000----------------------------;                                           
+                                         ;6507          WB_M[TEMP6].AND.ZLIT0[8],       ; CHECK IF DEPOSIT NEEDS DATA STILL.        
+U 08AO,                                  ;6508          WX.EQ.0?,NEXT/CN.PARSE.DATA     ;                                           
+                                         ;6509                                                                                      
+                                         ;6510  CN.PARSE.NUMBER:                                                                    
+                                         ;6511          ;001----------------------------;                                           
                                          ;6512          M[TEMP6]_MB.OR.CONX(4),         ; INDICATE ADDRESS HAS BEEN SPECIFIED.      
 U 08A1, 0486,6712,4020,0047,0491,0       ;6513          PUSH,NEXT/CN.GET.NUMBER         ; INPUT HEX NUMBER FROM CONSOLE.            
                                          ;6514                                                                                      
-                                         ;6515          ;0                                                                          
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6515          ;010----------------------------;                                           
+                                         ;6516          M[TEMP6]_MB.ANDNOT CONX(4),     ; ALLOW NEW ADDRESS TO BE TYPED.            
+U 08A2,                                  ;6517          NEXT/CN.PARSE.RUBOUT.SPACE      ;                                           
+                                         ;6518                                                                                      
+                                         ;6519          ;011----------------------------;                                           
+U 08A3,                                  ;6520          PUSH,NEXT/CN.PARSE.RECURSE      ; CONTINUE PARSING E RECURSIVELY.           
+                                         ;6521                                                                                      
+                                         ;6522          ;100----------------------------;                                           
+U 08A4,                                  ;6523          PUSH,NEXT/CN.GET.NUM.RUB0UT     ; RUBOUT LAST DIGIT OF ADDRESS              
+                                         ;6524  =110                                                                                
+                                         ;6525  CN.PARSE.RUBOUT.SPACE:                                                              
+                                         ;6526          ;110----------------------------;                                           
+                                         ;6527          M[TEMP5]_ZLIT0[20],             ; SETUP TO ECHO RUBOUT OF ' '.              
+U 08A6,                                  ;6528          NEXT/CN.PARSE.COMMAND           ; CONTINUE PARSING E COMMAND                
+                                         ;6529                                                                                      
+                                         ;6530          ;111----------------------------;                                           
+U 08A7,                                  ;6531          NEXT/CN.PARSE.NUMBER            ; CONTINUE GETTING NUMBER                   
+                                         ;6532  =000                                                                                
+                                         ;6533  CN.PARSE.DATA:                                                                      
+                                         ;6534          ;000----------------------------;                                           
+                                         ;6535          M[TEMP5]_ZLIT0[7],              ; EXAMINE OR DATA HAS ALREADY BEEN SET,     
+U 08E0,                                  ;6536          NEXT/CN.PARSE.C0MMAND           ; RING BELL.                                
+                                         ;6537                                                                                      
+                                         ;6538  CN.PARSE.GET.DATA:                                                                  
+                                         ;6539          ;001----------------------------;                                           
+                                         ;6540          SET FLAG0,                      ; SET FLAG TO INDICATE USE BUF1.            
+                                         ;6541          M[TEMP6]_MB.OR.ZLIT0[8],        ; INDICATE DATA HAS BEENLSPECIEIED.         
+U 08E1,                                  ;6542          PUSH,NEXT/CN.GET.NUMBER         ; INPUT HEX NUMBER FROM CONSOLE.            
                                                                                                                                     
                                                                                                                                     

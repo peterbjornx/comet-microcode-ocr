@@ -1,5 +1,5 @@
 ;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   41
-;    CHARTS.MIC              Macro Level Charts         : Operand Specifier Addressing  odes                                        
+;    CHARTS.MIC              Macro Level Charts         : Operand Specifier Addressing Modes                                        
                                                                                                                                     
 ;1107   .TOC "  Macro Level Charts              : Operand Specifier Addressing Modes"                                               
 ;1108                                                                                                                               
@@ -12,7 +12,7 @@
 ;1115   ;                                                                                                                           
 ;1116   ; Hex  Dec  Name                        Assembler   r m w a v   PC SP  Indexable?                                           
 ;1117   ;                                                                                                                           
-;1118   ; 0-3  0 3  literal                     S^#literal  y f f f f   -   -       f                                               
+;1118   ; 0-3  0-3  literal                     S^#literal  y f f f f   -   -       f                                               
 ;1119   ;  4    4   indexed                     i[Rx]       y y y y y   f   y       f                                               
 ;1120   ;  5    5   register                    Rn          y y y f y   u   uq      f                                               
 ;1121   ;  6    6   register deferred           (Rn)        y y y y y   u   y       y                                               

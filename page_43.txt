@@ -1,11 +1,11 @@
 ;    CMT098 MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page   43
 ;    CHARTS.MIC              Macro Level Charts         : Console Error and Halt Codes                                              
                                                                                                                                     
-;1213   .TOC "  Macro Level Charts              : Console Frror and Halt Codes"                                                     
+;1213   .TOC "  Macro Level Charts              : Console Error and Halt Codes"                                                     
 ;1214                                                                                                                               
 ;1215                                                                                                                               
 ;1216   ;  +----------------------------------------------------------------------------------------------------+                   
-;1217   ;  |                                   (onsole Frror Codes                                              |                   
+;1217   ;  |                                   Console Frror Codes                                              |                   
 ;1218   ;  +----------------------------------------------------------------------------------------------------+                   
 ;1219   ;  |                                                                                                    |                   
 ;1220   ,  |   20        ACV, TNV, or Machine Check during a read or write.                                     |                   
@@ -24,7 +24,7 @@
 ;1233                                                                                                                               
 ;1234                                                                                                                               
 ;1235                                                                                                                               
-;I236   ;  +----------------------------------------------------------------------------------------------------+                   
+;1236   ;  +----------------------------------------------------------------------------------------------------+                   
 ;1237   ;  |                                    Console Halt Codes                                              |                   
 ;1238   ;  +----------------------------------------------------------------------------------------------------+                   
 ;1239   ;  |                                                                                                    |                   
@@ -36,7 +36,7 @@
 ;1245   ;  |   7  Vector Bits <1:0>=3, Halt at Vector                                                           |                   
 ;1246   ;  |   8  Vector Bits <1:0>=2, WCS disabled or not present                                              |                   
 ;1247   ;  |   A  Change Mode Instruction executed on Interrupt Stack                                           |                   
-;1248   ;  |   B  Change Mode Instruction executed and vector <1:0>not=O                                        |                   
+;1248   ;  |   B  Change Mode Instruction executed and vector <1:0>not=0                                        |                   
 ;1249   ;  |   11 Power up and can't find RPB, FPS1 at RESTART/HALT                                             |                   
 ;1250   ;  |   12 Power up and warm start flag false FPS1 at RESTART/HALT                                       |                   
 ;1251   ;  |   13 Power up and can't find good 64K of memory                                                    |                   

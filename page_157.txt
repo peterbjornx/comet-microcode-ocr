@@ -1,48 +1,48 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  159
+;    CONSOL.MIC              Console Command Parser             :  Type Console Prompt, Decode Command Character                    
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6365  =00                                                                                 
+                                         ;6366  CN.TRY.T:                                                                           
+                                         ;6367          ;00-----------------------------;                                           
+                                         ;6368          WB_M[TEMP5].XOR.ZLIT0[42],      ; CHECK FOR 'BOOT' COMMAND                  
+U 0924, 0980,5C13,4A32,1047,0092,8       ;6369          WX.EQ.0?,NEXT/CN.TRY.B          ;                                           
+                                         ;6370                                                                                      
+                                         ;6371          ;01-----------------------------;                                           
+                                         ;6372          M[TEMP6]_OLIT0[1DF],            ; SETUP SWITCH FLAGS FOR T COMMAND.         
+U 0925, 0586,6E37,003E,F847,0493,4       ;6373          PUSH,NEXT/CN.PARSE.COMMAND      ; PROCESS A TEST.                           
+                                         ;6374                                                                                      
+                                         ;6375          ;10-----------------------------;                                           
+                                         ;6376          M[TEMP5]_ZLIT0[54],             ; SETUP TO ECHO RUBOUT OF 'T'.              
+U 0926, 0586,5C37,0032,A047,0089,8       ;6377          NEXT/CN.NEW.LINE                ;                                           
+                                         ;6378  =                                                                                   
+                                         ;6379  =00                                                                                 
+                                         ;6380  CN.TRY.B:                                                                           
+                                         ;6381          ;00-----------------------------;                                           
+                                         ;6382          WB_M[TEMP5].XOR.ZLIT0[58],      ; CHECK FOR 'X' COMMAND                     
+U 0928, 0580,5C13,4A32,C047,0092,C       ;6383          WX.EQ.0?,NEXT/CN.TRY.X          ;                                           
+                                         ;6384                                                                                      
+                                         ;6385          ;01-----------------------------;                                           
+                                         ;6386          M[TEMP6]_ZLIT0[07F],SET FLAG3,  ; SETUP SWITCH FLAGS FOR B COMMAND.         
+U 0929, 055E,6C37,0033,F847,0493,4       ;6387          PUSH,NEXT/CN.PARSE.COMMAND      ; PROCESS A BOOT.                           
+                                         ;6388                                                                                      
+                                         ;6389          ;10-----------------------------;                                           
+                                         ;6390          M[TEMP5]_ZLIT0[42],             ; SETUP TO ECHO RUBOUT OF 'B'.              
+U 092A, 0D86,5C37,0032,1047,0089,8       ;6391          NEXT/CN.NEW.LINE                ;                                           
+                                         ;6392  =                                                                                   
+                                         ;6393  =00                                                                                 
+                                         ;6394  CN.TRY.X:                                                                           
+                                         ;6395          ;00-----------------------------;                                           
+                                         ;6396          WB_M[TEMP5].XOR.ZLIT0[49],      ; CHECK FOR 'I'                             
+U 092C, 0D80,5C13,4A32,4847,0093,0       ;6397          WX.EQ.0?,NEXT/CN.TRY.I          ;                                           
+                                         ;6398                                                                                      
+                                         ;6399          ;01-----------------------------;                                           
+                                         ;6400          M[TEMP6]_OLIT0[1A3],            ; SETUP SWITCH FLAGS FOR X COMMAND.         
+U 092D, 0D86,6E37,003D,1847,0493,4       ;6401          PUSH,NEXT/CN.PARSE.COMMAND      ; PROCESS A TRANSFER.                       
+                                         ;6402                                                                                      
+                                         ;6403          ;10-----------------------------;                                           
+                                         ;6404          M[TEMP5]_ZLIT0[58],             ; SETUP TO ECHO RUBOUT OF 'X'.              
+U 092E, 0986,5C37,0032,C047,0089,8       ;6405          NEXT/CN.NEW.LINE                ;                                           
+                                         ;6406  =                                                                                   
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     
