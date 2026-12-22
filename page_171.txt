@@ -1,60 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  173
+;    CONSOL.MIC              Console Command Parser             :       START, NEXT, CONTINUE COMMANDS                              
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6937  .TOC "  Console Command Parser          :       START, NEXT, CONTINUE COMMANDS"     
+                                         ;6938                                                                                      
+                                         ;6939  ;*****************************************************************************      
+                                         ;6940  ;       Entry Points    CN.DO.START, CN.CLEAR.HALT, CN.DO.CONTINUE                  
+                                         ;6941  ;                                                                                   
+                                         ;6942  ;       For START, this section loads PC and does INIT and then clears              
+                                         ;6943  ;       HALT and HALT PENDING and does an IRD1.                                     
+                                         ;6944  ;       For NEXT, (takes CN.DO.CONTINUE entry) HALT is cleared and                  
+                                         ;6945  ;       HALT PENDING is set.                                                        
+                                         ;6946  ;       For CONTINUE, HALT and HALT PENDING are both cleared.                       
+                                         ;6947  ;*****************************************************************************      
+                                         ;6948                                                                                      
+                                         ;6949  CN.DO.CONTINUE                                                                      
+                                         ;6950          ;-------------------------------;                                           
+                                         ;6951          PSL_R[TEMP12],                  ; RESTORE SAVED PSL                         
+U 094F, 0880,05BF,4033,0007,0095,3       ;6952          NEXT/CN.RESTORE.PC              ;                                           
+                                         ;6953  =00                                                                                 
+                                         ;6954  CN.DO.START:                                                                        
+                                         ;6955          ;00-----------------------------; NO ADDRESS HAS BEEN SPECIFIED.            
+U 0940,                                  ;6956          M[TEMP3]_R[RTMPGPR]             ; USE CURRENT CONTENTS OF PC.               
+                                         ;6957                                                                                      
+                                         ;6958          ;01-----------------------------;                                           
+                                         ;6959          R[RTMPGPR]_M[TEMP3],SET FLAG2,  ; MOVE NEW PC TO RTMPGPR, SET FLAG TO       
+U 0941,                                  ;6960          PUSH,NEXT/IN.INIT               ; TELL INIT THIS IS NOT POWER UP.           
+                                         ;6961                                                                                      
+                                         ;6962  CN.CLEAR.HALT:                                                                      
+                                         ;6963          ;10-----------------------------;                                           
+                                         ;6964          M[TEMP3]_ZLIT16[40],            ; SETUP TO CLEAR HALT & HALT PENDING        
+U 0942,                                  ;6965          CLEAR FLAG2                     ; CLEAR FLAG2 TO AVOID CONFLICT WITH APT    
+                                         ;6966  =                                                                                   
+                                         ;6967  CN.RESTORE.PC:                                                                      
+                                         ;6968          ;-------------------------------;                                           
+U 0953,                                  ;6969          PC_R[RTMPGPR],STEPC_2           ; LOAD NEW PC, STEPC NEEDS TO GET A 1.      
+                                         ;6970                                                                                      
+                                         ;6971  =0      ;0------------------------------;                                           
+                                         ;6972          MEMSCAR M[FPDOFFSET]_0,         ; PREPARE TO RESTORE MME, AND CLEAR         
+                                         ;6973          DEC STEPC,                      ; FPDOFFSET TO INDICATE NOT CONSOLE MODE    
+U 098A,                                  ;6974          PUSH,NEXT/CN.TYPE.CHAR          ; STEPC = 1 TYPE <CR><LF>.                  
+                                         ;6975                                                                                      
+                                         ;6976          ;0------------------------------;                                           
+                                         ;6977          CRAR_ZLIT16[0C0],               ; LOAD ADDRESS OF HALT BIT.                 
+U 098B,                                  ;6978          FLAG0?,NEXT/CN.RESTORE.MME      ; CHECK IF INIT WAS DONE                    
+                                         ;6979  =00                                                                                 
+                                         ;6980  =01                                                                                 
+                                         ;6981  CN.IRD1:                                                                            
+                                         ;6982          ;01-----------------------------;                                           
+U 0945,                                  ;6983          NEXT/BO.IRD1                    ; LEAVE CONSOLE                             
+                                         ;6984                                                                                      
+                                         ;6985  CN.RESTORE.MME:                                                                     
+                                         ;6986          ;10-----------------------------;                                           
+U 0946,                                  ;6987          MEMSCR_R[TEMP13]                ; INIT NOT DONE SO RESTORE MME              
+                                         ;6988                                                                                      
+                                         ;6989          ;11-----------------------------;                                           
+                                         ;6990          CONREGS_M[TEMP3],               ; CLEAR HALT & POSSIBLY SET HALT PENDING    
+U 0947, 0C80,3592,4CB0,O2C7,0094,5       ;6991          FPS3?,NEXT/CN.IRD1              ; LOOP UNTIL ACLO GOES AWAY.                
                                                                                                                                     
                                                                                                                                     

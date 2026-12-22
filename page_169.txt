@@ -1,55 +1,55 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  171
+;    CONSOL.MIC              Console Command Parser             :       DEPOSIT ROUTINE                                             
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6844  .TOC "  Console Command Parser          :       DEPOSIT ROUTINE"                    
+                                         ;6845                                                                                      
+                                         ;6846  ;*****************************************************************************      
+                                         ;6847  ;       Entry Point     CN.DO.DEPOSIT                                               
+                                         ;6848  ;                                                                                   
+                                         ;6849  ;       This section processes all deposits.  If no data has been entered it        
+                                         ;6850  ;       is detected here and the bell is rung.  If a default address is to          
+                                         ;6851  ;       be used it is detected here.  MP.MTPR is called to deposft into IPR's.      
+                                         ;6852  ;       The new default address is calculated and the size switch updated.          
+                                         ;6853  ;*****************************************************************************      
+                                         ;6854  =0                                                                                  
+                                         ;6855  CN.DO.DEPOSIT:                                                                      
+                                         ;6856          ;0------------------------------;                                           
+                                         ;6857          M[TEMP5]_ZLIT0[7],              ; NO DATA TO DEPOSIT YET                    
+U O986, 0D86,5C37,0030,3847,0093,4       ;6858          NEXT/CN.PARSE.COMMAND           ; RING BELL                                 
+                                         ;6859                                                                                      
+                                         ;6860          ;1------------------------------;                                           
+U 0987, O480,0592,4A70,0047,0098,8       ;6861          WB_M[TEMP0],WX.NE.0?            ; CHECK IF A NEW ADDRESS WAS SPECIFIED      
+                                         ;6862                                                                                      
+                                         ;6863  =0      ;0------------------------------; NO ADDRESS WAS SPECIFIED                  
+U 0988, 0886,15BF,4032,8047,0098,9       ;6864          M[TEMP1]_R[TEMP10]              ; USE ADDRESS FROM PREVIOUS COMMAND         
+                                         ;6865                                                                                      
+                                         ;6866          ;1------------------------------;                                           
+                                         ;6867          R[TEMP8]_M[TEMP8],CLEAR FLAG3,  ; CLEAR FLAG3 TO AVOID APT COFLICT          
+U 0989, 0C1C,8592,4272,0047,0093,C       ;6868          WB<1-0>?                        ; UPDATE SAVED SPACE SWITCH AND BRANCH.     
+                                         ;6869                                                                                      
+                                         ;6870  =00     ;00-----------------------------;                                           
+                                         ;6871          VA_R[TEMP7]_M[TEMP1],           ; LOAD ADDRESS TO EXAMINE AND SAVE IT       
+U 093C, 0C84,1592,4031,C4A7,0093,7       ;6872          NEXT/CN.DEPOSIT.PHY             ;                                           
+                                         ;6873                                                                                      
+                                         ;6874          ;01-----------------------------;                                           
+                                         ;6875          VA_R[TEMP7]_M[TEMP1],           ; LOAD ADDRESS TO EXAMINE AND SAVE IT       
+U 093D, 0C84,1592,4031.C4A7,0093,7       ;6876          NEXT/CN.DEPOSIT.PHY             ;                                           
+                                         ;6877                                                                                      
+                                         ;6878          ;10-----------------------------;                                           
+                                         ;6879          RNUM_R[TEMP1],                  ; LOAD ADDRESS TO DEPOSIT IN GPR            
+U 093E, 0081,D5BE,4030,4047,0094,4       ;6880          NEXT/CN.DEPOSIT.GPR             ;                                           
+                                         ;6881                                                                                      
+                                         ;6882          ;11-----------------------------; DEPOSIT INTO IPR                          
+U 093F, 0CA0,1002,403D,8467,0092,B       ;6883          MDR_M[TEMP1],STEPC_2            ; MOVE IPR # TO MDR FOR MP.MTPR             
+                                         ;6884                                                                                      
+                                         ;6885          ;-------------------------------;                                           
+U O92B, 0098,05BF,4033,0007,0092,F       ;6886          PSL_R[TEMP12],DEC STEPC         ; RESTORE PSL INCASE DEPOSIT TO IPL.        
+                                         ;6887                                                                                      
+                                         ;6888          ;-------------------------------; STEPC_0 FOR TBIA                          
+U 092F, 049C,1E50,0032,8047,0093,3       ;6889          R[TEMP10]_M[TEMP1].1.DEC STEPC  ; UPDATE DEFAULT ADDRESS                    
+                                         ;6890                                                                                      
+                                         ;6891          ;-------------------------------;                                           
+U 0933, 0480,3592,5030,0047,0039,0       ;6892          Q_M[TEMP3],NEXT/MP.MTPR         ;LOAD SOURCE DATA FOR MP.MTPR               
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

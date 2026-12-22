@@ -1,50 +1,50 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  172
+;    CONSOL.MIC              Console Command Parser             :       DEPOSIT ROUTINE                                             
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6893  CN.DEPOSIT.PHY:                                                                     
+                                         ;6894          ;-------------------------------;                                           
+                                         ;6895          R[TEMP9]_M[TEMP9],              ;                                           
+U 0937, 0084,9592,4232,4047,008D,0       ;6896          WB<5-0>?,NEXT/CN.DEPOSIT.SIZE   ; UPDATE SAVED SIZE SWITCH AND BRANCH.      
+                                         ;6897  =0000                                                                               
+                                         ;6898  CN.DEPOSIT.SIZE:                                                                    
+                                         ;6899  =0010   ;0010---------------------------;                                           
+U 08D2, 0080,3592,4000,05D8,008D,3       ;6900          WRITE M[TEMP3],SIZE[BYTE]       ; DO THE DEPOSIT                            
+                                         ;6901                                                                                      
+                                         ;6902          ;0011---------------------------;                                           
+                                         ;6903          R[TEMP10]_M[TEMP7]+CONX(1),     ; UPDATE NEW DEFAULT ADDRESS.               
+U 08D3, 0C84,7711,0002,8047,008A,F       ;6904          NEXT/CN.PROMPT                  ;                                           
+                                         ;6905                                                                                      
+                                         ;6906          ;0100---------------------------;                                           
+U 08D4, 0480,3592,4010,05D8,008D,5       ;6907          WRITE M[TEMP3],SIZE[WORD]       ; DO THE DEPOSIT                            
+                                         ;6908                                                                                      
+                                         ;6909          ;0101---------------------------;                                           
+                                         ;6910          R[TEMP10]_M[TEMP7]+CONX(2),     ; UPDATE NEW DEFAUlT ADDRESS.               
+U 08D5, 0884,7711,0012,8047,008A,F       ;6911          NEXT/CN.PROMPT                  ;                                           
+                                         ;6912                                                                                      
+                                         ;6913  =1000   ;1000---------------------------;                                           
+U 08D8, 0C80,3592,4020,05D8,0094,3       ;6914          WRITE M[TEMP3],SIZE[LONG]       ; DO THE DEPOSIT                            
+                                         ;6915  =                                                                                   
+                                         ;6916          ;-------------------------------;                                           
+                                         ;6917          R[TEMP10]_MLTEMP7]+CONX(4),     ; UPDATE NEW DEFAULT ADDRESS.               
+U 0943, 0884,7711,0022,8047,008A,F       ;6918          NEXT/CN.PROMPT                  ;                                           
+                                         ;6919                                                                                      
+                                         ;6920  CN.DEPOSIT.GPR:                                                                     
+                                         ;6921          ;-------------------------------;                                           
+U 0944, 0484,1711,0002,8047,0094,B       ;6922          R[TEMP10]_M[TEMP1]+CONX(1)      ;                                           
+                                         ;6923                                                                                      
+                                         ;6924          ;-------------------------------;                                           
+                                         ;6925          R[GPR.R]_M[TEMP3],              ; DEPOSIT INTO GPR                          
+U 094B, 0C84,3592,403C,C047,008A,F       ;6926          NEXT/CN.PROMPT                  ;                                           
+                                         ;6927                                                                                      
+                                         ;6928  0BEC:   ;*********FORCE ADDRESS*********;                                           
+                                         ;6929  CN.DEPOSIT.PSL:                                                                     
+                                         ;6930          ;0------------------------------;                                           
+                                         ;6931          M[TEMP5]_ZLIT0[7],              ; NO DATA TO DEPOSIT YET                    
+U 0BEC, 0D86,5C37,0030,3847,0093,4       ;6932          NEXT/CN.PARSE.COMMAND           ; RING THE BELL                             
+                                         ;6933                                                                                      
+                                         ;6934  0BED:   ;1------------------------------; DEPOSIT IN SAVED COPY OF PSL              
+                                         ;6935          R[TEMP12]_M[TEMP3],             ;                                           
+U 0BED, 0C84,3592,4033,0047,008A,F       ;6936          NEXT/CN.PROMPT                  ;                                           
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

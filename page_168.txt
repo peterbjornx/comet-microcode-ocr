@@ -1,52 +1,52 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  170
+;    CONSOL.MIC              Console Command Parser             :        EXAMINE ROUTINE                                            
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6798  CN.E.GPR:                                                                           
+                                         ;6799          ;-------------------------------;                                           
+U 08E5, 0884,13F7,0031,C047,008E,E       ;6800          R[TEMP7]_M[TEMP1].NIBBLE        ; SAVE GPR ADDRESS CLEARING IGNORED BITS    
+                                         ;6801                                                                                      
+                                         ;6802          ;-------------------------------;                                           
+U 08EE, 0986,AC37,0032,3847,008F,0       ;6803          M[TEMP10]_ZLIT0[47]             ; LOAD 'G' FOR CN.TYPE.RESULT               
+                                         ;6804                                                                                      
+                                         ;6805          ;-------------------------------;                                           
+U 08F0, 0480,05BE,403C,C467,0090,6       ;6806          MDR_R[GPR.R]                    ; MOVE SELECTED GPR TO MDR FOR TYPEING.     
+                                         ;6807                                                                                      
+                                         ;6808  906:    ;*********FORCE ADDRESS*********;                                           
+                                         ;6809  CN.E.GPR.IPR:                                                                       
+                                         ;6810          ;-------------------------------;                                           
+U 0906, 04A6,95BE.4032,4047,008F,6       ;6811          M[TEMP9]_R[TEMP9],STEPC_2       ; IGNORE ANY SIZE SWITCH TYPED.             
+                                         ;6812                                                                                      
+                                         ;6813          ;-------------------------------;                                           
+U 08F6, 0C9C,0735,C022,4047,008F,F       ;6814          R[TEMP9]_0,DEC STEPC            ; LOAD # OF DIGITS TO TYPE FOR RESULT       
+                                         ;6815                                                                                      
+                                         ;6816          ;-------------------------------;                                           
+                                         ;6817          R[TEMP10]_M[TEMP7]+CONX(1),     ; ADD 1 FOR NEW DEFAULT ADDRESS.            
+U 08FF, 04B4,7711,0002,8047,008F,8       ;6818          NEXT/CN.TYPE.RESULT             ;                                           
+                                         ;6819                                                                                      
+                                         ;6820  CN.E.IPR:                                                                           
+                                         ;6821          ;-------------------------------;                                           
+U 0903, 0080,05BF.4033,0007,0090,4       ;6822          PSL_R[TEMP12]                   ; RESTORE PSL INCASE EXAMINING IPL          
+                                         ;6823                                                                                      
+                                         ;6824          ;-------------------------------;                                           
+U O904, 0986,6C37,0037,F847,0090,D       ;6825          M[TEMP6] ZLIT0[0FF]             ; CLOBBER TO AVOID TYPEOUT IF ERROR.        
+                                         ;6826                                                                                      
+                                         ;6827          ;-------------------------------;                                           
+U 090D, 0C84,1592,4031,C047,0091,6       ;6828          R[TEMP7]_M[TEMP1]               ; SAVE IPR ADDRESS                          
+                                         ;6829                                                                                      
+                                         ;6830          ;-------------------------------;                                           
+                                         ;6831          M[TEMP1O]_ZLIT0[49],            ; LOAD '1' FOR CN.TYPE.RESULT               
+U 0916, 0186,AC37,0032,4847,0039,8       ;6832          NEXT/MP.MFPR                    ; GO FETCH THE IPR                          
+                                         ;6833                                                                                      
+                                         ;6834  CN.E.PSL:                                                                           
+                                         ;6835          ;-------------------------------;                                           
+U 091A, 0B80,067E,F807,F847,0098,4       ;6836          LONLIT_[3020FF00]               ; LOAD MASK FOR UNDEFINED BITS.             
+                                         ;6837                                                                                      
+                                         ;6838  =0      ;0------------------------------;                                           
+                                         ;6839          MDR_M[TEMP1].ANDNOT.R[L0NLIT],  ; MOVE PSL INTO MDR FOR TYPEOUT             
+U 0984, 0080,1003,803D,4467,049F,4       ;6840          PUSH,NEXT/CN.TYPE.CHAR          ; TYPE <CR><LF>                             
+                                         ;6841                                                                                      
+                                         ;6842          ;1------------------------------;                                           
+U 0985, 0484,0735,C022,4047,008F,D       ;6843          R[TEMP9]_8,NEXT/CN.TYPE.DATA    ; LOAD NUMBER OF DIGIIS FOR TYPEOUT.        
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     
