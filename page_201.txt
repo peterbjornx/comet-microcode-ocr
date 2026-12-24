@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  203
+;    CONSOL.MIC              Console Command Parser             :       CN.VIRT.TO.PHY                                              
+                                                                                                                                    
+                                         ;8105  .TOC "  Console Command Parser          :       CN.VIRT.TO.PHY"                     
+                                         ;8106                                                                                      
+                                         ;8107  ;****************************************************************************       
+                                         ;8108  ;       INPUT                   MDR             CONTENTS OF VA                      
+                                         ;8109  ;                               VA              ADDRESS(VIRTUAL)                    
+                                         ;8110  ;       OUTPUT                  VA                 "     "                          
+                                         ;8111  ;                               MDR             CONTENTS OF VA                      
+                                         ;8112  ;                               TEMP7           PHYSICAL ADDRESS                    
+                                         ;8113  ;       RESOURCES               TEMPO           GETS 0'MDR                          
+                                         ;8114  ;       SUBROUTINE              MM.GET.PTE                                          
+                                         ;8115  ;****************************************************************************       
+                                         ;8116                                                                                      
+                                         ;8117  =000                                                                                
+                                         ;8118  CN.VIRT.TO.PHY:                                                                     
+                                         ;8119          ;000----------------------------;                                           
+                                         ;8120          PUSH,                           ;RET+6,+7                                   
+                                         ;8121          R[MM.TEMP3]_M[VA],              ;SAVE VA                                    
+                                         ;8122          WB<31-30>?,                     ;BUT INTO SUBROUTINE                        
+U 0918, 0485,B592,46F9,C047,055D,8       ;8123          NEXT/MM.GET.PTE                 ;GETS PAGE TABLE ENTRY                      
+                                         ;8124                                                                                      
+                                         ;8125  =100                                                                                
+                                         ;8126          ;100----------------------------;                                           
+                                         ;8127          VA_M[TEMP7]_R[MM.TEMP3],        ;VA,TEMP7 GET VIRTUAL VA                    
+U 091C, 0886,75BE,4039,C4A7,00A3,1       ;8128          NEXT/CN.RESTORE.TEMP7           ;GET VIRT ADDRESS INTO TEMP7                
+                                         ;8129                                                                                      
+                                         ;8130          ;101----------------------------;                                           
+                                         ;8131          VA_M[TEMP7]_R[MM.TEMP3],        ;VA,TEMP7 GET VIRTUAL VA                    
+U 091D, 0886,75BE,4039,C4A7,00A3,1       ;8132          NEXT/CN.RESTORE.TEMP7           ;GET VIRT ADDRESS INTO TEMP7                
+                                         ;8133                                                                                      
+                                         ;8134          ;110----------------------------;                                           
+                                         ;8135          VA_M[TFMP7]_R[MM.TEMP3],        ;VA,TEMP7 GET VIRTUAL VA                    
+U 091E, 0886,75BE,4039,C4A7,00A3,1       ;8136          NEXT/CN.RESTORE.TEMP7           ;GET VIRT ADDRESS INTO TEMP7                
+                                         ;8137                                                                                      
+                                         ;8138          ;111----------------------------;                                           
+U 091F, 0886,75BE,4039,C4A7,00A3,1       ;8139          VA_M[TEMP7]_R[MM.TEMP3]         ;VA,TEMP7 GET VIRTUAL VA                    
+                                         ;8140                                                                                      
+                                         ;8141  CN.RESTORE.TEMP7:                                                                   
+                                         ;8142          ;-------------------------------;                                           
+U 0A31, 0D86,7C12,003F,F847,00A3,2       ;8143          M[TEMP7]_MB.AND.ZLIT0[1FF]      ;TEMP7_9 BITS OF THE VIRTUAL ADDRESS        
+                                         ;8144                                                                                      
+                                         ;8145          ;-------------------------------;                                           
+                                         ;8146          R[TEMP0]_ZEXT(M[MDR]),          ;TEMP0_0(16 BITS)'MDR(16 BITS)              
+U 0A32, 0085,259E,4010,0047,00A3,3       ;8147          SIZE[WORD]                      ;WORD SIZE                                  
+                                         ;8148                                                                                      
+                                         ;8149          ;-------------------------------;                                           
+U 0A33, 0884,047E,4031 C047,00A3,4       ;8150          R[TEMP7]_RB.OR.(M[TEMP0].RL.9)  ;GET UPPER BITS                             
+                                         ;8151                                                                                      
+                                         ;8152          ;-------------------------------;                                           
+                                         ;8153          MDR_R[MM.TEMP2],                ;RESTORE MDR                                
+U 0A34, 0480,05BF,40B9,8467,03FF,F       ;8154          RETURN [-1]                     ;RETURN-1                                   
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

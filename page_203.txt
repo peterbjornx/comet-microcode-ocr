@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  205
+;    CONSOL.MIC              Console Command Parser             :       CN.ERROR                                                    
+                                                                                                                                    
+                                         ;8179  .TOC "  Console Command Parser          :       CN.ERROR"                           
+                                         ;8180                                                                                      
+                                         ;8181  ;****************************************************************************       
+                                         ;8182  ;****************************************************************************       
+                                         ;8183  96C:    ;*********FORCE ADDRESS*********;                                           
+                                         ;8184  CN.ERROR:                                                                           
+                                         ;8185          ;00-----------------------------;                                           
+                                         ;8186          M[TEMP5]_ZLIT0[0D],             ; TYPE <CR><LF>                             
+U 096C, 0586,5C37,0030,6847,049F,4       ;8187          PUSH,NEXT/CN.TYPE.CHAR          ;                                           
+                                         ;8188                                                                                      
+                                         ;8189  96D:    ;01-----------------------------;                                           
+                                         ;8190          M[TEMP5]_ZLIT0[3F],             ; TYPE ?                                    
+U 096D, 0186,5C37,0031,F847,049F,4       ;8191          PUSH,NEXT/CN.TYPE.CHAR          ;                                           
+                                         ;8192                                                                                      
+                                         ;8193  96E:    ;10-----------------------------;                                           
+                                         ;8194          M[TEMP10]_CONX(2),              ; LOAD NUMBER OF DIGITS TO TYPE.            
+U 096E, 0486,A737,0010,0047,04A2,9       ;8195          PUSH,NEXT/CN.TYPE.NUMBER        ; TYPE ERROR NUMBER                         
+                                         ;8196                                                                                      
+                                         ;8197  96F:    ;11-----------------------------;                                           
+                                         ;8198          WB_M[TEMP6].AND.ZLIT0[0FO],     ; CHECK IF THIS WAS AN EXAMINE              
+U 096F  0180,6C12,0A37,8047,009F,E       ;8199          WX.EQ.0?                        ;                                           
+                                         ;8200                                                                                      
+                                         ;8201  =0      ;0------------------------------;                                           
+U 09FE, 0C10,0036,4030,0047,008A,F       ;8202          CLEAR FLAG2,NEXT/CN.PROMPT      ; CLEAR APT FLAG JUST IN CASE.              
+                                         ;8203                                                                                      
+                                         ;8204          ;1------------------------------;                                           
+                                         ;8205          M[TEMP10]_ZLIT0[3F],            ; TYPE ? AS SPACE CHARACTER TO INDICATE     
+U 09FF, 0186,AC37,0031,F847,008F 8       ;8206          NEXT/CN.TYPE.RESULT             ; ERROR. ON EXAMINE TYPE RESULT ANYWAY.     
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    

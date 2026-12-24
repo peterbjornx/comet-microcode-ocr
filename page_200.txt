@@ -1,0 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  202
+;    CONSOL.MIC              Console Command Parser             :       CN.GET.CHAR                                                 
+                                                                                                                                    
+                                         ;8084  =00                                                                                 
+                                         ;8085  CN.CHKSUM.CHK:                                                                      
+                                         ;8086          ;00-----------------------------;                                           
+                                         ;8087          M[TEMP7]_ZEXT(MB)+R[TEMP5],     ;TEMP5 ADDED INTO A BYTE OF TEMP5           
+                                         ;8088          SIZE[BYTE],                     ;ZERO EXTEND BY A BYTE                      
+U 0968, 0C86,7015,0081,4047,0000,1       ;8089          RETURN [1]                      ;NO NOT =^U OR ^P.                          
+                                         ;8090                                                                                      
+                                         ;8091  CN.TYPE.CTRLU:                                                                      
+                                         ;8092          ;01-----------------------------;                                           
+                                         ;8093          M[TEMP5]_ZLIT0[5C],CLEAR FLAG1, ;TYPE / FOR CTRLU, CLEAR RUBOUT FLAG        
+U 0969, 010E 5C37 0032,E047,049F,4       ;8094          PUSH,NEXT/CN.TYPE.CHAR          ;                                           
+                                         ;8095                                                                                      
+                                         ;8096          ;10-----------------------------; CLEAR FLAG TO AVOID APT CONFLICT          
+U 096A, 041F 85BE,4032,0047,00A2,F       ;8097          M[TEMP8]_R[TEMP8],CLEAR FLAG3   ; RESTORE SAVED SPACE SWITCH                
+                                         ;8098  =                                                                                   
+                                         ;8099          ;-------------------------------;                                           
+U 0A2F, 0484,0039,0032,8047,00A3,0       ;8100          R[TEMP10]_RB+Q                  ; RESTORE DEFAULT ADDRESS                   
+                                         ;8101                                                                                      
+                                         ;8102          ;-------------------------------;                                           
+                                         ;8103          M[TEMP9]_R[TEMP9],              ; RESTORE SAVED SIZE SWITCH                 
+U 0A30, 0C86,95BE,4032,4047,008A,F       ;8104          NEXT/CN.PROMPT                  ;                                           
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
+                                                                                                                                    
