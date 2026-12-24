@@ -1,53 +1,53 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  201
+;    CONSOL.MIC              Console Command Parser             :       CN.GET.CHAR                                                 
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;8037  =10                                                                                 
+                                         ;8038  CN.RECEIVE.CHAR:                                                                    
+                                         ;8039          ;10-----------------------------;                                           
+                                         ;8040          M[TEMP5]_CONREGS,               ;TEMP5 GETS CHARACTER                       
+U 08C6, 0C86,5036,4030,03C7,00A2,D       ;8041          NEXT/CN.ADJUST.CHAR             ;NOT LOCKED                                 
+                                         ;8042                                                                                      
+                                         ;8043  =11                                                                                 
+                                         ;8044          ;11-----------------------------;                                           
+                                         ;8045          M[TEMP5]_CONREGS,               ; READ CONREGS TO CLEAR DONE BIT            
+U 08C7, 0C86,5036,4030,03C7,0097,4       ;8046          NEXT/CN.TRY.CNTRL.P             ;LOCKED-RING THE BELL                       
+                                         ;8047                                                                                      
+                                         ;8048  CN.ADJUST.CHAR:                                                                     
+                                         ;8049          ;-------------------------------;                                           
+                                         ;8050          M[TEMP5]_MB.RR.16,              ;ADJUST CHAR <7:0>                          
+                                         ;8051          FLAG2?,                         ;APT INTERFACE?                             
+U 0A2D, 0C86,53B7,0490,0047,0092,3       ;8052          NEXT/CN.STRIP.PAR               ;                                           
+                                         ;8053                                                                                      
+                                         ;8054  =0**                                                                                
+                                         ;8055  CN.STRIP.PAR:                                                                       
+                                         ;8056          ;0**----------------------------;                                           
+                                         ;8057          M[TEMP5]_MB.AND.ZLIT0[7F],      ;STRIP PARITY  NO APT                       
+U 0923, 0186,5C12,0033,F847,00A2,E       ;8058          NEXT/CN.IS.IT.LOWER.CASE        ;                                           
+                                         ;8059                                                                                      
+                                         ;8060  CN.APT.INT:                                                                         
+                                         ;8061          ;1**----------------------------;                                           
+                                         ;8062          M[TEMP5]_MB.AND.ZLIT0[0FF],     ;GET BYTE   APT                             
+U 0927, 0D86,5C12,0037,F847,0096,8       ;8063          NEXT/CN.CHKSUM.CHK              ;                                           
+                                         ;8064                                                                                      
+                                         ;8065  CN.IS.IT.LOWER.CASE:                                                                
+                                         ;8066          ;-------------------------------;                                           
+                                         ;8067          WB_M[TEMP5].AND.ZLIT0[40],      ;LOWER CASE IF WB NOT = 0                   
+U 0A2E, 0D80,5C12,0A32,0047,009F,C       ;8068          WX.EQ.0?                        ;                                           
+                                         ;8069                                                                                      
+                                         ;8070  =0                                                                                  
+                                         ;8071          ;0------------------------------;                                           
+U 09FC, 0986,5C12,0036,F847,009F,D       ;8072          M[TEMP5]_MB.AND.ZLIT0[0DF]      ;LOWER CASE--STRIP 0UT BIT SO UPPER CASE    
+                                         ;8073                                                                                      
+                                         ;8074          ;1------------------------------;                                           
+                                         ;8075          WB_M[TEMP5]-ZLIT0[15],          ;DOES TEMP5=CTRLU?                          
+U 09FD, 0580,5C10,0A30,A847,08EC,A 384*  ;8076          WX.EQ.O?                                                                    
+                                         ;8077                                                                                      
+                                         ;8078  0ECA:   ;*********FORCE ADDRESS*********;NOT ^U.                                    
+                                         ;8079          WB_M[TEMP5]-ZLIT0[10],          ;IS IS ^P?                                  
+U 0ECA, 0980,5C10,0A30,8047,0896,8 384*  ;8080          WX.EQ.0?,NEXT/CN.CHKSUM.CHK     ;                                           
+                                         ;8081                                                                                      
+                                         ;8082  0ECB:   ;*********FORCE ADDRESS*********;                                           
+U 0ECB, 0480,0036,4030,0047,0096,9       ;8083          NEXT/CN.TYPE.CTRLU              ; ^U RUB LINE.                              
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

@@ -1,28 +1,28 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  189
+;    CONSOL.MIC              Console Command Parser             :       CN.GET.SWITCH                                               
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7574  =0                                                                                  
+                                         ;7575  CN.X.SWITCH:                                                                        
+                                         ;7576          ;0------------------------------;                                           
+                                         ;7577          M[TEMP5]_ZLIT0[7],              ; X SWITCH NOT ALLOWED.                     
+U 09D2, 0586,5C37,0030,3847,0094,8       ;7578          NEXT/CN.GET.SWITCH              ; RING BELL AND LOOK FOR NEW CHAR           
+                                         ;7579                                                                                      
+                                         ;7580          ;1------------------------------;                                           
+U 09D3, 0986,6D92,4030,1047,009D,4       ;7581          M[TEMP6]_MB.OR.ZLIT8[2]         ; ALLOW ONLY 1 X SWITCH.                    
+                                         ;7582                                                                                      
+                                         ;7583  =0      ;0------------------------------;                                           
+                                         ;7584          RNUM_1,                         ; DISABLE MICRO VERIFY FOR BOOT.            
+U 09D4, 0481,DE74,0030,0047,0493,4       ;7585          PUSH,NEXT/CN.PARSE.COMMAND      ; CONTINUE PARSING COMMAND.                 
+                                         ;7586                                                                                      
+                                         ;7587          ;1------------------------------; X HAS BEEN RUBBED OUT.                    
+U 09D5, 0881,D5B7,0030,0047,00A1,C       ;7588          RNUM_0                          ; ENABLE MICRO VERIFY FOR BOOT.             
+                                         ;7589                                                                                      
+                                         ;7590          ;-------------------------------;                                           
+U 0A1C, 0D86,6D93,8030,1047,00A1,D       ;7591          M[TEMP6]_MB.ANDNOT.ZLIT8[2]     ; ALLOW NEW X SWITCH.                       
+                                         ;7592                                                                                      
+                                         ;7593          ;-------------------------------;                                           
+                                         ;7594          M[TEMP5]_ZLIT0[58],             ; SETUP TO ECHO RUBOUT OF X.                
+U 0A1D, 0986,5C37,0032,C047,0094,8       ;7595          NEXT/CN.GET.SWITCH              ;                                           
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

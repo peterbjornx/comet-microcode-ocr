@@ -1,52 +1,52 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  174
+;    CONSOL.MIC              Console Command Parser             :       BOOT COMMAND                                                
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;6992  .TOC "  Console Command Parser                  BOOT COMMAND"                       
+                                         ;6993                                                                                      
+                                         ;6994  ;*****************************************************************************      
+                                         ;6995  ;                                                                                   
+                                         ;6996  ;       Resources       R1      MBA address for booting                             
+                                         ;6997  ;                       R2      UNIBUS I/O page address for booting                 
+                                         ;6998  ;                                                                                   
+                                         ;6999  ;       Subroutines     BO.BOOT                                                     
+                                         ;7000  ;                       BO.BOOT_SUB                                                 
+                                         ;7001  ;                       MV.TEST                                                     
+                                         ;7002  ;                                                                                   
+                                         ;7003  ;       This section processes a Boot command, if no device was specified           
+                                         ;7004  ;       control is simply passed to BO.BOOT. If a device was specified              
+                                         ;7005  ;       the device specification is parsed here to set up the MBA                   
+                                         ;7006  ;       and UNIBUS I/O page addresses in R1 and R2 respectively, and the PC         
+                                         ;7007  ;       is loaded with the address of the appropriate boot rom.                     
+                                         ;7008  ;*****************************************************************************      
+                                         ;7009                                                                                      
+                                         ;7010  =0                                                                                  
+                                         ;7011  CN.DO.BOOT:                                                                         
+                                         ;7012          ;0------------------------------;                                           
+                                         ;7013          MEMSCAR_ZLIT24[O],STEPC_6,      ; LOAD ADDRESS OF MME TO TURN IT OFF.       
+U 098C, 01A8,0CB7,0030,0687,0095,4       ;7014          NEXT/CN.BOOT.WITH.DEV           ;                                           
+                                         ;7015                                                                                      
+                                         ;7016          ;1------------------------------;                                           
+U 098D, 0884,3592,4035,4047,0080,6       ;7017          R[R5]_M[TEMP3],NEXT/BO.BOOT     ;                                           
+                                         ;7018                                                                                      
+                                         ;7019  CN.BOOT.WITH.DEV:                                                                   
+                                         ;7020          ;-------------------------------;                                           
+U 0954, 0898,05B7,0030,0607,0095,6       ;7021          MEMSCR_0,DEC STEPC              ; TURN OFF MME                              
+                                         ;7022                                                                                      
+                                         ;7023          ;-------------------------------;                                           
+U 0956, 0780,07F8,6FDF,F847,0095,8       ;7024          LONLIT_[0F20400]                ; LOAD ADDRESS OF FIRST BOOT ROM.           
+                                         ;7025                                                                                      
+                                         ;7026          ;-------------------------------; STEPC=4                                   
+U 0958, 0C98,05BE,403D,4487,0098,E       ;7027          PC_R[LONLIT],DEC STEPC          ; USE XB FOR CHECKING FOR PROPER ROM.       
+                                         ;7028  =0                                                                                  
+                                         ;7029  CN.BOOT.CHK.DEV:                                                                    
+                                         ;7030          ;0------------------------------;                                           
+                                         ;7031          WB_ZEXT(XB)-(R[TEMP1].RR.16) PC_PC+2, ; CHECK IF DEVICE NAME MATCHES.       
+                                         ;7032          SIGND CMP?,                     ;                                           
+U 098E, 0481,729C,0B50,6047,0888,6 439*  ;7033          NEXT/CN.BOOT.CHK.DEV.10         ;                                           
+                                         ;7034                                                                                      
+                                         ;7035          ;1------------------------------;                                           
+                                         ;7036          M[TEMP7]_ZLIT24[33],STEPC_2,    ;                                           
+U 098F, 05A6,7CB7,0031,9847,0096,C       ;7037          NEXT/CN.ERROR                   ; NO MATCH FOUND FOR BOOT DEVICE.           
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

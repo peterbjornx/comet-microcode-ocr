@@ -1,58 +1,58 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  177
+;    CONSOL.MIC              Console Command Parser             :       X(binary load/unload)  C0MMAND                              
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7139  .TOC "  Console Command Parser          ;       X(binary load/unload)  COMMAND"     
+                                         ;7140                                                                                      
+                                         ;7141  ;*****************************************************************************      
+                                         ;7142  ;                                                                                   
+                                         ;7143  ;       Resources       TEMP1           Memory address to read/write from/to        
+                                         ;7144  ;                       TEMP3           Byte count                                  
+                                         ;7145  ;                       TEMP5           One byte send/receive buffer                
+                                         ;7146  ;                       TEMP6           Checksum of bytes sent                      
+                                         ;7147  ;                       TEMP7           Checksum of bytes read                      
+                                         ;7148  ;                                                                                   
+                                         ;7149  ;       For operation of the X command refer to the Midrange Systems                
+                                         ;7150  ;       Console Language Specification under control of the VAX architecture        
+                                         ;7151  ;       group.                                                                      
+                                         ;7152  ;                                                                                   
+                                         ;7153  ;       Briefly, the command bytes including the checksum byte should add           
+                                         ;7154  ;       to zero.  Likewise on a load/unload the bytes sent/received when            
+                                         ;7155  ;       added together including the checksum byte should total zero.               
+                                         ;7156  ;*****************************************************************************      
+                                         ;7157  =0                                                                                  
+                                         ;7158  CN.DO.X:                                                                            
+                                         ;7159          ;0------------------------------;                                           
+                                         ;7160          MEMSCR_0,                       ; CLEAR MME                                 
+                                         ;7161          SET FLAG2,                      ; SET APT FLAG (RECEIVE BINARY MODE)        
+U 099C, 0850,05B7,0030,0607,049F,A       ;7162          PUSH,NEXT/CN.GET.CHAR           ; GET CHECKSUM BYTE.                        
+                                         ;7163                                                                                      
+                                         ;7164          ;1------------------------------;                                           
+                                         ;7165          WB_M[TEMP7].AND.ZLIT0[0FF],     ;                                           
+U 099D, 0980,7C12,0A37,F847,0099,E       ;7166          WX.EQ.0?                        ; CHECK IF CHECKSUM IS ZERO                 
+                                         ;7167                                                                                      
+                                         ;7168  =0      ;0------------------------------;                                           
+                                         ;7169          M[TEMP7]_ZLIT24[30],CLEAR FLAG2,; CHECKSUM ERROR                            
+U 099E, 0D16,7CB7,0031,8047,0096,C       ;7170          NEXT/CN.ERROR                   ;                                           
+                                         ;7171                                                                                      
+                                         ;7172          ;1------------------------------;                                           
+U 099F, 0D80,0C37,0030,1907,009A,0       ;7173          STEPC_ZLITO[3]                  ; PREPARE TO SEND >>>                       
+                                         ;7174                                                                                      
+                                         ;7175  =0      ;0------------------------------;                                           
+                                         ;7176          M[TEMP5]_ZLIT0[3E],             ; SEND >>>                                  
+U 09A0, 0586,5C37,0031 F047,049F 4       ;7177          PUSH,NEXT/CN.TYPE.CHAR          ;                                           
+                                         ;7178                                                                                      
+                                         ;7179          ;1------------------------------;                                           
+U 09A1, 0880,3592,46F0,0047,008C,9       ;7180          WB_M[TEMP3].WB<31-3O>?          ; CHECK IF LOAD OR DUMP                     
+                                         ;7181                                                                                      
+                                         ;7182  =01     ;01-----------------------------; X LOAD                                    
+                                         ;7183          VA_M[TEMP1]-ZLIT0[1],           ; LOAD ADDRESS FOR LOADING                  
+U 08C9, 0580,1C10,0030,0CA7,00A0,7       ;7184          NEXT/CN.X.LOAD                  ;                                           
+                                         ;7185                                                                                      
+                                         ;7186          ;11-----------------------------; X DUMP                                    
+U 08CB, 0986,3C93,8034,0047,00A0,5       ;7187          M[TEMP3]_MB.ANDNOT.ZLIT24[80]   ; CLEAR BIT 31 OF COUNT                     
+                                         ;7188                                                                                      
+                                         ;7189          ;-------------------------------;                                           
+U 0A05, 0C80,1002,403D,8487,00A0,6       ;7190          PC_M[TEMP1]                     ; L0AD ADDRESS TO BEGIN DUMP                
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

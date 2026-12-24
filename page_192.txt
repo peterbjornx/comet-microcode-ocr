@@ -1,48 +1,48 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  194
+;    CONSOL.MIC              Console Command Parser             :       CN.GET.NUM.RUBOUT                                           
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7771  .TOC "  Console Command Parser          :       CN.GET.NUM.RUBOUT"                  
+                                         ;7772                                                                                      
+                                         ;7773  ;*****************************************************************************      
+                                         ;7774  ;                                                                                   
+                                         ;7775  ;       This routine is used for rubbing out digits that have previously            
+                                         ;7776  ;       been loaded into TEMP1 or TEMP3.                                            
+                                         ;7777  ;*****************************************************************************      
+                                         ;7778  =0                                                                                  
+                                         ;7779  CN.GET.NUM.RUBOUT:                                                                  
+                                         ;7780          ;0------------------------------;                                           
+                                         ;7781          R[TEMP5]_M[TEMP1].NIBBLE,       ; GET DIGIT FOR RUBOUT ECHO.                
+U 09E6, 0C84,13F7,0031 4047,00A2,6       ;7782          NEXT/CN.GET.NUM.RO.5            ;                                           
+                                         ;7783                                                                                      
+                                         ;7784  CN.GET.NUM.RUBOUT.1:                                                                
+                                         ;7785          ;1------------------------------;                                           
+U 09E7, 0884,33F7,0031,4047,00A2,3       ;7786          R[TEMP5]_M[TEMP3].NIBBLE        ; GET DIGIT FOR RUBOUT ECHO.                
+                                         ;7787                                                                                      
+                                         ;7788          ;-------------------------------;                                           
+U 0A23, 0586,3C13,8030,7847,00A2,4       ;7789          M[TEMP3]_MB.ANDNOT.ZLIT0[0F]    ;                                           
+                                         ;7790                                                                                      
+                                         ;7791          ;-------------------------------;                                           
+U 0A24, 0C86,3277,0030,C047,00A2,5       ;7792          M[TEMP3]_(MB R[TEMP3]).RR.4     ; THROW AWAY LAST DIGIT.                    
+                                         ;7793                                                                                      
+                                         ;7794          ;-------------------------------;                                           
+                                         ;7795          M[TEMP2]_MB-CONX(1),            ; DECREMENT BUFCNT1                         
+U 0A25, 0C86,2710,06C0,0047,0895,5 376*  ;7796          WB<31-30>?                      ;                                           
+                                         ;7797                                                                                      
+                                         ;7798  =01     ;01-----------------------------;                                           
+                                         ;7799          WB_(M[TEMP5]+R[ZERO]).BCD,      ; SEPERATE O-9 AND A-F                      
+                                         ;7800          BCD CHECK?,                     ;                                           
+U 0955, 0880,5001,49AD,8047,089E,8 348*  ;7801          NEXT/CN.GET.NUM.RO.BCD.CHK      ;                                           
+                                         ;7802                                                                                      
+                                         ;7803          ;11-----------------------------;                                           
+                                         ;7804          M[TEMP2]_R[ZERO],               ; ZERO BUFCNT1                              
+U 0957, 0C86,25BF,40BD,8047,0000,2       ;7805          RETURN [+2]                     ; NO MORE T0 RUBOUT.                        
+                                         ;7806                                                                                      
+                                         ;7807  CN.GET.NUM.RO.5:                                                                    
+                                         ;7808          ;-------------------------------;                                           
+U 0A26, 0186,1C13,8030,7847,00A2,7       ;7809          M[TEMP1]_MB.ANDNOT.ZLIT0[0F]    ;                                           
+                                         ;7810                                                                                      
+                                         ;7811          ;-------------------------------;                                           
+U 0A27, 0486,1277,0030,4047,00A2,8       ;7812          M[TEMP1]_(MB R[TEMP1]).RR.4     ; THROW AWAY LAST DIGIT.                    
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

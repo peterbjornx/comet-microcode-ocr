@@ -1,33 +1,33 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  179
+;    CONSOL.MIC              Console Command Parser             :       X(binary load/unload)  C0MMAND                              
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7213  CN.X.LOAD:                                                                          
+                                         ;7214          ;-------------------------------;                                           
+U 0A07, 0886,75BE,403D,8047,00A0,8       ;7215          M[TEMP7]_R[ZERO]                ; CLEAR CHECKSUM                            
+                                         ;7216                                                                                      
+                                         ;7217  CN.X.LOAD.LOOP:                                                                     
+                                         ;7218          ;-------------------------------;                                           
+                                         ;7219          VA_M[VA]+CONX(1),               ; INCREMENT DESTINATION ADDRESS.            
+U 0A08, 0481 B711 0000,04A7,049F,B       ;7220          PUSH,NEXT/CN.GET.CHAR.NO.ECHO   ; GET NEXT BYTE                             
+                                         ;7221                                                                                      
+                                         ;7222          ;-------------------------------;                                           
+U 0A09, 0C86,3080,06FD,8047,088D,9 344   ;7223          M[TEMP3]_MB-1,WB<31-30>?        ; DECREMENT COUNT AND CHECK IF NEGATIVE     
+                                         ;7224                                                                                      
+                                         ;7225  =01     ;01-----------------------------;                                           
+                                         ;7226          WRITE M[TEMP5],SIZE[BYTE],      ; LOAD 1 BYTE INTO MEMORY                   
+U 08D9, 0880,5592,4000,05D8,00A0,8       ;7227          NEXT/CN.X.LOAD.LOOP             ; LOOP BACK FOR MORE                        
+                                         ;7228                                                                                      
+                                         ;7229          ;11-----------------------------;                                           
+                                         ;7230          WB_M[TEMP7].AND.ZLIT0[0FF],     ; CHECK LOW BYTE OF CHECKSUM FOR ZERO       
+U 08DB, 0980,7C12,0A37,F847,009A,2       ;7231          WX.EQ.0?                        ;                                           
+                                         ;7232                                                                                      
+                                         ;7233  =0      ;0------------------------------;                                           
+                                         ;7234          M[TEMP7]_ZLIT24[30],CLEAR FLAG2,; CHECKSUM ERROR                            
+U 09A2, 0D16,7CB7,0031 8047,0096,C       ;7235          NEXT/CN.ERROR                   ;                                           
+                                         ;7236                                                                                      
+                                         ;7237          ;1------------------------------;                                           
+                                         ;7238          M[TEMP7]_R[ZERO],CLEAR FLAG2,   ; CLEAR COMMAND CHECKSUM AND APT FLAG       
+U 09A3, 0816,75BE,403D,8047,008A,F       ;7239          NEXT/CN.PROMPT                  ;                                           
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

@@ -1,59 +1,59 @@
+;    CMT098.MCX              MICR02  1M(01     28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  175
+;    CONSOL.MIC              Console Command Parser             :       BOOT COMMAND                                                
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7038  =10                                                                                 
+                                         ;7039  CN.BO0T.CHK.DEV.10:                                                                 
+                                         ;7040          ;10-----------------------------;                                           
+                                         ;7041          PC_M[PC]+ZLIT0[0FE],            ; INCREMENT TO START OF NEXT ROM            
+U 0886, 0D81 AC11 0337,F487,0098,E       ;7042          DBZ STEPC?,NEXT/CN.BOOT.CHK.DEV ;                                           
+                                         ;7043                                                                                      
+                                         ;7044          ;11-----------------------------;                                           
+U 0887, 0C81 A000,003D,4487,0095,A       ;7045          PC_M[PC]-R[LONLIT]              ; SAVE OFFSET FOR ROM.                      
+                                         ;7046                                                                                      
+                                         ;7047          ;-------------------------------;                                           
+U 095A, 0D80,0D37,2037,9847,0095,F       ;7048          D_ZLIT16[0F3]                   ; SETUP BASE FOR LOADING R1 AND R2          
+                                         ;7049                                                                                      
+                                         ;7050          ;-------------------------------;                                           
+U 095F, 0584,1D92,0037,F847,0096,0       ;7051          RTEMP7_M[TEMP1].AND.ZLIT8[0FF]  ; ISOLATE DEVICE TYPE (A, B, C, OR D)       
+                                         ;7052                                                                                      
+                                         ;7053          ;-------------------------------;                                           
+                                         ;7054          WB_M[TEMP7].XOR.ZLIT8[41],      ; CHECK IF DEVICE TYPE IS A                 
+U 0960, 0D80,7D93,4A32,0847,0099,0       ;7055          WX.EQ.0?                        ;                                           
+                                         ;7056                                                                                      
+                                         ;7057  =0      ;0------------------------------;                                           
+                                         ;7058          WB_M[TEMP7].XOR.ZLIT8[42],      ; CHECK IF DEVICE TYPE IS B                 
+U 0990, 0580,7D93,4A32,1047,0099,2       ;7059          WX.EQ.0?,NEXT/CN.BOOT.DEV.B     ;                                           
+                                         ;7060                                                                                      
+                                         ;7061          ;1------------------------------;                                           
+U 0991, 0186,8DB0,0034,0047,0096,2       ;7062          M[TEMP8]_D-ZLIT8[80]            ; VALUL FOR R1                              
+                                         ;7063                                                                                      
+                                         ;7064          ;-------------------------------;                                           
+                                         ;7065          M[TEMP9]_D+ZLIT12[0CE],         ; VALUE FOR R2                              
+U 0962, 0586,9D71 0036,7047,00A0,0       ;7066          NEXT/CN.BOOT.DEV.TYPE.OK        ;                                           
+                                         ;7067  =0                                                                                  
+                                         ;7068  CN,BOOT.DEV.B:                                                                      
+                                         ;7069          ;0------------------------------;                                           
+                                         ;7070          WB_M[TEMP7].XOR.ZLIT8[43],      ; CHECK IF DEVICE TYPE IS C                 
+U 0992, 0180,7D93,4A32,1847,0099,4       ;7071          WX.EQ.0?,NEXT/CN.BOOT.DEV.C     ;                                           
+                                         ;7072                                                                                      
+                                         ;7073          ;1------------------------------;                                           
+U 0993, 0586,8DB0,0033,0047,0096,B       ;7074          M[TEMP8]_D-ZLIT8[60]            ; VALUE FOR R1                              
+                                         ;7075                                                                                      
+                                         ;7076          ;-------------------------------;                                           
+                                         ;7077          M[TEMP9]_D+ZLIT12[08E],         ; VALUE FOR R2                              
+U 096B, 0186,9D71 0034,7047,00A0,0       ;7078          NEXT/CN.BOOT.DEV.TYPE.OK        ;                                           
+                                         ;7079  =0                                                                                  
+                                         ;7080  CN.BOOT.DEV.C:                                                                      
+                                         ;7081          ;0------------------------------;                                           
+                                         ;7082          WB_M[TEMP7].XOR.ZLIT8[44],      ; CHECK IF DEVICE TYPE IS D                 
+U 0994, 0180,7D93,4A32,2047,0099,6       ;7083          WX.EQ.0?,NEXT/CN.BOOT.DEV.D     ;                                           
+                                         ;7084                                                                                      
+                                         ;7085          ;1------------------------------;                                           
+U 0995, 0186,8DB0,0032,0047,0097,0       ;7086          M[TEMP8]_D-ZLIT8[40]            ; VALUE FOR R1                              
+                                         ;7087                                                                                      
+                                         ;7088          ;-------------------------------;                                           
+                                         ;7089          M[TEMP9]_D+ZLIT12[04E],         ; VALUE FOR R2                              
+U 0970, 0186,9D71 0032,7047,00A0,0       ;7090          NEXT/CN.BOOT.DEV.TYPE.OK        ;                                           
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

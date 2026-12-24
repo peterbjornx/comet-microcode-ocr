@@ -1,60 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  186
+;    CONSOL.MIC              Console Command Parser             :       CN.GET.SWITCH                                               
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7446          ;1------------------------------; G HAS BEEN RUBBED OUT.                    
+U 09C1, 0486,85BE,4032,0047,00A1,2       ;7447          M[TEMP8]_R[TEMP8]               ; RESTORE SAVED SPACE SWITCH VALUE.         
+                                         ;7448                                                                                      
+                                         ;7449          ;-------------------------------;                                           
+U 0A12, 0C86,6713,8000,0047,00A1,3       ;7450          M[TEMP6]_MB.ANDNOT.CONX(1)      ; ALLOW NEW SPACE SWITCH.                   
+                                         ;7451                                                                                      
+                                         ;7452          ;-------------------------------;                                           
+                                         ;7453          M[TEMP5]_ZLIT0[47],             ; SETUP TO ECHO RUBOUT OF G.                
+U 0A13, 0186,5C37,0032,3847,0094,8       ;7454          NEXT/CN.GET.SWITCH              ;                                           
+                                         ;7455  =0                                                                                  
+                                         ;7456  CN.I.SWITCH:                                                                        
+                                         ;7457          ;0------------------------------;                                           
+                                         ;7458          M[TEMP5]_ZLIT0[7],              ; SPACE SWITCH HAS ALREADY BEEN SET.        
+U 09C2, 0586,5C37,0030,3847,0094,8       ;7459          NEXT/CN.GET.SWITCH              ; RING BELL AND LOOK FOR NEW CHAR           
+                                         ;7460                                                                                      
+                                         ;7461          ;1------------------------------;                                           
+U 09C3, 0886,6712,4000,0047,009C,4       ;7462          M[TEMP6]_MB.OR.CONX(1)          ; LOCK OUT OTHER SPACE SWITCHES.            
+                                         ;7463                                                                                      
+                                         ;7464  =0      ;0------------------------------;                                           
+                                         ;7465          M[TEMP8]_ZLIT0[3],              ; SET SPACE SWITCH.                         
+U 09C4, 0986,8C37,0030,1847,0493,4       ;7466          PUSH,NEXT/CN.PARSE.COMMAND      ; CONTINUE PARSING E COMMAND.               
+                                         ;7467                                                                                      
+                                         ;7468          ;1------------------------------; I HAS BEEN RUBBED OUT.                    
+U 09C5, 0486,85BE,4032,0047,00A1,4       ;7469          M[TEMP8]_R[TEMP8]               ; RESTORE SAVED SPACE SWITCH VALUE.         
+                                         ;7470                                                                                      
+                                         ;7471          ;-------------------------------;                                           
+U 0A14, 0C86,6713,8000,0047,00A1,5       ;7472          M[TEMP6]_MB.ANDNOT.CONX(1)      ; ALLOW NEW SPACE SWITCH.                   
+                                         ;7473                                                                                      
+                                         ;7474          ;-------------------------------;                                           
+                                         ;7475          M[TEMP5]_ZLIT0[49],             ; SETUP TO ECHO RUB0UT OF I.                
+U 0A15, 0986,5C37,0032,4847,0094,8       ;7476          NEXT/CN.GET.SWITCH              ;                                           
+                                         ;7477  =0                                                                                  
+                                         ;7478  CN.B.SWITCH:                                                                        
+                                         ;7479          ;0------------------------------; SIZE SWIICH HAS ALREADY BEEN SET.         
+                                         ;7480          WB_M[TEMP6].AND.ZLITO[100],     ; CHECK IF /number SWITCH ALLOWED.          
+                                         ;7481          SET FLAG1,                      ; INDICATE FIRST DIGIT HAS BEEN READ        
+U 09C6, 0D48,6C12,0A38,0047,0090,8       ;7482          WX.EQ.0?,NEXT/CN.H.SWITCH       ;                                           
+                                         ;7483                                                                                      
+                                         ;7484          ;1------------------------------;                                           
+U 09C7, 0C86,6712,4010,0047,009C 8       ;7485          M[TEMP6]_MB.OR.CONX(2)          ; LOCK OUT OTHER SIZE SWITCHES.             
+                                         ;7486                                                                                      
+                                         ;7487  =0      ;0-------------------------------                                           
+                                         ;7488          M[TEMP9]_CONX(2),               ; SET SIZE SWITCH.                          
+U 09C8, 0486,9737,0010,0047,0493,4       ;7489          PUSH,NEXT/CN.PARSE.COMMAND      ; CONTINUE PARSING COMMAND.                 
+                                         ;7490                                                                                      
+                                         ;7491          ;1------------------------------; B HAS BEEN RUBBED OUT.                    
+U 09C9, 0C86,95BE,4032,4047,00A1,6       ;7492          M[TEMP9]_R[TEMP9]               ; RESTORE SAVED SIZE SWITCH VALUE.          
+                                         ;7493                                                                                      
+                                         ;7494          ;-------------------------------;                                           
+U 0A16, 0086,6713,8010,0047,00A1,7       ;7495          M[TEMP6]_MB.ANDNOT.CONX(2)      ; ALLOW NEW SIZE SWITCH.                    
+                                         ;7496                                                                                      
+                                         ;7497          ;-------------------------------;                                           
+                                         ;7498          M[TEMP5]_ZLIT0[42],             ; SETUP TO ECHO RUB0UT 0F B.                
+U 0A17, 0D86,5C37,0032,1047,0094,8       ;7499          NEXT/CN.GET.SWITCH              ;                                           
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

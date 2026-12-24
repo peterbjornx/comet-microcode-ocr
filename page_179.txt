@@ -1,21 +1,21 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  181
+;    CONSOL.MIC              Console Command Parser             :       CN.TYPE.RESULT                                              
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7281  CN.TYPE.DATA:                                                                       
+                                         ;7282          ;101----------------------------;                                           
+                                         ;7283          M[TEMP5]_ZLIT0[20],STEPC_6,     ; TYPE 6 SPACES.                            
+U 08FD, 09AE 5C37 0031 0047,049F,4       ;7284          PUSH,NEXT/CN.TYPE.CHAR          ;                                           
+                                         ;7285                                                                                      
+                                         ;7286          ;110----------------------------; RTEMP9 IS # OF DIGITS IN RESULT.          
+U 08FE, 0C86,A5BE,4032,4047,009A,4       ;7287          M[TEMP10]_R[TEMP9]              ; SETUP # OF DIGITS FOR CN.TYPE.NUMBER      
+                                         ;7288  =                                                                                   
+                                         ;7289  =0      ;0------------------------------;                                           
+                                         ;7290          R[TEMP7]_M[MDR],                ; LOAD RESULT NUMBER TO BE TYPED.           
+U 09A4, 0085,2592,4031 0047,04A2,9       ;7291          PUSH,NEXT/CN.TYPE.NUMBER        ;                                           
+                                         ;7292                                                                                      
+                                         ;7293          ;1------------------------------;                                           
+                                         ;7294          R[TEMP9]_M[TEMP9],              ; UPDATE SAVED SIZE SWITCH FOR E/G.         
+U 09A5, 0C84,9592,4032,4047,008A,F       ;7295          NEXT/CN.PROMPT                  ; GET NEW COMMAND.                          
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

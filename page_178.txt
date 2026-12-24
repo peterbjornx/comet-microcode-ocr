@@ -1,47 +1,47 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.O0, Clock rate = 160ns                  Page  180
+;    CONSOL.MIC              Console Command Parser             : General Console Routines                                          
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7240  .TOC "  Console Command Parser          : General Console Routines"                 
+                                         ;7241  .TOC "  Console Command Parser          :       CN.TYPE.RESULT"                     
+                                         ;7242                                                                                      
+                                         ;7243  ;*****************************************************************************      
+                                         ;7244  ;       Entry points    CN.TYPE.RESULT                                              
+                                         ;7245  ;                       CN.TYPE.DATA                                                
+                                         ;7246  ;                                                                                   
+                                         ;7247  ;       Input           MDR             Number to be typed                          
+                                         ;7248  ;                       TEMP7           Address to be typed                         
+                                         ;7249  ;                       RTEMP9          Number of digits in result                  
+                                         ;7250  ;                       MTEMP10         Space indicator (P, V, I, G)                
+                                         ;7251  ;                                                                                   
+                                         ;7252  ;       Jumping to CN.TYPE.RESULT wilf type the following:                          
+                                         ;7253  ;                                                                                   
+                                         ;7254  ;       <CR><LF>6 spaces<MTEMP10 byte 0>6 spaces<TEMP7>6 spaces<MDR>                
+                                         ;7255  ;                                                                                   
+                                         ;7256  ;       Jumping to CN.TYPE.DATA will type the following:                            
+                                         ;7257  ;                                                                                   
+                                         ;7258  ;       6 spaces<MDR>                                                               
+                                         ;7259  ;*****************************************************************************      
+                                         ;7260  =000                                                                                
+                                         ;7261  CN.TYPE.RESULT                                                                      
+                                         ;7262          ;000----------------------------;                                           
+                                         ;7263          M[TEMP5]_ZLIT0[0D],             ; TYPE <CR><LF>                             
+U 08F8, 0586,5C37,0030,6847,049F,4       ;7264          PUSH,NEXT/CN.TYPE.CHAR          ;                                           
+                                         ;7265                                                                                      
+                                         ;7266          ;001----------------------------;                                           
+                                         ;7267          M[TEMP5]_ZLIT0[20],STEPC_6,     ; TYPE 6 SPACES.                            
+U 08F9, 09AE,5C37,0031,0047,049F,4       ;7268          PUSH,NEXT/CN.TYPE.CHAR          ;                                           
+                                         ;7269                                                                                      
+                                         ;7270          ;010----------------------------;                                           
+                                         ;7271          R[TEMP5]_M[TEMP10],             ; TYPE SPACE INDICATOR (IE P,V,G,I)         
+U 08FA, 0484,A592,4031,4047,049F,4       ;7272          PUSH,NEXT/CN.TYPE.CHAR          ;                                           
+                                         ;7273                                                                                      
+                                         ;7274          ;011----------------------------;                                           
+                                         ;7275          M[TEMP5]_ZLIT0[20],STEPC_6,     ; TYPE 6 SPACES.                            
+U 08FB, 09AE,5C37,0031 0047,049F 4       ;7276          PUSH,NEXT/CN.TYP[.CHAR          ;                                           
+                                         ;7277                                                                                      
+                                         ;7278          ;100----------------------------; ADDRESS IS ALREADY IN TEMP7               
+                                         ;7279          M[TEMP10]_ZLIT0[8],             ; SETUP # OF DIGITS FOR CN.TYPE NUMBER      
+U 08FC, 0986,AC37,0C30,4047,04A2,9       ;7280          PUSH,NEXT/CN.TYPE.NUMBER        ; TYPE NUMBER IN TEMP7.                     
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

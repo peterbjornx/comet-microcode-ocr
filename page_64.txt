@@ -1,46 +1,46 @@
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+;2218   .TOC "  Micro Level Charts              . TABLE 3 - TU58 Interface Control"                                                 
+;2219                                                                                                                               
+;2220                                                                                                                               
+;2221   ;       TRAR    : TU58 'Register Address' Register                                                                          
+;2222   ;                                                                                                                           
+;2223   ;       XBUF    : Xmitter data BUFfer                                                                                       
+;2224   ;       RBUF    : Reciever data BUFfer                                                                                      
+;2225   ;       XCSR    : Xmitter  Command and Status Register                                                                      
+;2226   ;       RCSR    : Reciever Command and Status Register                                                                      
+;2227   ;       CSR     : Command and Status Register                                                                               
+;2228   ;                                                                                                                           
+;2229   ;                                                                                                                           
+;2230   ;                                                                                                                           
+;2231   ;                          +---------------------+---------------------+---------------------+---------------------+        
+;2232   ;                          |                     |                     |                     |                     |        
+;2233   ;                          |        TRAR=0       |       TRAR=1        |       TRAR=2        |        TRAR=3       |        
+;2234   ;                          |        (DATA)       |    (XMIT STATUS)    |    (RECV STATUS)    | (COMMAND & STATUS)  |        
+;2235   ;                          |                     |                     |                     |                     |        
+;2236   ;        +-----------------+---------------------+---------------------+---------------------+---------------------+        
+;2237   ;        |                 |                                                                                       |        
+;2238   ;        | WCTRL/LOADTRAR  |                                 TRAR <- WBUS<23:22>                                   |        
+;2239   ;        |                 |                                                                                       |        
+;2240   ;        +-----------------+---------------------+---------------------+---------------------+---------------------+        
+;2241   ;        |                 |                     |                     |                     |                     |        
+;2242   ;        | WCTRL/TU58WRITE | XBUF <- WBUS<23:16> | XCSR<6> <- WBUS<22> | RCSR<6> <- WBUS<22> | CSR <- WBUS<23:20>  |        
+;2243   ;        |                 |   (CLEARS READY)    |  INT ENABLE         |  INT ENABLE         | 23=COLD START BIT   |        
+;2244   ;        |                 |                     |                     |                     | 22=CLEAR START BREAK|        
+;2245   ;        |                 |                     |                     |                     | 21=CLR XMIT INT REQ |        
+;2246   ;        |                 |                     |                     |                     | 20=SET START BREAK  |        
+;2247   ;        +-----------------+---------------------+---------------------+---------------------+---------------------+        
+;2248   ;        |                 |                     |                     |                     |                     |        
+;2249   ;        | WCTRL/TU58READ  | WBUS<23:16> <- RBUF | WBUS<23:22> <- XCSR | WBUS<23:22> <- RCSR | WBUS<23> <-         |        
+;2250   ;        |                 | (CLEARS DONE AND    |  23=READY           |  23=DONE            |      COLD START BIT |        
+;2251   ;        |                 |  RECEIVER INT REQ)  |  22=INT ENABLE      |  22=INT ENABLE      | WBUS<21> <-         |        
+;2252   ;        |                 |                     |                     |                     |      XMIT INT REQ   |        
+;2253   ;        +-----------------+---------------------+---------------------+---------------------+---------------------+        
+;2254   ;        |                 |                                                                                       |        
+;2255   ;        | WCTRL/READTRAR  |                                  WBUS<25:24> <- TRAR                                  |        
+ 2256   ;        |                 |                                                                                       |        
+;2257   ;        +-----------------+---------------------------------------------------------------------------------------+        
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

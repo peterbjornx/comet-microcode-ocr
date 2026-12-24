@@ -1,53 +1,53 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  192
+;    CONSOL.MIC              Console Command Parser             :       CN.GET.NUMBER                                               
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7691  =0                                                                                  
+                                         ;7692  CN.GET.NUMBER.END:                                                                  
+                                         ;7693          ;0------------------------------;                                           
+                                         ;7694          WB_M[TEMP0],                    ; CHECK IF BUFCNT0 .EQ. O.                  
+U 09DC, 0080,0592,4A30,0047,089E,0 322*  ;7695          WX.EQ.0?,NEXT/CN.EMPTY.BUF      ;                                           
+                                         ;7696                                                                                      
+                                         ;7697          ;1------------------------------;                                           
+                                         ;7698          WB_M[TEMP2],                    ; CHECK IF BUFCNT1 .EQ. O.                  
+U 09DD, 0C80,2592,4A30,0047,089D,E 322*  ;7699          WX.EQ.0?                        ;                                           
+                                         ;7700                                                                                      
+                                         ;7701  =0      ;0------------------------------;                                           
+U 09DE, 0880,0036,40B0,0047,0000,2       ;7702          RETURN [+2]                     ; BUFFER IS NOT EMPTY, NORMAL RETURN.       
+                                         ;7703                                                                                      
+                                         ;7704          ;1------------------------------;                                           
+                                         ;7705          M[TEMP5]_ZLIT0[7],              ; BUFFER IS EMPTY, NUMBER MUST HAVE         
+U 09DF, 0D86,5C37,0030,3847,0091 0       ;7706          NEXT/CN.GET.NUMBER              ; AT LEAST 1 DIGIT, RING BELL.              
+                                         ;7707  =0                                                                                  
+                                         ;7708  CN.EMPTY.BUF:                                                                       
+                                         ;7709          ;0------------------------------;                                           
+U 09E0, 0880,0036,40B0,0047,0000,2       ;7710          RETURN [+2]                     ; BUFFER IS NOT EMPTY, NORMAL RETURN.       
+                                         ;7711                                                                                      
+                                         ;7712          ;1------------------------------;                                           
+                                         ;7713          WB_M[TEMP5].XOR.ZLIT0[2A],      ; CHECK IF '*'                              
+U 09E1, 0D80,5C13,4A31,5047,009E 2       ;7714          WX.EQ.0?                        ;                                           
+                                         ;7715                                                                                      
+                                         ;7716  =0      ;0------------------------------;                                           
+                                         ;7717          WB_M[TEMP5].XOR.ZLIT0[50],      ; CHECK IF 'P' FOR PSL                      
+U 09E2, 0180,5C13,4A32,8047,0094,C       ;7718          WX.EQ.0?,NEXT/CN.GET.NUM.PSL    ;                                           
+                                         ;7719                                                                                      
+                                         ;7720          ;1------------------------------;                                           
+                                         ;7721          WB_M[TEMP8],                    ; BRANCH ON IF P,V OR G,I SPACE.            
+U 09E3, 0C80,8592,4270,0047,0091 9       ;7722          WB<1-0>?                        ;                                           
+                                         ;7723                                                                                      
+                                         ;7724  =01     ;01-----------------------------; P OR V SPACE,                             
+                                         ;7725          Q_R[TEMP9].SR.1,                ; GET AMOUNT TO ADJUST ADDRESS BY.          
+U 0919, 0080,05BD,9032,4047,009E 4       ;7726          NEXT/CN.E.OR.D.STAR             ;                                           
+                                         ;7727                                                                                      
+                                         ;7728          ;11-----------------------------; G OR I SPACE,                             
+U 091B, 0D80,0C37,1030,0847,009E 4       ;7729          Q_ZLIT0[1]                      ; AMOUNT TO ADJUST ADDRESS BY IS 1.         
+                                         ;7730  =0                                                                                  
+                                         ;7731  CN.E.OR.D.STAR:                                                                     
+                                         ;7732          ;0------------------------------;                                           
+                                         ;7733          R[TEMP10]_RB-Q,                 ; BACKUP ADDRESS                            
+U 09E4, 0084,0038,0032,8047,0493,4       ;7734          PUSH,NEXT/CN.PARSE.C0MMAND      ;                                           
+                                         ;7735                                                                                      
+                                         ;7736          ;1------------------------------; RUBOUT                                    
+U 09E5, 0484,0039,0032,8047,00A2,1       ;7737          R[TEMP10]_RB+Q,NEXT/CN.RUB.STAR ; RESTORE DEFAULT ADDRESS                   
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

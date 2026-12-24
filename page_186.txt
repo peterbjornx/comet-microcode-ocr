@@ -1,36 +1,36 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  188
+;    CONSOL.MIC              Console Command Parser             :       CN.GET.SWITCH                                               
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7544  =000                                                                                
+                                         ;7545  CN.H.SWITCH:                                                                        
+                                         ;7546          ;000----------------------------;                                           
+                                         ;7547          M[TEMP5]_ZLIT0[7],CLEAR FLAG1,  ; H SWITCH NOT ALLOWED                      
+U 0908, 050E,5C37,0030,3847,0094,8       ;7548          NEXT/CN.GET.SWITCH              ; RING BELL AND LOOK FOR NEW CHAR           
+                                         ;7549                                                                                      
+                                         ;7550  CN.H.SWITCH.10:                                                                     
+                                         ;7551          ;001----------------------------;                                           
+                                         ;7552          FLAG1?,SET FLAG0,               ; CHECK IF CHAR HAS ALREADY BEFN READ       
+U 0909, 0440,0036,45F0,0047,0491,0       ;7553          PUSH,NEXT/CN.GET.NUMBER         ; SET FLAG TO USE BUF1                      
+                                         ;7554                                                                                      
+                                         ;7555          ;010----------------------------;                                           
+                                         ;7556          M[TEMP5]_ZLIT0[2F],             ; SETUP TO ECHO RUBOUT OF '/'.              
+U 090A, 0986,5C37,00B1,7847,0000,1       ;7557          RETURN [+1]                     ;                                           
+                                         ;7558                                                                                      
+                                         ;7559          ;011----------------------------;                                           
+                                         ;7560          M[TEMP6]_MB.OR.ZLIT0[100],      ; ALLOW ONLY 1 H SWITCH                     
+U 090B, 0186,6C12,4038,0047,0493,6       ;7561          PUSH,NEXT/CN.PARSE.RECURSE      ; CONTINUE PARSING COMMAND                  
+                                         ;7562                                                                                      
+                                         ;7563          ;100----------------------------;                                           
+                                         ;7564          M[TEMP6]_MB.ANDNOT.ZLIT0[100],  ; ALLOW NEW H SWITCH IF RUBBED OUT.         
+U 090C, 0586,6C13,8038,0047,049E,7       ;7565          PUSH,NEXT/CN.GET.NUM.RUBOUT.1   ; RUBOUT LAST DIGIT OF NUMBER               
+                                         ;7566                                                                                      
+                                         ;7567  =110    ;110----------------------------;                                           
+                                         ;7568          M[TEMP5]_ZLIT0[2F],CLEAR FLAG1, ; SETUP TO ECHO RUBOUT OF '/'.              
+U 090E, 090E,5C37,00B1 7847,0000,1       ;7569          RETURN [+1]                     ;                                           
+                                         ;7570                                                                                      
+                                         ;7571          ;111----------------------------;                                           
+                                         ;7572          CLEAR FLAG1,                    ; INDICATE NEXT CHARACTER HAS NOT BEEN      
+U 090F, 0408,0036,4030,0047,0090,9       ;7573          NEXT/CN.H.SWITCH.1O             ; READ.                                     
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

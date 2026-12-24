@@ -1,27 +1,27 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  195
+;    CONSOL.MIC              Console Command Parser             :       CN.GET.NUM.RUBOUT                                           
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7813          ;-------------------------------;                                           
+                                         ;7814          M[TEMP0]_MB-CONX(1),            ; DECREMENT BUFCNT0                         
+U 0A28, 0886,0710,06C0,0047,0895,9 376*  ;7815          WB<31-30>?                      ;                                           
+                                         ;7816                                                                                      
+                                         ;7817  =01     ;01-----------------------------;                                           
+                                         ;7818          WB_(M[TEMP5]+R[ZERO]).BCD,      ; SEPERATE 0-9 AND A-F                      
+                                         ;7819          BCD CHECK?,                     ;                                           
+U 0959, 0880,5001,49AD,8047,089E 8 348*  ;7820          NEXT/CN.GET.NUM.RO.BCD.CHK      ;                                           
+                                         ;7821                                                                                      
+                                         ;7822          ;11-----------------------------;                                           
+                                         ;7823          M[TEMP0]_R[ZERO],               ; ZERO BUFCNTO                              
+U 095B, 0886,05BE,40BD,8047,0000,2       ;7824          RETURN [+2]                     ; NO MORE TO RUBOUT.                        
+                                         ;7825  =0                                                                                  
+                                         ;7826  CN.GET.NUM.RO.BCD.CHK:                                                              
+                                         ;7827          ;0------------------------------;                                           
+                                         ;7828          M[TEMP5]_MB+ZLIT0[30],          ; ASCII 0-9                                 
+U 09E8, 0D86,5C11,00B1,8047,0000,3       ;7829          RETURN [+3]                     ;                                           
+                                         ;7830                                                                                      
+                                         ;7831          ;1------------------------------;                                           
+                                         ;7832          M[TEMP5]_MB+ZLIT0[37].          ; ASCII A-F                                 
+U 09E9, 0586,5011,00B1,B847,0000,3       ;7833          RETURN [+3]                     ;                                           
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

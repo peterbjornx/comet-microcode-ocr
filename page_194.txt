@@ -24,14 +24,14 @@ U O9EB, 0D80,5C13,4A32,F847,009E,C       ;7850          WX.EQ.0?                
 U 09EC, 0480,5002,647D,8047,0095,C       ;7854          NEXT/CN.GET.NEXT.NOT.RO         ; CHECK IF LAST CHAR WAS RUBOUT.            
                                          ;7855                                                                                      
                                          ;7856          ;1------------------------------; CHAR IS RUBOUT.                           
-U 09ED, 0430,0036,4470,0047,0O9E,E       ;7857          MM.NOINT?                       ; CHECK IF LAST CHAR WAS RUBOUT.            
+U 09ED, 0430,0036,4470,0047,009E,E       ;7857          MM.NOINT?                       ; CHECK IF LAST CHAR WAS RUBOUT.            
                                          ;7858                                                                                      
                                          ;7859  =0      ;0------------------------------; LAST CHAR WAS NOT A RUBOUT.               
                                          ;7860          M[TEMP5]_ZLIT0[5C],SET MM.NOINT,; TYPE '\' TO INDICATE START OF RUBOUT.     
 U 09EE, 0966,5C37,0032,F047,049F,4       ;7861          PUSH,NEXT/CN.TYPE.CHAR          ;                                           
                                          ;7862                                                                                      
                                          ;7863          ;1------------------------------; LAST CHAR WAS ALSO A RUBOUT.              
-U O9EF, 0880,0036,40B0,0047,0000,1       ;7864          RETURN [+1]                     ; TAKE RUBOUT RETURN.                       
+U 09EF, 0880,0036,40B0,0047,0000,1       ;7864          RETURN [+1]                     ; TAKE RUBOUT RETURN.                       
                                          ;7865  =00                                                                                 
                                          ;7866  CN.GET.NEXT.NOT.RO:                                                                 
                                          ;7867          ;00-----------------------------;                                           
@@ -40,7 +40,7 @@ U 095C, 0880,0036,40B0,0047,0000,2       ;7868          RETURN [+2]             
                                          ;7870          ;01-----------------------------;                                           
                                          ;7871          M[TEMP5] ZLIT0[5C],             ; TYPE '\' TO INDICATE END OF RUBOUT.       
                                          ;7872          CLEAR MM.NOINT,                 ; CLEAR RUBOUT FLAG                         
-U 095D, O126,5C37,0032,F047,049F,4       ;7873          PUSH,NEXT/CN.TYPE.CHAR          ;                                           
+U 095D, 0126,5C37,0032,F047,049F,4       ;7873          PUSH,NEXT/CN.TYPE.CHAR          ;                                           
                                          ;7874                                                                                      
                                          ;7875          ;10-----------------------------;                                           
                                          ;7876          M[TEMP5]_D,                     ; RESTORE CHAR FROM DREG.                   

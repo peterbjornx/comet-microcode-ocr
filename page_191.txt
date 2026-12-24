@@ -1,39 +1,39 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  193
+;    CONSOL.MIC              Console Command Parser             :       CN.GET.NUMBER                                               
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7738  CN.RUB.STAR:                                                                        
+                                         ;7739          ;-------------------------------;                                           
+                                         ;7740          M[TEMP5]_ZLIT0[2A] Q_0,         ; PREPARE TO ECHO RUBOUT OF  *'             
+U 0A21  0586,5C34,7031 5047,0091,0       ;7741          NEXT/CN.GET.NUMBER              ; CLEAR Q FOR DEFAULT ADDRESS IF ^U         
+                                         ;7742  =00                                                                                 
+                                         ;7743  CN.GET.NUM.PSL:                                                                     
+                                         ;7744          ;00-----------------------------; NOT PSL                                   
+                                         ;7745          WB_M[TEMP5].XOR.ZLIT0[2B],      ; CHECK IF '+'                              
+U 094C, 0980,5C13,4A31 5847,0095,0       ;7746          WX.EQ.0?,NEXT/CN.GET.NUM.PLUS   ;                                           
+                                         ;7747                                                                                      
+                                         ;7748          ;01-----------------------------;                                           
+                                         ;7749          M[TEMP6]_MB.OR.ZLIT0[80],       ; CHANGE E/D TO E/D PSL                     
+U 094D, 0986,6C12,4034,0047,0493,4       ;7750          PUSH,NEXT/CN.PARSE.COMMAND      ; CONTINUE PARSING COMMAND.                 
+                                         ;7751                                                                                      
+                                         ;7752          ;10-----------------------------;                                           
+U 094E, 0D86,6C13,8034,0047,00A2,2       ;7753          M[TEMP6]_MB.ANDNOT.ZLIT0[80]    ; RESTORE TO NON PSL E/D                    
+                                         ;7754  =                                                                                   
+                                         ;7755          ;-------------------------------;                                           
+                                         ;7756          M[TEMP5]_ZLIT0[50],             ; SETUP TO ECHO 'P'                         
+U 0A22, 0586,5C37,0032,8047,0091,0       ;7757          NEXT/CN.GET.NUMBER              ;                                           
+                                         ;7758  =00                                                                                 
+                                         ;7759  CN.GET.NUM.PLUS:                                                                    
+                                         ;7760          ;00-----------------------------;                                           
+                                         ;7761          M[TEMP5]_ZLIT0[7],              ; BUFFER IS EMPTY, NUMBER MUST HAVE         
+U 0950, 0D86,5C37,0030,3847,0091,0       ;7762          NEXT/CN.GET.NUMBER              ; AT LEAST 1 DIGIT, RING BELL.              
+                                         ;7763                                                                                      
+                                         ;7764          ;01-----------------------------;                                           
+U 0951, 0480,0036,4030,0047,0493,4       ;7765          PUSH,NEXT/CN.PARSE.COMMAND      ; CONTINUE PARSING COMMAND                  
+                                         ;7766                                                                                      
+                                         ;7767          ;10-----------------------------;                                           
+                                         ;7768          M[TEMP5]_ZLIT0[2B],             ; PREPARE TO ECHO RUBOUT OF '+'             
+U 0952, 0586,5C37,0031 5847,0091 0       ;7769          NEXT/CN.GET.NUMBER              ;                                           
+                                         ;7770  =                                                                                   
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

@@ -1,28 +1,28 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.0O, Clock rate = 160ns                  Page  178
+;    CONSOL.MIC              Console Command Parser             :       X(binary load/unload)  COMMAND                              
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7191          ;-------------------------------;                                           
+                                         ;7192          M[TEMP6]_R[ZERO],               ; ZERO OUT TRANSMIT CHECKSUM                
+U 0A06, 0486,65BE,403D,8047,008F,2       ;7193          NEXT/CN.X.DUMP.10               ;                                           
+                                         ;7194  =000                                                                                
+                                         ;7195  =001                                                                                
+                                         ;7196  CN.X.DUMP:                                                                          
+                                         ;7197          ;001----------------------------;                                           
+                                         ;7198          R[TEMP5]_ZEXT(XB) PC_PC+1,      ; GET A BYTE FROM MEMORY TO SEND            
+U 08F1, 0C85,759E 4001,6047,049F,4       ;7199          PUSH,NEXT/CN.TYPE.CHAR          ; SEND IT.                                  
+                                         ;7200                                                                                      
+                                         ;7201  CN.X.DUMP.10:                                                                       
+                                         ;7202          ;010----------------------------;                                           
+                                         ;7203          M[TEMP3]_MB-1.WB<31-30>?,       ; DECREMENT CUUNT AND CHECK IF NEGATIVE     
+U 08F2, 0C86,3080,06FD,8047,088F,1 344*  ;7204          NEXT/CN.X.DUMP                  ;                                           
+                                         ;7205                                                                                      
+                                         ;7206          ;011----------------------------;                                           
+                                         ;7207          R[TEMP5]_-M[TEMP6],             ; SEND COMPLIMENT OF CHECKSUM               
+U 08F3, 0484,6593,0031 4047,049F,4       ;7208          PUSH,NEXT/CN.TYPE.CHAR          ;                                           
+                                         ;7209                                                                                      
+                                         ;7210          ;100----------------------------;                                           
+U 08F4, 0C10,0036,4030,0047,008A,F       ;7211          CLFAR FLAG2,NEXT/CN.PR0MPT      ; CLEAR APT FLAG, GET NEXT COMMAND.         
+                                         ;7212  =                                                                                   
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

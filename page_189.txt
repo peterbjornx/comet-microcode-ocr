@@ -1,60 +1,60 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  191
+;    CONSOL.MIC              Console Command Parser             :       CN.GET.NUMBER                                               
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7636  CN.GET.NIBBLE:                                                                      
+                                         ;7637          ;11-----------------------------;                                           
+                                         ;7638          R[TEMP4]_M[TEMP5].NIBBLE,       ; DIGIT IS ASCII 0-9 SO JUST USE LOW NIB    
+U 08F7, 0884,53F7,0431 0047,009D,6       ;7639          FLAG0?                          ; CHECK IF BUF0 OR BUF1.                    
+                                         ;7640  =0                                                                                  
+                                         ;7641  CN.GET.NUM.OVFLW:                                                                   
+                                         ;7642          ;0------------------------------;                                           
+                                         ;7643          WB M[TEMP0].XOR.ZLIT0[8],       ; CHECK IF BUF0 IS ALREADY FULL             
+U 09D6, 0180,0C13,4A70,4047,009D,A       ;7644          WX.NE.0?,NEXT/CN.GET.NUM.BUF0   ;                                           
+                                         ;7645                                                                                      
+                                         ;7646          ;1------------------------------;                                           
+                                         ;7647          WB_M[TEMP2].XOR.ZLIT0[8],       ; CHECK IF BUF1 IS ALREADY FULL             
+U 09D7, 0D80,2C13,4A70,4047,009D,8       ;7648          WX.NE.0?                        ;                                           
+                                         ;7649                                                                                      
+                                         ;7650  =0      ;0------------------------------;                                           
+                                         ;7651          M[TEMP5]_ZLIT0[7],              ; BUF1 IS FULL. RING BELL                   
+U 09D8, 0D86,5C37,0030,3847,0091,0       ;7652          NEXT/CN.GET.NUMBER              ;                                           
+                                         ;7653                                                                                      
+                                         ;7654          ;1------------------------------;                                           
+U 09D9, 0086,323E,4031,0047,00A1,E       ;7655          M[TEMP3]_R[TEMP4].OR.((RB MB).RL.4) ; PUT DIGIT IN BUF1                     
+                                         ;7656                                                                                      
+                                         ;7657          ;-------------------------------;                                           
+                                         ;7658          M[TEMP2]_MB+1,                  ; INCREMENT BUFCNT1                         
+U 0A1E, 0C86,2081,003D,8047,0091,0       ;7659          NEXT/CN.GET.NUMBER              ; GO GET ANOTHER DIGIT.                     
+                                         ;7660  =0                                                                                  
+                                         ;7661  CN.GET.NUM.BUF0:                                                                    
+                                         ;7662          ;0------------------------------;                                           
+                                         ;7663          M[TEMP5]_ZLIT0[7],              ; BUFO IS FULL, RING BELL                   
+U 09DA, 0D86,5C37,0030,3847,0091,0       ;7664          NEXT/CN.GET.NUMBER              ;                                           
+                                         ;7665                                                                                      
+                                         ;7666          ;1------------------------------;                                           
+U 09DB, 0C86,123E,4031,0047,00A1,F       ;7667          M[TEMP1]_R[TEMP4].OR.((RB MB).RL.4) ; PUT DIGIT IN BUF0                     
+                                         ;7668                                                                                      
+                                         ;7669          ;-------------------------------;                                           
+                                         ;7670          M[TEMP0]_MB.1,                  ; INCREMENT BUFCNT0                         
+U 0A1F, 0886,0081,003D,8047,0091,0       ;7671          NEXT/CN.GET.NUMBER              ; GO GET ANOTHER DIGIT.                     
+                                         ;7672  =01                                                                                 
+                                         ;7673  CN.GET.NUM.F:                                                                       
+                                         ;7674          ;01-----------------------------;                                           
+                                         ;7675          WB_M[TEMP5]-ZLIT0[47],          ; IS CHAR ASCII A-F?                        
+U 0905, 0180,5C10,0652,3847,0891,5 377*  ;7676          WB<31-30>?,NEXT/CN.GET.NUM.10   ;                                           
+                                         ;7677                                                                                      
+                                         ;7678          ;11-----------------------------;                                           
+U 0907, 0880,0036,4430,0047,009D,C       ;7679          FLAG0?,NEXT/CN.GET.NUMBER.END   ; IF EMPTY BUFFER, RING BELL                
+                                         ;7680  =01                                                                                 
+                                         ;7681  CN.GET.NUM.10:                                                                      
+                                         ;7682          ;01-----------------------------;                                           
+U 0915, 0880,0036,4430,0047,009D,C       ;7683          FLAG0?,NEXT/CN.GET.NUMBER.END   ; IF EMPTY BUFFFR, RING BELL                
+                                         ;7684                                                                                      
+                                         ;7685          ;11-----------------------------;                                           
+U 0917, 0C84,53F7,0031 0047,00A2,0       ;7686          R[TEMP4]_M[TEMP5].NIBBLE        ; DIGIT IS ASCII 0-9 SO JUST USE LOW NIB    
+                                         ;7687                                                                                      
+                                         ;7688          ;-------------------------------;                                           
+                                         ;7689          M[TEMP4]_MB+ZLIT0[9],           ; ADJUST L0W NIB FOR ASCII A-F.             
+U 0A20, 0186,4011,0430,4847,009D,6       ;7690          FLAG0?,NEXT/CN.GET.NUM.OVFLW    ; CHECK IF BUF0 OR BUF1.                    
                                                                                                                                     
                                                                                                                                     

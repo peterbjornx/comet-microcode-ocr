@@ -1,56 +1,56 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  200
+;    CONSOL.MIC              Console Command Parser             :       CN.GET.CHAR                                                 
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7987  .TOC "  Console Command Parser          :       CN.GET.CHAR"                        
+                                         ;7988  ;****************************************************************************       
+                                         ;7989  ;       CN.GET.CHAR     GET NEXT CHAR OFF FLY                                       
+                                         ;7990  ;               INPUT                   TEMP5           OLD CHAR                    
+                                         ;7991  ;                                       FLAG2           APT INTERFACE               
+                                         ;7992  ;                                       FLAG1           IN X CMD ONLY-BUT INTO      
+                                         ;7993  ;                                                       GNC1(2 INST BELONG TO X)    
+                                         ;7994  ;               OUTPUT                  TEMP5           NEW CHAR                    
+                                         ;7995  ;                                       RTMP4           TEMP6 XORED INTO RTMP4      
+                                         ;7996  ;                                                       FOR APT INTERFACE           
+                                         ;7997  ;                                       MTMP11          GETS RESTORED IF CNTRL U    
+                                         ;7998  ;                                       RTMP9           GETS RESTORED IF CNTRL U    
+                                         ;7999  ;                                       TEMP1           GETS RESTORED TO VA IF U    
+                                         ;8000  ;               RESOURCES               STEPC           # OF X TO TYPE              
+                                         ;8001  ;                                       CRAR            NEED FOR STATUS.RECEIVE     
+                                         ;8002  ;               SUBROUTINES             CN.TYPE.CHAR                                
+                                         ;8003  ;                                       IE.ICR.SERV     FOR CLOCK SERVICE           
+                                         ;8004  ;****************************************************************************       
+                                         ;8005  =0                                                                                  
+                                         ;8006  CN.GET.CHAR:                                                                        
+                                         ;8007          ;0------------------------------;                                           
+                                         ;8008          STEPC_ZLIT0[1],PUSH,            ;TYPE TEMP5 ONCE                            
+U 09FA, 0980,0C37,0030,0907,049F,4       ;8009          NEXT/CN.TYPE.CHAR               ;                                           
+                                         ;8010                                                                                      
+                                         ;8011  CN.GET.CHAR.NO.ECHO:                                                                
+                                         ;8012          ;1------------------------------;                                           
+                                         ;8013          CRAR_ZLIT16[80],                ;CRAR GETS 2                                
+U 09FB, 0D80,0D37,0034,0247,0096,4       ;8014          NEXT7CN.IS.CHAR.READY           ;                                           
+                                         ;8015  =00                                                                                 
+                                         ;8016  CN.IS.CHAR.READY                                                                    
+                                         ;8017          ;00-----------------------------;                                           
+                                         ;8018          M[TEMP5]_CONREGS,               ;TEMP5 GETS STATUS OF CRAR                  
+                                         ;8019          TIMER?,                         ;TIMER NEEDS SERVICE?                       
+U 0964, 0C86,5036,4AF0,03C7,0096,6       ;8020          NEXT/CN.CHECK.DONE              ;                                           
+                                         ;8021                                                                                      
+                                         ;8022  CN.GNC.CRAR.GETS.0:                                                                 
+                                         ;8023          ;01-----------------------------;                                           
+                                         ;8024          CRAR_ZLIT16[0],                 ;CRAR GETS 0                                
+                                         ;8025          FPS3?,                          ;BIT 0 SET SAYS LOCKED                      
+U 0965, 0D80,0D37,0CB0,0247,008C,6       ;8026          NEXT/CN.RECEIVE.CHAR            ;                                           
+                                         ;8027                                                                                      
+                                         ;8028  CN.CHECK.DONE:                                                                      
+                                         ;8029          ;10-----------------------------;                                           
+                                         ;8030          WB_M[TEMP5].AND.ZLIT16[80],     ;CHECK FOR DONE BIT                         
+                                         ;8031          WX.NE.0?.                       ;                                           
+U 0966, 0580,5D12,0A74,0047,0096,4       ;8032          NEXT/CN.IS.CHAR.READY           ;                                           
+                                         ;8033                                                                                      
+                                         ;8034          ;11-----------------------------;                                           
+                                         ;8035          M[MM.TEMPO]_TCSR.IICR,          ;TO CHARLIE'S SUBR FOR CLOCK                
+U 0967, 0886,D036,4030,01E7,04FE,0       ;8036          NEXT/IE.ICR.SERV.PUSH           ;CHARLIE RETURNS-1                          
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

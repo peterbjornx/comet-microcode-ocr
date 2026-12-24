@@ -1,42 +1,42 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-N0V-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  183
+;    CONSOL.MIC              Console Command Parser             :       CN.GET.SWITCH                                               
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7343          ;1------------------------------;                                           
+                                         ;7344          WB_M[TEMP5].XOR.ZLIT0[42],      ; CHECK IF /B SWITCH                        
+U 09AD, 0580,5C13,4A72,1047,009A,E       ;7345          WX.NE.0?                        ;                                           
+                                         ;7346                                                                                      
+                                         ;7347  =0      ;0------------------------------;                                           
+                                         ;7348          WB_M[TEMP6].AND.CONX(2),        ; CHECK IF SIZE SWITCH HAS ALREADY BEEN     
+U 09AE, 0080,6712,0A10,0047,009C 6       ;7349          WX.EQ.0?,NEXT/CN.B.SWITCH       ; SPECIFIED.                                
+                                         ;7350                                                                                      
+                                         ;7351          ;1------------------------------;                                           
+                                         ;7352          WB_M[TEMP5].XOR.ZLIT0[57],      ; CHECK IF /W SWITCH                        
+U 09AF, 0D80,5C13,4A72,B847,009B,0       ;7353          WX.NE.0?                        ;                                           
+                                         ;7354                                                                                      
+                                         ;7355  =0      ;0-------------------------------                                           
+                                         ;7356          WB_M[TEMP6].AND.CONX(2),        ; CHECK IF SIZE SWITCH HAS ALREADY BEEN     
+U 09B0, 0080,6712,0A10,0047,009C,A       ;7357          WX.EQ.0?,NEXT/CN.W.SWITCH       ; SPECIFIED.                                
+                                         ;7358                                                                                      
+                                         ;7359          ;1------------------------------;                                           
+                                         ;7360          WB_M[TEMP5].XOR ZLIT0[4C],      ; CHECK IF /L SWITCH                        
+U 09B1, 0580,5C13,4A72,6047,009B,2       ;7361          WX.NE.0?                        ;                                           
+                                         ;7362                                                                                      
+                                         ;7363  =0      ;0------------------------------;                                           
+                                         ;7364          WB_M[TEMP6].AND.CONX(2),        ; CHECK IF SIZE SWITCH HAS ALREADY BEEN     
+U 09B2, 0880,6712,0A10,0047,009C,E       ;7365          WX.EQ.0?,NEXT/CN.L.SWITCH       ; SPECIFIED.                                
+                                         ;7366                                                                                      
+                                         ;7367          ;1------------------------------;                                           
+                                         ;7368          WB_M[TEMP5].XOR.ZLIT0[58],      ; CHECK IF /X SWITCH                        
+U 09B3, 0980,5C13,4A72,C047,009B,4       ;7369          WX.NE.0?                        ;                                           
+                                         ;7370                                                                                      
+                                         ;7371  =0      ;0------------------------------;                                           
+                                         ;7372          WB_M[TEMP6].AND.ZLIT8[2],       ; CHECK IF /X SWITCH ALLOWED.               
+U 09B4, 0D80,6D92,0A30,1047,009D,2       ;7373          WX.EQ.0?,NEXT/CN.X.SWITCH       ;                                           
+                                         ;7374                                                                                      
+                                         ;7375          ;1------------------------------; ASSUME /number IF NO OTHER MATCH          
+                                         ;7376          WB_M[TEMP6].AND ZLIT0[100],     ; CHECK IF /number SWITCH ALLOWED.          
+                                         ;7377          SET FLAG1,                      ; INDICATE FIRST DIGIT HAS BEEN READ        
+U 09B5, 0D48,6C12,0A38,0047,0090,8       ;7378          WX.EQ.0?,NEXT/CN.H.SWITCH       ;                                           
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

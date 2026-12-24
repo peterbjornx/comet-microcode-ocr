@@ -1,53 +1,53 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  182
+;    CONSOL.MIC              Console Command Pa ser             :       CN.GET.SWITCH                                               
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7296  .TOC "  Console Command Parser          :       CN.GET.SWITCH"                      
+                                         ;7297                                                                                      
+                                         ;7298  ;*****************************************************************************      
+                                         ;7299  ;                                                                                   
+                                         ;7300  ;       This routine processes all switches for all commands.                       
+                                         ;7301  ;                                                                                   
+                                         ;7302  ;*****************************************************************************      
+                                         ;7303  =00                                                                                 
+                                         ;7304  CN.GET.SWITCH:                                                                      
+                                         ;7305          ;00-----------------------------;                                           
+U 0948, 0480,0036,4030,0047,049F,A       ;7306          PUSH,NEXT/CN.GET.NEXT           ; GET THE NEXT CHAR FROM THE CONSOLE.       
+                                         ;7307                                                                                      
+                                         ;7308          ;01-----------------------------;                                           
+                                         ;7309          M[TEMP5]_ZLIT0[2F],             ; SETUP TO ECHO RUBOUT OF '/'.              
+U 0949, 0986,5C37,00B1,7847,0000,1       ;7310          RETURN [+1]                     ;                                           
+                                         ;7311                                                                                      
+                                         ;7312          ;10-----------------------------;                                           
+                                         ;7313          WB_M[TEMP5].XOR.ZLIT0[50],      ; CHECK IF /P SWITCH                        
+U 094A, 0D80,5C13,4A72,8047,009A,6       ;7314          WX.NE.0?                        ;                                           
+                                         ;7315  =                                                                                   
+                                         ;7316  =0      ;0------------------------------;                                           
+                                         ;7317          WB_M[TEMP6].AND.CONX(1),        ; CHECK IF SPACE SWITCH HAS ALREADY BEEN    
+U 09A6, 0C80,6712,0A00,0047,009B,6       ;7318          WX.EQ.0?.NEXT/CN.P.SWITCH       ; SPECIFIED.                                
+                                         ;7319                                                                                      
+                                         ;7320          ;1------------------------------;                                           
+                                         ;7321          WB_M[TEMP5].XOR.ZLIT0[56],      ; CHECK IF /V SWITCH                        
+U 09A7, 0980,5C13,4A72,B047,009A,8       ;7322          WX.NE.0?                        ;                                           
+                                         ;7323                                                                                      
+                                         ;7324  =0      ;0------------------------------;                                           
+                                         ;7325          WB_M[TEMP6] AND.CONX(1),        ; CHECK IF SPACE SWITCH HAS ALREADY BEEN    
+U 09A8, 0C80,6712,0A00,0047,009B,A       ;7326          WX.EQ.0?,NEXT/CN.V.SWITCH       ; SPECIFIED.                                
+                                         ;7327                                                                                      
+                                         ;7328          ;1------------------------------;                                           
+                                         ;7329          WB_M[TEMP5].XOR.ZLIT0[47],      ; CHECK IF /G SWITCH                        
+U 09A9, 0180,5C13,4A72,3847,009A,A       ;7330          WX.NE.0?                        ;                                           
+                                         ;7331                                                                                      
+                                         ;7332  =0      ;0------------------------------;                                           
+                                         ;7333          WB_M[TEMP6].AND.CONX(1),        ; CHECK IF SPACE SWITCH HAS ALREADY BEEN    
+U 09AA, 0480,6712,0A00,0047,009B,F       ;7334          WX.EQ.0?,NEXT/CN.G.SWITCH       ; SPECIFIED.                                
+                                         ;7335                                                                                      
+                                         ;7336          ;1------------------------------;                                           
+                                         ;7337          WB_M[TEMP5].XOR.ZLIT0[49],      ; CHECK IF /I SWIICH                        
+U 09AB, 0980,5C13,4A72,4847,009A,C       ;7338          WX.NE.0?                        ;                                           
+                                         ;7339                                                                                      
+                                         ;7340  =0      ;0------------------------------;                                           
+                                         ;7341          WB_M[TEMP6].AND CONX(1),        ; CHECK IF SPACE SWITCH HAS ALREADY BEEN    
+U 09AC, 0C80,6712,0A00,0047,009C,2       ;7342          WX.EQ.0?,NEXT/CN.I.SWITCH       ; SPECIFIED.                                
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

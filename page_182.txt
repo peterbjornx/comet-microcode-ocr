@@ -1,24 +1,24 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  184
+;    CONSOL.MIC              Console Command Parser             :       CN.GET.SWITCH                                               
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7379  =0                                                                                  
+                                         ;7380  CN.P.SWITCH:                                                                        
+                                         ;7381          ;0------------------------------;                                           
+                                         ;7382          M[TEMP5]_ZLIT0[7],              ; SPACE SWITCH HAS ALREADY BEEN SET.        
+U 09B6, 0586,5C37,0030,3847,0094,8       ;7383          NEXT/CN.GET.SWITCH              ; RING BELL AND LOOK FOR NEW CHAR           
+                                         ;7384                                                                                      
+                                         ;7385          ;1------------------------------;                                           
+U 09B7, 0086,6712,4000,0047,00A0,A       ;7386          M[TEMP6]_MB.OR.CONX(1)          ; LOCK OUT OTHER SPACE SWITCHES.            
+                                         ;7387                                                                                      
+                                         ;7388          ;-------------------------------;                                           
+U 0A0A, 0880,05B7,0030,0607,009B,8       ;7389          MEMSCR_0                        ; TURN OFF MME FOR PHYSICAL EXAMINE.        
+                                         ;7390                                                                                      
+                                         ;7391  =0      ;0------------------------------;                                           
+                                         ;7392          M[TEMP8]_R[ZERO],               ; SET SPACE SWITCH.                         
+U 09B8, 0086,85BE,403D,8047,0493,4       ;7393          PUSH,NEXT/CN.PARSE.COMMAND      ; CONTINUE PARSING E COMMAND.               
+                                         ;7394                                                                                      
+                                         ;7395          ;1------------------------------; P HAS BEFN RUBBED OUT.                    
+U 09B9, 0C86,85BE,4032,0047,00A0,B       ;7396          M[TEMP8]_R[TEMP8]               ; RESTORE SAVED SPACE SWITCH VALUE.         
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     

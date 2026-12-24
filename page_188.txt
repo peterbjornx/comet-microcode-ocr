@@ -1,46 +1,46 @@
+;    CMT098.MCX              MICRO2  1M(01)    28-NOV-83  16:30:35    CLOKX Rev 13.00, Clock rate = 160ns                  Page  190
+;    CONSOL.MIC              Console Command Parser             :       CN.GET.NUMBER                                               
                                                                                                                                     
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
-                                                                                                                                    
+                                         ;7596  .TOC "  Console Command Parser          ;       CN.GET.NUMBER"                      
+                                         ;7597                                                                                      
+                                         ;7598  ;*****************************************************************************      
+                                         ;7599  ;                                                                                   
+                                         ;7600  ;       This routine gets a number from the console and loads it either into        
+                                         ;7601  ;       TEMP1 or TEMP3.                                                             
+                                         ;7602  ;       Special handling of *, +, and P for addresses is also done here.            
+                                         ;7603  ;*****************************************************************************      
+                                         ;7604  =000                                                                                
+                                         ;7605  CN.GET.NUMBER:                                                                      
+                                         ;7606          ;000----------------------------;                                           
+U 0910, 0480,0036,4030,0047,049E,A       ;7607          PUSH,NEXT/CN.GET.NEXT           ; ECHO CHAR IN TEMP5 AND GET NEXT CHAR.     
+                                         ;7608                                                                                      
+                                         ;7609          ;001----------------------------;                                           
+                                         ;7610          FLAG0?,                         ; RUBOUT FROM BUF0 OR BUF1?                 
+U 0911, 0080,0036,4430,0047,049E,6       ;7611          PUSH,NEXT/CN.GET.NUM.RUBOUT     ;                                           
+                                         ;7612                                                                                      
+                                         ;7613          ;010----------------------------;                                           
+                                         ;7614          WB_M[TEMP5]-ZLIT0[30],          ; CHECK IF CHAR IS ASCII 0-9                
+U 0912, 0D80,5C10,06F1,8047,088E,D 377*  ;7615          WB<31-30>?,NEXT/CN.GET.NUM.9    ;                                           
+                                         ;7616                                                                                      
+                                         ;7617          ;011----------------------------; RETURN FROM CN.GET.NUM.RUBOUT             
+U 0913, 0880,0036,40B0,0047,0000,1       ;7618          RETURN [+1]                     ; LAST DIGIT HAS BEEN RUBBED OUT.           
+                                         ;7619                                                                                      
+                                         ;7620          ;100----------------------------; RETURN FROM CN.GET.NUM.RUBOUT             
+U 0914, 0C80,0036,4030,0047,0091,0       ;7621          NEXT/CN.GET.NUMBER              ; SOME DIGITS REMAIN IN NUMBER.             
+                                         ;7622  =                                                                                   
+                                         ;7623  =01                                                                                 
+                                         ;7624  CN.GET.NUM.9:                                                                       
+                                         ;7625          ;01-----------------------------;                                           
+                                         ;7626          WB_M[TEMP5]-ZLIT0[3A],          ; CHECK IF CHAR IS ASCII 0-9                
+U 08ED, 0D80,5C10,06F1,D047,088F,5 377*  ;7627          WB<31-3O>?,NEXT/CN.GET.NUM.A    ;                                           
+                                         ;7628                                                                                      
+                                         ;7629          ;11-----------------------------;                                           
+U 08EF, 0880,0036,4430,0047,009D,C       ;7630          FLAG0?,NEXT/CN.GET.NUMBER.END   ; IF EMPTY BUFFER, RING BELL                
+                                         ;7631  =01                                                                                 
+                                         ;7632  CN.GET.NUM A:                                                                       
+                                         ;7633          ;01-----------------------------;                                           
+                                         ;7634          WB_M[TEMP5]-ZLIT0[41],          ; CHECK IF CHAR IS ASCII A-F                
+U 08F5, 0580,5C10,06F2,0847,0890,5 377*  ;7635          WB<31-30>?,NEXT/CN.GET.NUM.F    ;                                           
                                                                                                                                     
                                                                                                                                     
                                                                                                                                     
